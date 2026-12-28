@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><title>Hoss' Lava Titan Build skills</title><style>
+:root{--bg:#0a0605;--panel:#15100c;--panel2:#1c1410;--edge:#3a2a1d;--edge-hi:#6d4f2e;
+  --text:#ded0b6;--dim:#93836b;--gold:#d9b872;--fire:#ff6a16;--ember:#ffd98a;--ok:#6fcf8e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.5;
+  background:radial-gradient(90% 58% at 50% -12%,rgba(255,96,16,.18) 0%,rgba(120,36,8,.09) 38%,rgba(10,6,5,0) 72%),
+  linear-gradient(180deg,#160d08 0%,var(--bg) 46%);background-attachment:fixed;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:8px 44px}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:baseline;justify-content:space-between;margin:0 0 14px}
+.snap{color:var(--gold);font-size:14.5px;margin:0}
+.snap b{color:var(--ember)}
+.prog{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--dim)}
+.prog .bar{width:120px;height:7px;background:#241812;border:1px solid var(--edge)}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--fire),var(--ember));width:0}
+.prog button{font:inherit;font-size:12.5px;color:var(--dim);background:#140d09;border:1px solid var(--edge);
+  padding:3px 10px;cursor:pointer;border-radius:2px}
+.prog button:hover{color:var(--ember);border-color:var(--edge-hi)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:18px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:14px;align-items:start}
+.chd{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}
+.chd .ic{width:46px;height:46px;border:1px solid #6d4f2e;background:radial-gradient(circle at 50% 40%,#2b1f15,#0b0706);box-shadow:inset 0 0 8px rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center}
+.chd .ic img{width:40px;height:40px;display:block}
+.chd .ic+.ic{margin-left:-1px}
+.chd.two{grid-template-columns:92px minmax(0,1fr)}
+.chd .ics{display:flex}
+.card{background:linear-gradient(180deg,rgba(54,18,8,.5),rgba(20,8,5,.72));border:1px solid #6d3a1c;
+  border-top:3px solid #ffb324;padding:14px 15px 12px;box-shadow:0 0 18px rgba(255,86,20,.14),inset 0 0 26px rgba(255,70,10,.07)}
+.card h3{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:19px;color:#ffc94d;margin:0;line-height:1.15}
+.tg{font-size:12.5px;color:#e6a878;margin:2px 0 10px}
+.sp{display:flex;align-items:center;gap:10px;min-height:33px;margin-bottom:4px;padding:0 9px;
+  background:rgba(10,4,3,.8);border:1px solid #6e2a10;font-size:15px;cursor:pointer;user-select:none}
+.sp:hover{border-color:var(--edge-hi);background:rgba(28,12,6,.85)}
+.sp.done{border-color:#2f6b45;background:rgba(10,22,14,.8)}
+.sp.done .sn{color:var(--ok)}
+.g{width:12px;height:12px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe36a,#ff4a12);
+  border:1px solid #ffd27a;flex:none;box-shadow:0 0 7px #ff7a1c}
+.sp.done .g{background:linear-gradient(135deg,#9fe9bd,#2f8a55);border-color:#aef0c6;box-shadow:0 0 7px #3fae6c}
+.sn{flex:1;min-width:0}
+.lv{font-size:11.5px;color:#ffcf94;white-space:nowrap}
+.tier{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:#f0b24a;border:1px solid #7a4a1c;
+  background:rgba(60,32,8,.6);padding:1px 6px;border-radius:2px;white-space:nowrap}
+.sp.done .lv{color:#8fd9ae}
+.ck{flex:none;width:19px;height:19px;border:1px solid var(--edge-hi);background:#0d0806;display:grid;place-items:center;
+  border-radius:2px;position:relative}
+.ck svg{width:13px;height:13px;stroke:var(--ok);stroke-width:2.6;fill:none;opacity:0;transition:opacity .12s}
+.sp.done .ck{border-color:#3f8a5c;background:#0d1a12}
+.sp.done .ck svg{opacity:1}
+.sp input{position:absolute;opacity:0;width:1px;height:1px}
+.sp:focus-within .ck{outline:2px solid var(--gold);outline-offset:1px}
+.nt{font-size:12.5px;color:#e6b284;margin-top:8px;line-height:1.35}
+
+
+      .side{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge-hi);
+        border-top:3px solid var(--fire);padding:17px 18px;position:static}
+      .side h2{font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.07em;color:var(--ember);
+        margin:0 0 6px;font-weight:700;text-transform:uppercase}
+      .side .lede{font-size:14px;margin:0 0 16px;color:var(--text)}
+      .side h3{font-family:Cinzel,Georgia,serif;font-size:12.5px;letter-spacing:.1em;color:var(--gold);
+        margin:0 0 8px;font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--edge);padding-bottom:4px}
+      .side ul{margin:0 0 16px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+      .side li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;line-height:1.4}
+      .side li .b{color:var(--fire);font-weight:700;font-size:11px}
+      .side li b{color:var(--gold);font-weight:600}
+      .side ul:last-child{margin-bottom:0}
+      
+/* skin: pages sit on the shell's basalt ground */
+html,body{background:transparent!important}
+body{background-image:none!important}
+::selection{background:#ff7a1c;color:#160803}
+*{scrollbar-color:#6d4f2e #0d0907;scrollbar-width:thin}
+h2,h3{text-shadow:0 1px 0 rgba(0,0,0,.8)}
+.card,.side{border-color:transparent!important;border-radius:3px;background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(11,8,6,.97)) padding-box,linear-gradient(165deg,#8d6c3d 0%,#3a2a1d 20%,#17100b 55%,#5e4426 100%) border-box!important;box-shadow:inset 0 1px 0 rgba(255,220,165,.09),inset 0 -1px 0 rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.65)!important}
+.card{position:relative}
+.card::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#7c2306,#ff7a1c 22%,#ffd98a 50%,#ff7a1c 78%,#7c2306);box-shadow:0 0 14px rgba(255,110,25,.75),0 0 34px rgba(255,90,14,.35);pointer-events:none}
+.side{position:relative}
+.side::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#7c2306,#ff7a1c 22%,#ffd98a 50%,#ff7a1c 78%,#7c2306);box-shadow:0 0 14px rgba(255,110,25,.75),0 0 34px rgba(255,90,14,.35);pointer-events:none}
+.card{border-top-width:1px!important}.side{border-top-width:1px!important}
+.sp .g{box-shadow:0 0 8px rgba(255,150,60,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+</style></head><body>
+
+
+
+<div class="wrap">
+  <div class="top">
+    <p class="snap"><b>End-game setup</b> for Hoss &mdash; eleven skills, up to five supports each. A Perfect Jeweller&rsquo;s Orb opens the fifth socket (Greater gives four). Lv is the uncut support gem level you need. <b>Supports are listed most important first:</b> if a gem only has room for 3, socket the top 3. Ticked boxes are supports you already have in the right skill at level 74.</p>
+    <div class="prog">
+      <span id="cnt">0 of 36 socketed</span>
+      <span class="bar"><i id="pb"></i></span>
+      <button type="button" id="reset">Reset to equipped</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="grid" id="grid"></div>
+
+    <aside>
+      
+      <section class="side">
+        <h2>Why these gems</h2>
+        <h3>Core</h3>
+        <ul>
+          <li><span class="b">&#9670;</span><span><b>Ancestral Cry is a damage skill.</b> Its supports apply to Volcanic Steps and Volcanic Eruption. While it is up every slam is boosted, each Mace Strike is copied by two spirits, and each step is a 126k slam that sets off fissures. Use it whenever it lights up: about 70% uptime on a boss.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Tectonic Ground on Volcanic Fissure.</b> Every eruption leaves Jagged Ground. A Shockwave Totem slam detonates it for 47k, against 16k for the slam itself.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Rage: +28%.</b> One tree point (Rage on Hit) plus Raging Cry on Infernal Cry holds about 28 Rage, each 1% more attack damage.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Totems carry damage supports now.</b> Three totems land about 3.3 hits a second between them; that was never counted before.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Overabundance II cannot be combined with Splinter Totem.</b> Until you take Ancestral Artifice, use Splinter Totem II in that first socket; after it, Overabundance II.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Mace Strike:</b> Concentrated Area is +30% on it: the game data flags Mace Strike&rsquo;s hit as area damage, which is what the support multiplies. If the tooltip does not move when you socket it, leave Fire Exposure there all the time: the whole build loses about 3%. For mapping, Fire Exposure in that socket is +11% against normal monsters; on pinnacle bosses it does nothing, because the tree&rsquo;s 31% fire penetration already covers their 25% resistance.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Forge Hammer + Infernal Cry</b> every 7 seconds: the cry shatters the hammer into five more fissures and gives 16 Rage.</span></li>
+        </ul>
+
+        <h3>Spirit (171 at end game)</h3>
+        <ul>
+          <li><span class="b">&#9670;</span><span><b>War Banner</b> 30: 25% more attack damage and 25% attack speed for you and your totems while it stands. Place it every 10 seconds. Worth about a quarter more damage.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Attrition</b> 30: +1% hit damage per 2 seconds on a boss. It no longer needs Clarity I; mana holds without it.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Time of Need</b> 30 + <b>Clarity II</b> 20: 628 life every 8 seconds and +50% mana regeneration.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Herald of Ash</b> 30 and <b>Berserk</b> 30, both socketed. Herald is for maps. Berserk is +16% damage on a boss but drains about 111 life a second at full Rage against 37 regenerated, so switch it on only for fights that let you.</span></li>
+          <li><span class="b">&#9670;</span><span><b>That is 170 of 171.</b> The last 10 Spirit is <b>Uhtred&rsquo;s Boon</b>, an Expedition reward (Endgame tab). Until you have it you have 161: run Herald of Ash <i>or</i> Berserk, as before.</span></li>
+          <li><span class="b">&#9888;</span><span><b>Elemental Conflux is out.</b> It is a tier 14 gem, so its lowest level needs 103 Intelligence. The plan has 70.</span></li>
+        </ul>
+
+        <h3>Watch</h3>
+        <ul>
+          <li><span class="b">&#9888;</span><span><b>Gem levels are capped by attributes.</b> War Banner and Attrition stay at level 14 (57 Dex).</span></li>
+          <li><span class="b">&#9888;</span><span><b>Close Combat II</b> fades to nothing at 3.5 metres. Stand on the boss, and keep the banner and totems on it too.</span></li>
+          <li><span class="b">&#9670;</span><span><b>Mana:</b> the rotation spends about 74 a second and regenerates 78.</span></li>
+          <li><span class="b">&#9888;</span><span><b>Checked against the game data:</b> Shockwave Totem&rsquo;s own text says its slam erupts Jagged Ground, and poe2db lists the damage supports here as working on the totem. Ancestral Cry&rsquo;s text says Glory comes &ldquo;when you Ignite&rdquo;, so the numbers no longer count totem ignites toward it (they would add about 3%).</span></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const SKILLS = [
+ ['Volcanic Fissure','Attack &middot; AoE &middot; Melee &middot; Slam &middot; Fire',
+  [['Tectonic Ground','Lv 5'],['Immolate','Lv 3'],['Elemental Focus','Lv 3'],['Elemental Armament II','Lv 2'],['Close Combat II','Lv 5']],
+  ''],
+ ['Forge Hammer','Attack &middot; AoE &middot; Melee &middot; Slam &middot; Fire',
+  [['Elemental Armament II','Lv 2'],['Elemental Focus','Lv 3'],['Immolate','Lv 3'],['Close Combat II','Lv 5'],['Fire Attunement','Lv 1']],
+  ''],
+ ['Ancestral Cry','Warcry &middot; Slam &middot; Fire &middot; needs 100 Glory from igniting',
+  [['Immolate','Lv 3'],['Elemental Focus','Lv 3'],['Elemental Armament II','Lv 2'],['Close Combat II','Lv 5'],['Prolonged Duration II','Lv 3']],
+  ''],
+ ['Shockwave Totem','Attack &middot; Totem &middot; AoE &middot; Slam',
+  [['Overabundance II','Lv 4'],['Urgent Totems II','Lv 3'],['Fire Attunement','Lv 1'],['Elemental Armament II','Lv 2'],['Rapid Attacks II','Lv 4']],
+  ''],
+ ['Mace Strike','Attack &middot; AoE &middot; Melee &middot; Strike',
+  [['Concentrated Area','Lv 1'],['Elemental Armament II','Lv 2'],['Fire Attunement','Lv 1'],['Close Combat II','Lv 5'],['Rapid Attacks II','Lv 4']],
+  ''],
+ ['Infernal Cry','Warcry &middot; AoE &middot; Fire &middot; Duration',
+  [['Raging Cry','Lv 2'],['Cooldown Recovery II','Lv 4'],['Tireless','Lv 1'],['Fire Mastery','Lv 5'],['Efficiency II','Lv 4']],
+  ''],
+ ['Leap Slam','Attack &middot; AoE &middot; Melee &middot; Slam &middot; Travel',
+  [['Crater','Lv 2'],['Aftershock II','Lv 4'],['Fire Attunement','Lv 1'],['Rapid Attacks II','Lv 4']],
+  ''],
+ ['War Banner','Banner &middot; Persistent &middot; 30 Spirit &middot; gem level 14',
+  [],
+  ''],
+ ['Attrition','Buff &middot; Persistent &middot; 30 Spirit &middot; gem level 14',
+  [],
+  ''],
+ ['Time of Need','Buff &middot; Persistent &middot; 30 + 20 Spirit',
+  [['Clarity II','Lv 4']],
+  ''],
+ ['Herald of Ash <span style="opacity:.7">and</span> Berserk','Persistent &middot; 30 Spirit each &middot; Herald in maps, Berserk on bosses',
+  [],
+  '']
+];
+// Supports already socketed on the level 74 Path of Building export (Dec 27) are pre-checked.
+const EQUIPPED = {'0-0':1,'0-1':1,'0-2':1,'0-3':1,'0-4':1,'1-0':1,'1-1':1,'1-2':1,'2-0':1,'2-1':1,'2-2':1,'2-3':1,'3-0':1,'3-1':1,'3-4':1,'4-2':1,'4-4':1,'5-0':1,'5-1':1,'5-2':1,'6-0':1,'6-1':1,'6-2':1,'6-3':1};
+const KEY='gft-skills-v15';
+let state=null;
+try{ state=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+if(!state||typeof state!=='object') state=Object.assign({},EQUIPPED);
+const tick='<svg viewBox="0 0 16 16" aria-hidden="true"><polyline points="3,8.5 6.5,12 13,4.5"/></svg>';
+
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+function count(){
+  let n=0,t=0;
+  SKILLS.forEach(function(s,i){ s[2].forEach(function(_,j){ t++; if(state[i+'-'+j]) n++; }); });
+  document.getElementById('cnt').textContent=n+' of '+t+' socketed';
+  document.getElementById('pb').style.width=(t?Math.round(n/t*100):0)+'%';
+}
+const grid=document.getElementById('grid');
+SKILLS.forEach(function(s,i){
+  const c=document.createElement('section'); c.className='card';
+  const ICON={'Volcanic Fissure':['Volcanic_Fissure'],'Forge Hammer':['Forge_Hammer'],'Ancestral Cry':['Ancestral_Cry'],'Shockwave Totem':['Shockwave_Totem'],'Mace Strike':['Mace_Strike'],'Infernal Cry':['Infernal_Cry'],'Leap Slam':['Leap_Slam'],'War Banner':['War_Banner'],'Attrition':['Attrition'],'Time of Need':['Time_of_Need']};
+  const nm=String(s[0]).replace(/<[^>]+>/g,''); const ics=ICON[nm]||(nm.indexOf('Herald of Ash')===0?['Herald_of_Ash','Berserk']:[]);
+  let h=ics.length?'<div class="chd'+(ics.length>1?' two':'')+'"><div class="ics">'+ics.map(function(i){return '<span class="ic"><img src="skillart/'+i+'.webp" alt="" loading="lazy"></span>'}).join('')+'</div><div><h3>'+s[0]+'</h3><div class="tg">'+s[1]+'</div></div></div>':'<h3>'+s[0]+'</h3><div class="tg">'+s[1]+'</div>';
+  s[2].forEach(function(sp,j){
+    const id='s'+i+'-'+j, on=!!state[i+'-'+j];
+    h+='<label class="sp'+(on?' done':'')+'" for="'+id+'">'+
+       '<input type="checkbox" id="'+id+'" data-k="'+i+'-'+j+'"'+(on?' checked':'')+'>'+
+       '<i class="g"></i><span class="sn">'+sp[0]+'</span>'+(sp[2]?'<span class="tier">'+sp[2]+'</span>':'')+'<span class="lv">'+sp[1]+'</span>'+
+       '<span class="ck">'+tick+'</span></label>';
+  });
+  c.innerHTML=h; grid.appendChild(c);
+});
+grid.addEventListener('change',function(e){
+  const cb=e.target; if(!cb.dataset||!cb.dataset.k) return;
+  if(cb.checked) state[cb.dataset.k]=1; else delete state[cb.dataset.k];
+  cb.closest('.sp').classList.toggle('done',cb.checked);
+  save(); count();
+});
+document.getElementById('reset').addEventListener('click',function(){
+  state=Object.assign({},EQUIPPED); save();
+  Array.prototype.forEach.call(grid.querySelectorAll('input[type=checkbox]'),function(cb){
+    var on=!!state[cb.dataset.k];
+    cb.checked=on; cb.closest('.sp').classList.toggle('done',on);
+  });
+  count();
+});
+count();
+</script>
+
+<script>
+(function(){
+function px(){try{
+  var b=document.body; if(!b) return;
+  var h=0, cs=b.children;
+  for(var i=0;i<cs.length;i++){ var r=cs[i].getBoundingClientRect(); if(r.height) h=Math.max(h,r.bottom); }
+  var st=getComputedStyle(b);
+  h+=parseFloat(st.paddingBottom||0)+parseFloat(st.marginBottom||0);
+  h=Math.ceil(h);
+  var w0=document.querySelector('.wrap')||cs[0], wr=w0?w0.getBoundingClientRect():null;
+  if(h>200) parent.postMessage({__fit:1,name:location.pathname.split('/').pop(),h:h,l:wr?Math.round(wr.left):0,w:wr?Math.round(wr.width):0},'*');
+}catch(e){}}
+addEventListener('load',function(){px();setTimeout(px,350);setTimeout(px,1200);});
+addEventListener('resize',px);
+if(window.ResizeObserver){try{new ResizeObserver(px).observe(document.documentElement)}catch(e){}}
+setInterval(px,1500);
+})();
+</script>
+</body></html>

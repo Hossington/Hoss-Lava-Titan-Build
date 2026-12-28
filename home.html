@@ -1,0 +1,651 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><title>Hoss' Lava Titan Build overview</title><style>
+:root{--bg:#0a0605;--panel:#15100c;--panel2:#1c1410;--edge:#3a2a1d;--edge-hi:#6d4f2e;
+  --text:#ded0b6;--dim:#93836b;--gold:#d9b872;--fire:#ff6a16;--ember:#ffd98a;--ok:#6fcf8e;--warn:#e8a33d;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.55;
+  background:
+    radial-gradient(70% 40% at 15% 8%,rgba(255,96,16,.13) 0%,rgba(10,6,5,0) 62%),
+    radial-gradient(60% 36% at 86% 46%,rgba(255,70,10,.10) 0%,rgba(10,6,5,0) 66%),
+    radial-gradient(90% 40% at 50% 100%,rgba(255,110,25,.12) 0%,rgba(10,6,5,0) 70%),
+    linear-gradient(180deg,#1a0f08 0%,var(--bg) 40%,#0d0806 100%);
+  background-attachment:fixed;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 30px}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){animate{display:none}}
+
+/* ---------- banner ---------- */
+.opener{position:relative;padding-block:18px 56px;overflow:hidden;text-align:center;
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.bandfire{position:absolute;inset:auto 0 0 0;height:190px;pointer-events:none;z-index:0;opacity:.95}
+.bandfire svg{display:block;width:100%;height:100%}
+.opener .in{position:relative;z-index:2}
+.eyebrow{font-family:Cinzel,Georgia,serif;font-size:clamp(10px,1.4vw,12px);letter-spacing:.36em;
+  text-transform:uppercase;color:#c08a4a;margin:0 0 13px;text-indent:.36em}
+.ver{display:inline-block;font-family:Cinzel,Georgia,serif;font-size:clamp(13px,1.9vw,16px);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ember);border:1px solid #7a4a1c;background:rgba(14,8,5,.8);
+  padding:8px 20px;border-radius:2px;
+  box-shadow:0 0 26px rgba(255,100,20,.3),inset 0 0 20px rgba(255,90,14,.12)}
+
+/* ---------- identity ---------- */
+.idwrap{position:relative;z-index:3;margin-top:-16px}
+.idrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;
+  background:linear-gradient(180deg,rgba(32,20,13,.97),rgba(13,8,6,.97));border:1px solid var(--edge-hi);border-top:3px solid #ff8a2a;
+  box-shadow:0 6px 22px rgba(0,0,0,.6)}
+.idrow>div{padding:12px 18px 13px;min-width:0}
+.idrow>div+div{border-left:1px solid var(--edge)}
+.idrow dt{font-family:Cinzel,Georgia,serif;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:#b08350;margin:0 0 4px}
+.idrow dd{margin:0;font-family:Cinzel,Georgia,serif;font-size:clamp(15px,2.1vw,19px);font-weight:700;color:var(--ember);line-height:1.2}
+.idrow dd.s{font-family:inherit;font-weight:400;font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.3}
+@media(max-width:560px){.idrow{grid-template-columns:1fr 1fr}.idrow>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--edge)}.idrow>div:nth-child(2){border-left:0}.idrow>div{padding:10px 14px 11px}}
+.chip{background:linear-gradient(180deg,rgba(32,20,13,.97),rgba(13,8,6,.97));
+  border:1px solid var(--edge-hi);border-top:3px solid #ff8a2a;padding:13px 15px;
+  box-shadow:0 6px 22px rgba(0,0,0,.6)}
+.chip .k{font-family:Cinzel,Georgia,serif;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  color:#b08350;margin:0 0 5px}
+.chip .v{font-family:Cinzel,Georgia,serif;font-size:clamp(16px,2.3vw,20px);font-weight:700;color:var(--ember);
+  line-height:1.15;margin:0}
+.chip .s{font-size:12.5px;color:var(--dim);margin:3px 0 0;line-height:1.3}
+.idnote{font-size:12.5px;color:var(--dim);margin:11px 2px 0}
+
+/* ---------- seams ---------- */
+.seam{height:46px;margin:30px 0 24px;pointer-events:none;
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.seam svg{display:block;width:100%;height:100%}
+
+/* ---------- sections ---------- */
+h2{font-family:Cinzel,Georgia,serif;font-size:clamp(15px,2.3vw,19px);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:11px}
+h2::before{content:"";width:11px;height:11px;transform:rotate(45deg);flex:none;
+  background:linear-gradient(135deg,#ffe36a,#ff4a12);box-shadow:0 0 10px #ff7a1c}
+
+.intent{position:relative;background:linear-gradient(180deg,rgba(26,16,11,.96),rgba(12,7,5,.97));
+  border:1px solid var(--edge-hi);padding:26px 28px 28px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:900px){.intent{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:34px;align-items:stretch}}
+.intent::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,transparent,#ff7a1a 18%,#ffd27a 50%,#ff7a1a 82%,transparent)}
+.intent::after{content:"";position:absolute;right:-70px;bottom:-110px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,96,16,.19),rgba(255,96,16,0) 68%);pointer-events:none}
+.intent .lead{position:relative;margin:0;font-family:Cinzel,Georgia,serif;font-weight:700;
+  font-size:clamp(20px,3vw,30px);line-height:1.2;text-wrap:balance;
+  background:linear-gradient(170deg,#fff3d4 0%,#ffcf7e 42%,#ff8c22 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.count{position:relative;display:grid;gap:14px;align-content:start}
+.count p{margin:0;display:grid;grid-template-columns:minmax(2.6em,auto) 1fr;gap:14px;align-items:center}
+.count .n{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1;text-align:right;font-variant-numeric:lining-nums;
+  background:linear-gradient(170deg,#fff3d4 0%,#ffcf7e 42%,#ff8c22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.count .w{font-size:clamp(14.5px,1.6vw,16px);line-height:1.35;color:var(--text)}
+@media(min-width:900px){.count{border-right:1px solid var(--edge);padding-right:30px;height:100%}}
+@media(max-width:899px){.count{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.count p{grid-template-columns:1fr;gap:4px;align-items:start}.count .n{text-align:left}}
+@media(max-width:520px){.count{grid-template-columns:1fr}.count p{grid-template-columns:minmax(2.6em,auto) 1fr;gap:12px;align-items:center}.count .n{text-align:right}}
+.intent .body{position:relative;min-width:0}
+.intent .body p{max-width:74ch;margin:0 0 15px;font-size:clamp(15.5px,1.8vw,17px);line-height:1.6}
+.intent .body p:last-child{margin-bottom:0}
+.intent b{color:var(--ember);font-weight:600}
+
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.pil{position:relative;background:linear-gradient(180deg,rgba(30,18,12,.96),rgba(12,7,5,.97));
+  border:1px solid #6d3a1c;padding:17px 18px 19px;overflow:hidden}
+.pil::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;
+  background:linear-gradient(90deg,transparent,#ff6a16,#ffd27a,#ff6a16,transparent);opacity:.8}
+
+.pil h3{font-family:Cinzel,Georgia,serif;font-size:19px;color:#ffc94d;margin:0 0 9px;font-weight:700;line-height:1.15}
+.pil p{margin:0;font-size:14.5px;color:var(--text);line-height:1.45}
+.pil b{color:var(--gold);font-weight:600}
+
+/* ---------- stats ---------- */
+h2 .cap{font-family:Spectral,Georgia,serif;font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--dim)}
+section+section{margin-top:34px}
+@media(max-width:600px){h2:has(.cap){flex-wrap:wrap;row-gap:4px}h2 .cap{flex-basis:100%;padding-left:22px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:11px}
+@media(min-width:900px){.stats{grid-template-columns:repeat(5,1fr)}.stats.six{grid-template-columns:repeat(6,1fr)}}
+.st{background:rgba(10,6,5,.9);border:1px solid var(--edge);padding:12px 14px;text-align:center}
+.st .v{font-family:Cinzel,Georgia,serif;font-size:clamp(19px,2.8vw,25px);font-weight:700;color:var(--ember);
+  line-height:1.1;font-variant-numeric:tabular-nums}
+.st .k{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.st.bad .v{color:#ff8a6a}
+
+/* ---------- next ---------- */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:13px}
+.go{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;
+  background:linear-gradient(180deg,rgba(28,18,12,.96),rgba(12,7,5,.97));
+  border:1px solid var(--edge-hi);border-left:3px solid var(--fire);padding:16px 18px;
+  transition:border-color .15s,transform .15s,box-shadow .15s}
+.go:hover{border-color:#ffb24a;transform:translateY(-2px);box-shadow:0 8px 26px rgba(255,90,14,.18)}
+.go:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.go .t{font-family:Cinzel,Georgia,serif;font-size:17px;color:var(--ember);font-weight:700;margin:0 0 6px}
+.go .d{font-size:13.5px;color:var(--dim);margin:0;line-height:1.4}
+
+.footfire{height:140px;margin:34px 0 0;pointer-events:none;opacity:.9;
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)))}
+.footfire svg{display:block;width:100%;height:100%}
+
+/* skin: pages sit on the shell's basalt ground */
+html,body{background:transparent!important}
+body{background-image:none!important}
+::selection{background:#ff7a1c;color:#160803}
+*{scrollbar-color:#6d4f2e #0d0907;scrollbar-width:thin}
+h2,h3{text-shadow:0 1px 0 rgba(0,0,0,.8)}
+.chip,.st,.pil,.go{border-color:transparent!important;border-radius:3px;background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(11,8,6,.97)) padding-box,linear-gradient(165deg,#8d6c3d 0%,#3a2a1d 20%,#17100b 55%,#5e4426 100%) border-box!important;box-shadow:inset 0 1px 0 rgba(255,220,165,.09),inset 0 -1px 0 rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.65)!important}
+.go:hover,.go:focus-visible{filter:brightness(1.25)}
+.bandfire,.footfire,.opener{display:none!important}.idwrap{margin-top:6px!important}
+</style></head><body>
+<div class="wrap">
+
+  <section class="opener">
+    <div class="bandfire" aria-hidden="true">
+<svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+  <filter id="hmfa" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.020 0.005" numOctaves="5" seed="7" result="n">
+      <animate attributeName="baseFrequency" dur="10s"
+        values="0.020 0.005;0.027 0.0075;0.023 0.006;0.020 0.005" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="62" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.1"/>
+  </filter>
+  <filter id="hmfb" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.036 0.008" numOctaves="4" seed="29" result="n">
+      <animate attributeName="baseFrequency" dur="7s"
+        values="0.036 0.008;0.047 0.012;0.040 0.009;0.036 0.008" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.8"/>
+  </filter>
+  <filter id="hmfc" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.060 0.014" numOctaves="3" seed="53" result="n">
+      <animate attributeName="baseFrequency" dur="4.6s"
+        values="0.060 0.014;0.078 0.020;0.066 0.016;0.060 0.014" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.8"/>
+  </filter>
+  <filter id="hmp0" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.030 0.006" numOctaves="4" seed="11" result="n">
+      <animate attributeName="baseFrequency" dur="6s" values="0.030 0.006;0.042 0.010;0.030 0.006" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="66" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <filter id="hmp1" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.044 0.009" numOctaves="4" seed="37" result="n">
+      <animate attributeName="baseFrequency" dur="4.8s" values="0.044 0.009;0.058 0.014;0.044 0.009" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="52" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="2.8"/>
+  </filter>
+  <filter id="hmp2" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.026 0.0055" numOctaves="5" seed="71" result="n">
+      <animate attributeName="baseFrequency" dur="8s" values="0.026 0.0055;0.035 0.008;0.026 0.0055" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="74" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <filter id="hmwarp" x="-6%" y="-40%" width="112%" height="180%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="13" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="hmbigG" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+  <filter id="hmmidG" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+
+  <linearGradient id="hmdeep" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#d03103"/><stop offset=".30" stop-color="#ef4a05" stop-opacity=".88"/>
+    <stop offset=".66" stop-color="#ff7f12" stop-opacity=".38"/><stop offset="1" stop-color="#ffae3c" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hmmid" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ff7408"/><stop offset=".38" stop-color="#ffa21c" stop-opacity=".78"/>
+    <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hmcore" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ffdc8e"/><stop offset=".36" stop-color="#ffc247" stop-opacity=".70"/>
+    <stop offset="1" stop-color="#fff0c0" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hmplume" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ffcf63"/><stop offset=".16" stop-color="#ff8f14" stop-opacity=".88"/>
+    <stop offset=".54" stop-color="#ef4a05" stop-opacity=".40"/><stop offset="1" stop-color="#ff7a12" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="hmheat" cx=".5" cy="1" r=".75">
+    <stop offset="0" stop-color="#ff6a16" stop-opacity=".30"/>
+    <stop offset=".5" stop-color="#b8300a" stop-opacity=".11"/>
+    <stop offset="1" stop-color="#2a0c04" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hmlava" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff5a12"/><stop offset=".22" stop-color="#ffd264"/>
+    <stop offset=".46" stop-color="#ff7a12"/><stop offset=".68" stop-color="#ffdd80"/>
+    <stop offset=".88" stop-color="#ff6a16"/><stop offset="1" stop-color="#ff4a0a"/>
+  </linearGradient>
+  <linearGradient id="hmrock" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#241009"/><stop offset=".5" stop-color="#140803"/><stop offset="1" stop-color="#0a0504"/>
+  </linearGradient>
+  <linearGradient id="hmside" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#a0a0a0"/><stop offset=".20" stop-color="#fff"/>
+    <stop offset=".80" stop-color="#fff"/><stop offset=".93" stop-color="#a0a0a0"/><stop offset="1" stop-color="#000"/>
+  </linearGradient>
+  <mask id="hmsideM"><rect width="1200" height="190" fill="url(#hmside)"/></mask>
+  <clipPath id="hmlip"><rect x="-80" y="-190" width="1600" height="355"/></clipPath>
+
+  <path id="hmc1" d="M-20 156L104 146L212 160L318 142L430 158L540 140L648 157L762 141L870 159L982 143L1094 156L1220 145"/>
+  <path id="hmc2" d="M318 142L302 166L290 190M540 140L560 164L552 190M762 141L746 167L758 190M982 143L1002 165L994 190M104 146L90 168M870 159L884 172"/>
+  <path id="hmc3" d="M212 160L226 174M430 158L416 172M648 157L634 175M1094 156L1108 173"/>
+</defs>
+
+<rect y="158" width="1200" height="32" fill="url(#hmrock)"/>
+<ellipse cx="600" cy="166" rx="700" ry="148" fill="url(#hmheat)"/>
+
+<g mask="url(#hmsideM)">
+ <g clip-path="url(#hmlip)">
+  <!-- low sheet of fire hugging the crack -->
+  <g filter="url(#hmfa)" opacity=".72"><rect x="-70" y="96" width="1580" height="76" fill="url(#hmdeep)"/></g>
+  <g filter="url(#hmfb)" opacity=".66"><rect x="-70" y="115" width="1580" height="57" fill="url(#hmmid)"/></g>
+
+  <!-- taller plumes erupting where the branches meet -->
+  <g filter="url(#hmp0)"><rect x="44" y="84" width="120" height="86" fill="url(#hmplume)" opacity=".6"><animate attributeName="opacity" dur="5.5s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hmp1)"><rect x="238" y="42" width="160" height="128" fill="url(#hmplume)" opacity=".6"><animate attributeName="opacity" dur="7.2s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hmp2)"><rect x="440" y="63" width="200" height="107" fill="url(#hmplume)" opacity=".6"><animate attributeName="opacity" dur="8.9s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hmp0)"><rect x="702" y="84" width="120" height="86" fill="url(#hmplume)" opacity=".6"><animate attributeName="opacity" dur="10.6s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hmp1)"><rect x="902" y="42" width="160" height="128" fill="url(#hmplume)" opacity=".6"><animate attributeName="opacity" dur="5.5s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hmp2)"><rect x="994" y="63" width="200" height="107" fill="url(#hmplume)" opacity=".6"><animate attributeName="opacity" dur="7.2s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g>
+
+  <!-- bright core right at the lip -->
+  <g filter="url(#hmfc)" opacity=".62"><rect x="-70" y="134" width="1580" height="36" fill="url(#hmcore)"/></g>
+ </g>
+
+  <!-- the fissures -->
+  <g filter="url(#hmwarp)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#hmbigG)" stroke="#ff3c08" stroke-width="24" opacity=".72">
+      <use href="#hmc1"/><use href="#hmc2"/>
+      <animate attributeName="opacity" dur="4.4s" values=".56;.84;.56" repeatCount="indefinite"/>
+    </g>
+    <g filter="url(#hmmidG)" stroke="#ff7f14" stroke-width="10" opacity=".88">
+      <use href="#hmc1"/><use href="#hmc2"/>
+    </g>
+    <g stroke="url(#hmlava)" stroke-width="4.5"><use href="#hmc1"/><use href="#hmc2"/></g>
+    <g stroke="#ffe8b4" stroke-width="1.4" opacity=".55">
+      <use href="#hmc1"/><use href="#hmc2"/>
+      <animate attributeName="opacity" dur="3.3s" values=".34;.70;.34" repeatCount="indefinite"/>
+    </g>
+    <g stroke="#ff8a22" stroke-width="2.2" opacity=".40" filter="url(#hmmidG)"><use href="#hmc3"/></g>
+    <g stroke="#ffb866" stroke-width=".9" opacity=".42"><use href="#hmc3"/></g>
+  </g>
+
+  <g fill="#ffc14e"><circle cx="50" cy="154" r="1.3" opacity="0"><animate attributeName="cy" dur="6.5s" values="154;28" repeatCount="indefinite"/><animate attributeName="cx" dur="6.5s" values="50;75" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.5s" values="0;0.7;0.35;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="102" cy="160" r="1.2" opacity="0"><animate attributeName="cy" dur="9.2s" values="160;47" repeatCount="indefinite"/><animate attributeName="cx" dur="9.2s" values="102;112" repeatCount="indefinite"/><animate attributeName="opacity" dur="9.2s" values="0;0.43;0.21;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="187" cy="158" r="1.7" opacity="0"><animate attributeName="cy" dur="6.7s" values="158;25" repeatCount="indefinite"/><animate attributeName="cx" dur="6.7s" values="187;158" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.7s" values="0;0.71;0.35;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="273" cy="159" r="1.3" opacity="0"><animate attributeName="cy" dur="10.8s" values="159;17" repeatCount="indefinite"/><animate attributeName="cx" dur="10.8s" values="273;267" repeatCount="indefinite"/><animate attributeName="opacity" dur="10.8s" values="0;0.61;0.3;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="322" cy="146" r="1.7" opacity="0"><animate attributeName="cy" dur="7.7s" values="146;65" repeatCount="indefinite"/><animate attributeName="cx" dur="7.7s" values="322;310" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.7s" values="0;0.55;0.28;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="406" cy="150" r="1.1" opacity="0"><animate attributeName="cy" dur="7.8s" values="150;19" repeatCount="indefinite"/><animate attributeName="cx" dur="7.8s" values="406;389" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.8s" values="0;0.41;0.2;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="475" cy="157" r="1.3" opacity="0"><animate attributeName="cy" dur="9.3s" values="157;26" repeatCount="indefinite"/><animate attributeName="cx" dur="9.3s" values="475;447" repeatCount="indefinite"/><animate attributeName="opacity" dur="9.3s" values="0;0.54;0.27;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="563" cy="160" r="1.4" opacity="0"><animate attributeName="cy" dur="9.6s" values="160;40" repeatCount="indefinite"/><animate attributeName="cx" dur="9.6s" values="563;586" repeatCount="indefinite"/><animate attributeName="opacity" dur="9.6s" values="0;0.68;0.34;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="612" cy="155" r="1.0" opacity="0"><animate attributeName="cy" dur="6.5s" values="155;50" repeatCount="indefinite"/><animate attributeName="cx" dur="6.5s" values="612;610" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.5s" values="0;0.74;0.37;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="703" cy="155" r="1.1" opacity="0"><animate attributeName="cy" dur="7.6s" values="155;52" repeatCount="indefinite"/><animate attributeName="cx" dur="7.6s" values="703;705" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.6s" values="0;0.49;0.24;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="786" cy="150" r="1.7" opacity="0"><animate attributeName="cy" dur="10.1s" values="150;49" repeatCount="indefinite"/><animate attributeName="cx" dur="10.1s" values="786;778" repeatCount="indefinite"/><animate attributeName="opacity" dur="10.1s" values="0;0.58;0.29;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="825" cy="158" r="2.2" opacity="0"><animate attributeName="cy" dur="11.9s" values="158;33" repeatCount="indefinite"/><animate attributeName="cx" dur="11.9s" values="825;818" repeatCount="indefinite"/><animate attributeName="opacity" dur="11.9s" values="0;0.56;0.28;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="930" cy="147" r="1.9" opacity="0"><animate attributeName="cy" dur="6.9s" values="147;67" repeatCount="indefinite"/><animate attributeName="cx" dur="6.9s" values="930;930" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.9s" values="0;0.79;0.4;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="987" cy="151" r="1.8" opacity="0"><animate attributeName="cy" dur="10.5s" values="151;31" repeatCount="indefinite"/><animate attributeName="cx" dur="10.5s" values="987;1008" repeatCount="indefinite"/><animate attributeName="opacity" dur="10.5s" values="0;0.66;0.33;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="1076" cy="151" r="1.0" opacity="0"><animate attributeName="cy" dur="11.0s" values="151;75" repeatCount="indefinite"/><animate attributeName="cx" dur="11.0s" values="1076;1050" repeatCount="indefinite"/><animate attributeName="opacity" dur="11.0s" values="0;0.61;0.3;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="1143" cy="155" r="1.1" opacity="0"><animate attributeName="cy" dur="7.9s" values="155;37" repeatCount="indefinite"/><animate attributeName="cx" dur="7.9s" values="1143;1129" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.9s" values="0;0.75;0.38;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle></g>
+</g>
+</svg></div>
+    <div class="in">
+      <p class="eyebrow">Path of Exile 2 &middot; Warrior &middot; Titan &middot; Build overview</p>
+      <span class="ver">Hoss&rsquo; Lava Titan Build &mdash; Version 1.0</span>
+    </div>
+  </section>
+
+
+  <section class="idwrap">
+    <dl class="idrow">
+      <div><dt>Level</dt><dd><!--snap:level-->74<!--/snap--></dd><dd class="s">All six Acts done, mapping</dd></div>
+      <div><dt>League</dt><dd>Conquerors of Wraeclast</dd><dd class="s">Temporary league, not Standard</dd></div>
+      <div><dt>Mode</dt><dd>Softcore</dd><dd class="s">Trade, not solo self-found</dd></div>
+    </dl>
+  </section>
+
+  <div class="seam" aria-hidden="true">
+<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" class="seamsvg">
+<defs>
+  <filter id="s1w" x="-10%" y="-200%" width="120%" height="500%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.05" numOctaves="3" seed="21" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="s1gl" x="-20%" y="-400%" width="140%" height="900%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <linearGradient id="s1lg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff5a0e" stop-opacity="0"/>
+    <stop offset=".12" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/>
+    <stop offset=".88" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ff5a0e" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g filter="url(#s1w)">
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s1lg)" stroke-width="9" filter="url(#s1gl)" opacity=".75">
+    <animate attributeName="opacity" dur="5.2s" values=".55;.85;.6;.55" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s1lg)" stroke-width="2.2" stroke-linecap="round">
+    <animate attributeName="opacity" dur="3.7s" values=".8;1;.75;.8" repeatCount="indefinite"/>
+  </path>
+</g>
+</svg></div>
+
+  <section>
+    <h2>Build Description</h2>
+    <div class="intent">
+      <div class="count">
+        <p><span class="n">8</span><span class="w">fissures from Volcanic Fissure</span></p>
+        <p><span class="n">+10</span><span class="w">more from Forge Hammer, shattered by Infernal Cry</span></p>
+        <p><span class="n">&times;3</span><span class="w">Shockwave Totems slamming every one of them</span></p>
+      </div>
+      <div class="body">
+        <p><b>Volcanic Fissure</b> tears the ground open and leaves it molten for twelve seconds or more. Every other slam that lands on a fissure makes it erupt, and since 1.0 every fissure under a boss erupts on it at once. So the build is a count: <b>eight fissures</b> from Volcanic Fissure, up to <b>ten more</b> from Forge Hammer shattered by Infernal Cry, and <b>three Shockwave Totems</b> slamming all of them. Those eruptions are the largest single part of your boss damage, about 60% since patch 1.0.1 doubled them.</p>
+        <p>Each eruption is 60% of the hit that made the fissure, so everything scales the <b>size of one hit</b>: the physical roll on a slow two-handed mace, converted to fire by the skill and <b>Avatar of Fire</b>, then multiplied by five supports. <b>Mace Strike</b> fills the gaps for free and keeps the boss ignited. Four multipliers sit on top: <b>Rage</b> (1% more attack damage per point, 30 points), <b>War Banner</b> (25% more attack damage and 25% attack speed while it stands), <b>Ancestral Cry</b> (every slam boosted, every strike copied by two spirits, a slam under every step) and <b>Jagged Ground</b>, which Tectonic Ground leaves after each eruption and your totems detonate.</p>
+        <p>This version was rebuilt from tests, not guides. The tree, all 26 ascendancy combinations, every support, 325 uniques, and each rare modifier were run through the Path of Building 2 engine. The results were then audited for additional considerations that Path of Building does not calculate: Rage, Banners, Ancestral Cry, Totem hits, Jagged Ground, and time spent moving. The result &mdash; <b>3.17M DPS</b> while feeling invincible. Try it out for yourself!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true">
+<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" class="seamsvg">
+<defs>
+  <filter id="s2w" x="-10%" y="-200%" width="120%" height="500%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.05" numOctaves="3" seed="21" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="s2gl" x="-20%" y="-400%" width="140%" height="900%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <linearGradient id="s2lg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff5a0e" stop-opacity="0"/>
+    <stop offset=".12" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/>
+    <stop offset=".88" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ff5a0e" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g filter="url(#s2w)">
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s2lg)" stroke-width="9" filter="url(#s2gl)" opacity=".75">
+    <animate attributeName="opacity" dur="5.2s" values=".55;.85;.6;.55" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s2lg)" stroke-width="2.2" stroke-linecap="round">
+    <animate attributeName="opacity" dur="3.7s" values=".8;1;.75;.8" repeatCount="indefinite"/>
+  </path>
+</g>
+</svg></div>
+
+  <section>
+    <h2>The three jobs</h2>
+    <div class="pillars">
+      <article class="pil"><h3>Lay</h3>
+        <p>Keep eight <b>Volcanic Fissures</b> under the target and add <b>Forge Hammer</b>&rsquo;s five with every Infernal Cry. More burning ground is more hits per slam.</p></article>
+      <article class="pil"><h3>Erupt</h3>
+        <p>A fissure can erupt once every half second. Three <b>Shockwave Totems</b> get you two thirds of the way there without you pressing anything, and with <b>Ancestral Cry</b> up every step you take is another slam.</p></article>
+      <article class="pil"><h3>Endure</h3>
+        <p><b>Armour</b> doubled by Goregirdle and applied to elemental hits, <b>all four resistances capped</b>, and <b>Time of Need</b> healing every eight seconds.</p></article>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true">
+<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" class="seamsvg">
+<defs>
+  <filter id="s3w" x="-10%" y="-200%" width="120%" height="500%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.05" numOctaves="3" seed="21" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="s3gl" x="-20%" y="-400%" width="140%" height="900%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <linearGradient id="s3lg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff5a0e" stop-opacity="0"/>
+    <stop offset=".12" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/>
+    <stop offset=".88" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ff5a0e" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g filter="url(#s3w)">
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s3lg)" stroke-width="9" filter="url(#s3gl)" opacity=".75">
+    <animate attributeName="opacity" dur="5.2s" values=".55;.85;.6;.55" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s3lg)" stroke-width="2.2" stroke-linecap="round">
+    <animate attributeName="opacity" dur="3.7s" values=".8;1;.75;.8" repeatCount="indefinite"/>
+  </path>
+</g>
+</svg></div>
+
+  <section>
+    <h2>Where the build ends up</h2>
+    <div class="stats six">
+      <div class="st"><div class="v">3.17M</div><div class="k">Boss DPS (est.)</div></div>
+      <div class="st"><div class="v">100k</div><div class="k">Fissure hit, buffs up</div></div>
+      <div class="st"><div class="v">3,472</div><div class="k">Life</div></div>
+      <div class="st"><div class="v">19,830</div><div class="k">Armour</div></div>
+      <div class="st"><div class="v">26.8k</div><div class="k">Effective health</div></div>
+      <div class="st"><div class="v">7,392</div><div class="k">Physical hit survived</div></div>
+      <div class="st"><div class="v">77</div><div class="k">Fire res</div></div>
+      <div class="st"><div class="v">77</div><div class="k">Cold res</div></div>
+      <div class="st"><div class="v">77</div><div class="k">Light. res</div></div>
+      <div class="st"><div class="v">77</div><div class="k">Chaos res</div></div>
+      <div class="st"><div class="v">78<span style="font-size:.6em;color:var(--dim)">/74</span></div><div class="k">Mana in / out per s</div></div>
+      <div class="st"><div class="v">170<span style="font-size:.6em;color:var(--dim)">/171</span></div><div class="k">Spirit</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where you stand now<span class="cap">Level <!--snap:level-->74<!--/snap--> &middot; from the <!--snap:date-->27 Dec<!--/snap--> export</span></h2>
+    <div class="stats">
+      <div class="st"><div class="v"><!--snap:life-->1,730<!--/snap--></div><div class="k">Life</div></div>
+      <div class="st"><div class="v"><!--snap:armour-->6,535<!--/snap--></div><div class="k">Armour</div></div>
+      <div class="st"><div class="v"><!--snap:mana-->699<!--/snap--></div><div class="k">Mana</div></div>
+      <div class="st"><div class="v"><!--snap:spiritused-->100<!--/snap--><span style="font-size:.6em;color:var(--dim)">/<!--snap:spirit-->100<!--/snap--></span></div><div class="k">Spirit</div></div>
+      <div class="st"><div class="v"><!--snap:dps-->11.9k<!--/snap--></div><div class="k">Fissure DPS</div></div>
+      <div class="st"><div class="v"><!--snap:ehp-->6.3k<!--/snap--></div><div class="k">Effective health</div></div>
+      <div class="st"><div class="v"><!--snap:fireres-->52<!--/snap--></div><div class="k">Fire res</div></div>
+      <div class="st"><div class="v"><!--snap:coldres-->55<!--/snap--></div><div class="k">Cold res</div></div>
+      <div class="st"><div class="v"><!--snap:lightres-->57<!--/snap--></div><div class="k">Light. res</div></div>
+      <div class="st"><div class="v"><!--snap:chaosres-->26<!--/snap--></div><div class="k">Chaos res</div></div>
+    </div>
+  </section>
+
+  <div class="seam" aria-hidden="true">
+<svg viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" class="seamsvg">
+<defs>
+  <filter id="s4w" x="-10%" y="-200%" width="120%" height="500%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.013 0.05" numOctaves="3" seed="21" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="s4gl" x="-20%" y="-400%" width="140%" height="900%">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+  <linearGradient id="s4lg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff5a0e" stop-opacity="0"/>
+    <stop offset=".12" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset=".5" stop-color="#ffd27a" stop-opacity="1"/>
+    <stop offset=".88" stop-color="#ff7a1a" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#ff5a0e" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<g filter="url(#s4w)">
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s4lg)" stroke-width="9" filter="url(#s4gl)" opacity=".75">
+    <animate attributeName="opacity" dur="5.2s" values=".55;.85;.6;.55" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 23 L170 18 L330 27 L520 17 L700 26 L880 19 L1050 28 L1200 23"
+        fill="none" stroke="url(#s4lg)" stroke-width="2.2" stroke-linecap="round">
+    <animate attributeName="opacity" dur="3.7s" values=".8;1;.75;.8" repeatCount="indefinite"/>
+  </path>
+</g>
+</svg></div>
+
+  <section>
+    <h2>The rest of the plan</h2>
+    <div class="next">
+      <button type="button" class="go" data-go="skills">
+        <p class="t">Skills &amp; Supports</p>
+        <p class="d">Eleven skills, up to five supports each, with the gem level you need and a checkbox for every one.</p></button>
+      <button type="button" class="go" data-go="gear">
+        <p class="t">Gear</p>
+        <p class="d">The end-game kit laid out like your inventory, every modifier tested, plus the full numbers and resistance table.</p></button>
+      <button type="button" class="go" data-go="tree">
+        <p class="t">Passive Tree</p>
+        <p class="d">The real 1.0 tree with your allocation in gold, the tested plan in green, and the order to take it in.</p></button>
+    </div>
+  </section>
+
+  <div class="footfire" aria-hidden="true">
+<svg viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+  <filter id="hffa" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.020 0.005" numOctaves="5" seed="7" result="n">
+      <animate attributeName="baseFrequency" dur="10s"
+        values="0.020 0.005;0.027 0.0075;0.023 0.006;0.020 0.005" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="62" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.1"/>
+  </filter>
+  <filter id="hffb" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.036 0.008" numOctaves="4" seed="29" result="n">
+      <animate attributeName="baseFrequency" dur="7s"
+        values="0.036 0.008;0.047 0.012;0.040 0.009;0.036 0.008" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="0.8"/>
+  </filter>
+  <filter id="hffc" x="-20%" y="-80%" width="140%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.060 0.014" numOctaves="3" seed="53" result="n">
+      <animate attributeName="baseFrequency" dur="4.6s"
+        values="0.060 0.014;0.078 0.020;0.066 0.016;0.060 0.014" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="1.8"/>
+  </filter>
+  <filter id="hfp0" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.030 0.006" numOctaves="4" seed="11" result="n">
+      <animate attributeName="baseFrequency" dur="6s" values="0.030 0.006;0.042 0.010;0.030 0.006" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="66" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+  <filter id="hfp1" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.044 0.009" numOctaves="4" seed="37" result="n">
+      <animate attributeName="baseFrequency" dur="4.8s" values="0.044 0.009;0.058 0.014;0.044 0.009" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="52" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="2.8"/>
+  </filter>
+  <filter id="hfp2" x="-60%" y="-70%" width="220%" height="280%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.026 0.0055" numOctaves="5" seed="71" result="n">
+      <animate attributeName="baseFrequency" dur="8s" values="0.026 0.0055;0.035 0.008;0.026 0.0055" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="74" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="3.2"/>
+  </filter>
+  <filter id="hfwarp" x="-6%" y="-40%" width="112%" height="180%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="13" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="hfbigG" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+  <filter id="hfmidG" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+
+  <linearGradient id="hfdeep" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#d03103"/><stop offset=".30" stop-color="#ef4a05" stop-opacity=".88"/>
+    <stop offset=".66" stop-color="#ff7f12" stop-opacity=".38"/><stop offset="1" stop-color="#ffae3c" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hfmid" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ff7408"/><stop offset=".38" stop-color="#ffa21c" stop-opacity=".78"/>
+    <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hfcore" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ffdc8e"/><stop offset=".36" stop-color="#ffc247" stop-opacity=".70"/>
+    <stop offset="1" stop-color="#fff0c0" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="hfplume" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#ffcf63"/><stop offset=".16" stop-color="#ff8f14" stop-opacity=".88"/>
+    <stop offset=".54" stop-color="#ef4a05" stop-opacity=".40"/><stop offset="1" stop-color="#ff7a12" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="hfheat" cx=".5" cy="1" r=".75">
+    <stop offset="0" stop-color="#ff6a16" stop-opacity=".30"/>
+    <stop offset=".5" stop-color="#b8300a" stop-opacity=".11"/>
+    <stop offset="1" stop-color="#2a0c04" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="hflava" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#ff5a12"/><stop offset=".22" stop-color="#ffd264"/>
+    <stop offset=".46" stop-color="#ff7a12"/><stop offset=".68" stop-color="#ffdd80"/>
+    <stop offset=".88" stop-color="#ff6a16"/><stop offset="1" stop-color="#ff4a0a"/>
+  </linearGradient>
+  <linearGradient id="hfrock" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#241009"/><stop offset=".5" stop-color="#140803"/><stop offset="1" stop-color="#0a0504"/>
+  </linearGradient>
+  <linearGradient id="hfside" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000"/><stop offset=".07" stop-color="#a0a0a0"/><stop offset=".20" stop-color="#fff"/>
+    <stop offset=".80" stop-color="#fff"/><stop offset=".93" stop-color="#a0a0a0"/><stop offset="1" stop-color="#000"/>
+  </linearGradient>
+  <mask id="hfsideM"><rect width="1200" height="140" fill="url(#hfside)"/></mask>
+  <clipPath id="hflip"><rect x="-80" y="-140" width="1600" height="255"/></clipPath>
+
+  <path id="hfc1" d="M-20 106L104 96L212 110L318 92L430 108L540 90L648 107L762 91L870 109L982 93L1094 106L1220 95"/>
+  <path id="hfc2" d="M318 92L302 116L290 140M540 90L560 114L552 140M762 91L746 117L758 140M982 93L1002 115L994 140M104 96L90 118M870 109L884 122"/>
+  <path id="hfc3" d="M212 110L226 124M430 108L416 122M648 107L634 125M1094 106L1108 123"/>
+</defs>
+
+<rect y="108" width="1200" height="32" fill="url(#hfrock)"/>
+<ellipse cx="600" cy="116" rx="700" ry="109" fill="url(#hfheat)"/>
+
+<g mask="url(#hfsideM)">
+ <g clip-path="url(#hflip)">
+  <!-- low sheet of fire hugging the crack -->
+  <g filter="url(#hffa)" opacity=".72"><rect x="-70" y="63" width="1580" height="59" fill="url(#hfdeep)"/></g>
+  <g filter="url(#hffb)" opacity=".66"><rect x="-70" y="77" width="1580" height="45" fill="url(#hfmid)"/></g>
+
+  <!-- taller plumes erupting where the branches meet -->
+  <g filter="url(#hfp0)"><rect x="44" y="54" width="120" height="66" fill="url(#hfplume)" opacity=".6"><animate attributeName="opacity" dur="5.5s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hfp1)"><rect x="238" y="23" width="160" height="97" fill="url(#hfplume)" opacity=".6"><animate attributeName="opacity" dur="7.2s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hfp2)"><rect x="440" y="39" width="200" height="81" fill="url(#hfplume)" opacity=".6"><animate attributeName="opacity" dur="8.9s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hfp0)"><rect x="702" y="54" width="120" height="66" fill="url(#hfplume)" opacity=".6"><animate attributeName="opacity" dur="10.6s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hfp1)"><rect x="902" y="23" width="160" height="97" fill="url(#hfplume)" opacity=".6"><animate attributeName="opacity" dur="5.5s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g><g filter="url(#hfp2)"><rect x="994" y="39" width="200" height="81" fill="url(#hfplume)" opacity=".6"><animate attributeName="opacity" dur="7.2s" values=".34;.66;.45;.34" repeatCount="indefinite"/></rect></g>
+
+  <!-- bright core right at the lip -->
+  <g filter="url(#hffc)" opacity=".62"><rect x="-70" y="91" width="1580" height="29" fill="url(#hfcore)"/></g>
+ </g>
+
+  <!-- the fissures -->
+  <g filter="url(#hfwarp)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#hfbigG)" stroke="#ff3c08" stroke-width="24" opacity=".72">
+      <use href="#hfc1"/><use href="#hfc2"/>
+      <animate attributeName="opacity" dur="4.4s" values=".56;.84;.56" repeatCount="indefinite"/>
+    </g>
+    <g filter="url(#hfmidG)" stroke="#ff7f14" stroke-width="10" opacity=".88">
+      <use href="#hfc1"/><use href="#hfc2"/>
+    </g>
+    <g stroke="url(#hflava)" stroke-width="4.5"><use href="#hfc1"/><use href="#hfc2"/></g>
+    <g stroke="#ffe8b4" stroke-width="1.4" opacity=".55">
+      <use href="#hfc1"/><use href="#hfc2"/>
+      <animate attributeName="opacity" dur="3.3s" values=".34;.70;.34" repeatCount="indefinite"/>
+    </g>
+    <g stroke="#ff8a22" stroke-width="2.2" opacity=".40" filter="url(#hfmidG)"><use href="#hfc3"/></g>
+    <g stroke="#ffb866" stroke-width=".9" opacity=".42"><use href="#hfc3"/></g>
+  </g>
+
+  <g fill="#ffc14e"><circle cx="49" cy="96" r="2.1" opacity="0"><animate attributeName="cy" dur="7.0s" values="96;24" repeatCount="indefinite"/><animate attributeName="cx" dur="7.0s" values="49;77" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.0s" values="0;0.77;0.39;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="90" cy="103" r="1.7" opacity="0"><animate attributeName="cy" dur="11.2s" values="103;25" repeatCount="indefinite"/><animate attributeName="cx" dur="11.2s" values="90;78" repeatCount="indefinite"/><animate attributeName="opacity" dur="11.2s" values="0;0.49;0.24;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="163" cy="98" r="2.2" opacity="0"><animate attributeName="cy" dur="9.4s" values="98;40" repeatCount="indefinite"/><animate attributeName="cx" dur="9.4s" values="163;150" repeatCount="indefinite"/><animate attributeName="opacity" dur="9.4s" values="0;0.76;0.38;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="268" cy="101" r="1.9" opacity="0"><animate attributeName="cy" dur="7.4s" values="101;20" repeatCount="indefinite"/><animate attributeName="cx" dur="7.4s" values="268;277" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.4s" values="0;0.54;0.27;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="328" cy="104" r="2.2" opacity="0"><animate attributeName="cy" dur="8.6s" values="104;16" repeatCount="indefinite"/><animate attributeName="cx" dur="8.6s" values="328;350" repeatCount="indefinite"/><animate attributeName="opacity" dur="8.6s" values="0;0.48;0.24;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="415" cy="105" r="1.7" opacity="0"><animate attributeName="cy" dur="6.8s" values="105;36" repeatCount="indefinite"/><animate attributeName="cx" dur="6.8s" values="415;397" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.8s" values="0;0.79;0.4;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="477" cy="103" r="1.8" opacity="0"><animate attributeName="cy" dur="11.6s" values="103;35" repeatCount="indefinite"/><animate attributeName="cx" dur="11.6s" values="477;488" repeatCount="indefinite"/><animate attributeName="opacity" dur="11.6s" values="0;0.63;0.32;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="567" cy="98" r="2.1" opacity="0"><animate attributeName="cy" dur="11.3s" values="98;28" repeatCount="indefinite"/><animate attributeName="cx" dur="11.3s" values="567;583" repeatCount="indefinite"/><animate attributeName="opacity" dur="11.3s" values="0;0.71;0.35;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="617" cy="100" r="1.6" opacity="0"><animate attributeName="cy" dur="9.6s" values="100;56" repeatCount="indefinite"/><animate attributeName="cx" dur="9.6s" values="617;623" repeatCount="indefinite"/><animate attributeName="opacity" dur="9.6s" values="0;0.44;0.22;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="675" cy="96" r="1.3" opacity="0"><animate attributeName="cy" dur="9.5s" values="96;52" repeatCount="indefinite"/><animate attributeName="cx" dur="9.5s" values="675;665" repeatCount="indefinite"/><animate attributeName="opacity" dur="9.5s" values="0;0.5;0.25;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="771" cy="108" r="1.2" opacity="0"><animate attributeName="cy" dur="7.9s" values="108;52" repeatCount="indefinite"/><animate attributeName="cx" dur="7.9s" values="771;745" repeatCount="indefinite"/><animate attributeName="opacity" dur="7.9s" values="0;0.46;0.23;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="840" cy="104" r="2.1" opacity="0"><animate attributeName="cy" dur="6.3s" values="104;5" repeatCount="indefinite"/><animate attributeName="cx" dur="6.3s" values="840;822" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.3s" values="0;0.73;0.36;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="939" cy="96" r="1.2" opacity="0"><animate attributeName="cy" dur="6.0s" values="96;38" repeatCount="indefinite"/><animate attributeName="cx" dur="6.0s" values="939;911" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.0s" values="0;0.57;0.28;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="981" cy="100" r="1.4" opacity="0"><animate attributeName="cy" dur="8.6s" values="100;44" repeatCount="indefinite"/><animate attributeName="cx" dur="8.6s" values="981;985" repeatCount="indefinite"/><animate attributeName="opacity" dur="8.6s" values="0;0.44;0.22;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="1070" cy="104" r="2.1" opacity="0"><animate attributeName="cy" dur="6.8s" values="104;53" repeatCount="indefinite"/><animate attributeName="cx" dur="6.8s" values="1070;1100" repeatCount="indefinite"/><animate attributeName="opacity" dur="6.8s" values="0;0.41;0.2;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle><circle cx="1144" cy="109" r="1.4" opacity="0"><animate attributeName="cy" dur="10.3s" values="109;28" repeatCount="indefinite"/><animate attributeName="cx" dur="10.3s" values="1144;1128" repeatCount="indefinite"/><animate attributeName="opacity" dur="10.3s" values="0;0.47;0.23;0" keyTimes="0;0.12;0.62;1" repeatCount="indefinite"/></circle></g>
+</g>
+</svg></div>
+</div>
+
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.go'); if(!b) return;
+  try{ parent.postMessage({__go:1,tab:b.dataset.go},'*'); }catch(err){}
+});
+</script>
+
+<script>
+(function(){
+function px(){try{
+  var b=document.body; if(!b) return;
+  var h=0, cs=b.children;
+  for(var i=0;i<cs.length;i++){ var r=cs[i].getBoundingClientRect(); if(r.height) h=Math.max(h,r.bottom); }
+  var st=getComputedStyle(b);
+  h+=parseFloat(st.paddingBottom||0)+parseFloat(st.marginBottom||0);
+  h=Math.ceil(h);
+  var w0=document.querySelector('.wrap')||cs[0], wr=w0?w0.getBoundingClientRect():null;
+  if(h>200) parent.postMessage({__fit:1,name:location.pathname.split('/').pop(),h:h,l:wr?Math.round(wr.left):0,w:wr?Math.round(wr.width):0},'*');
+}catch(e){}}
+addEventListener('load',function(){px();setTimeout(px,350);setTimeout(px,1200);});
+addEventListener('resize',px);
+if(window.ResizeObserver){try{new ResizeObserver(px).observe(document.documentElement)}catch(e){}}
+setInterval(px,1500);
+})();
+</script>
+</body></html>

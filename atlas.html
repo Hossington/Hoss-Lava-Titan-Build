@@ -1,0 +1,324 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><title>Hoss' Lava Titan Build atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#0a0605; --panel:#15100c; --edge:#3a2a1d; --edge-hi:#6d4f2e; --gold:#d9b872; --gold-dim:#9a7f4e;
+  --text:#ded0b6; --dim:#93836b; --fire:#ff6a16; --ember:#ffd98a; --add:#56e08d; --blue:#8fc4ff; --warn:#ff9a74;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;color:var(--text);font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1320px;margin:0 auto}
+h2{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.08em;font-size:15px;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h3{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.06em;font-size:13px;text-transform:uppercase;color:var(--gold-dim);margin:16px 0 6px}
+.brief{border:1px solid var(--edge);border-top:3px solid var(--fire);background:linear-gradient(180deg,rgba(32,19,11,.92),rgba(20,12,8,.92));padding:14px 16px;margin:0 0 14px;border-radius:3px}
+.brief p{margin:0 0 8px;max-width:95ch}.brief p:last-child{margin:0}.brief b{color:var(--ember)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{font:600 13px Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--gold);background:#140d09;border:1px solid var(--edge-hi);border-radius:3px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{color:#160803;background:linear-gradient(180deg,#ffd98a,#ff9a28);border-color:#ffb347}
+.chip:focus-visible,.tb button:focus-visible,.step:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.chip small{font:400 12px Spectral,serif;opacity:.8;margin-left:6px;letter-spacing:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;align-items:start}
+@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;border:1px solid var(--edge-hi);border-radius:3px;overflow:hidden;background:#05070b;height:700px;touch-action:none;min-width:0}
+@media(max-width:960px){.mapbox{height:520px}}
+canvas{display:block;width:100%;height:100%;cursor:grab}
+canvas.drag{cursor:grabbing}
+.tb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.tb button{width:36px;height:36px;font:600 18px Cinzel,serif;color:var(--gold);background:rgba(20,13,9,.9);border:1px solid var(--edge-hi);border-radius:3px;cursor:pointer}
+.hint{position:absolute;left:10px;bottom:10px;font-size:12.5px;color:var(--dim);background:rgba(8,6,5,.72);padding:4px 8px;border-radius:2px;pointer-events:none}
+.legend{position:absolute;left:10px;top:10px;display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--dim);background:rgba(8,6,5,.72);padding:5px 9px;border-radius:2px;pointer-events:none;max-width:calc(100% - 70px)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#tip{position:absolute;z-index:5;max-width:340px;min-width:220px;pointer-events:none;background:linear-gradient(180deg,#1d140e,#0e0907);border:1px solid var(--edge-hi);border-radius:3px;padding:10px 12px;box-shadow:0 14px 34px rgba(0,0,0,.7);font-size:14px}
+#tip .nm{font:600 15px Cinzel,Georgia,serif;color:var(--ember);letter-spacing:.04em}
+#tip .ty{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+#tip .s{color:var(--blue);margin:2px 0}
+#tip .op{margin:3px 0;padding-left:16px;position:relative;color:var(--text)}
+#tip .op::before{content:"\25C7";position:absolute;left:0;color:var(--dim)}
+#tip .op.now::before{content:"\25C6";color:var(--add)}
+#tip .op.end::before{content:"\25C6";color:var(--fire)}
+#tip .op.now.end::before{color:var(--ember)}
+#tip .tag{font-size:11.5px;color:var(--dim);margin-left:6px}
+#tip .why{margin-top:7px;padding-top:7px;border-top:1px solid var(--edge);color:var(--gold)}
+.panel{border:1px solid var(--edge);border-radius:3px;background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(11,8,6,.97));padding:12px;min-width:0}
+.prog{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.prog b{font:600 20px Cinzel,serif;color:var(--ember);font-variant-numeric:tabular-nums}
+.bar{height:5px;background:#241810;border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b5430c,#ffb347)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.acts button{font:14px Spectral,serif;color:var(--gold);background:#140d09;border:1px solid var(--edge-hi);border-radius:3px;padding:5px 10px;cursor:pointer}
+.steps{list-style:none;margin:0;padding:0;max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+@media(max-width:960px){.steps{max-height:420px}}
+.step{display:grid;grid-template-columns:26px 22px minmax(0,1fr);gap:6px;align-items:start;padding:6px 6px;border:1px solid transparent;border-radius:3px;cursor:pointer}
+.step:hover{border-color:var(--edge-hi);background:rgba(255,160,60,.05)}
+.step.next{border-color:var(--fire);background:rgba(255,106,22,.08)}
+.step.done{opacity:.58}
+.step .no{font:600 13px Cinzel,serif;color:var(--gold-dim);font-variant-numeric:tabular-nums;text-align:right;padding-top:2px}
+.step input{width:16px;height:16px;margin:3px 0 0;accent-color:#ff8a2a}
+.step .t{min-width:0}
+.step .t b{color:var(--text);font-weight:600}
+.step .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-left:6px}
+.step .k.K{color:var(--fire)}.step .k.N{color:var(--gold)}.step .k.U{color:var(--add)}
+.step .c{display:block;font-size:13px;color:var(--dim);margin-top:1px}
+.step .c em{font-style:normal;color:var(--add)}.step .c u{text-decoration:none;color:var(--fire)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:0 0 6px}.panel li b{color:var(--ember)}
+.fine{font-size:13.5px;color:var(--dim)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.mcol{min-width:0}.mcol h3{margin:0 0 2px;color:var(--gold)}.mcol h3 .rec{font:400 12px Spectral,serif;letter-spacing:0;text-transform:none;color:var(--add);margin-left:6px}
+.mp{border:1px solid var(--edge);border-radius:3px;padding:7px 9px;margin-top:6px;font-size:14px}
+.mp.on{border-color:var(--add);background:rgba(86,224,141,.06)}
+.mp b{color:var(--text)}.mp .row{font-size:11.5px;color:var(--dim);margin-left:8px;text-transform:uppercase;letter-spacing:.06em}
+.mp .pk{float:right;font-size:12px;color:var(--add)}.mp .pk.end{color:var(--fire)}
+.mp .ms{display:block;color:var(--blue);font-size:13px;margin-top:2px}
+footer{margin-top:18px;font-size:12.5px;color:var(--dim)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head><body><div class="wrap">
+  <div class="brief">
+    <p><b>The Atlas tree is shared by every character and never needs a respec.</b> The core tree takes 75 points and there are more points on offer than that, so you will fill it. What matters is the <b>order</b> you take nodes in and which option you pick on each <b>choice node</b>, and choices can be changed at any time.</p>
+    <p>This order is built for <b>maximum loot</b> on a wide-area slam build. Where a choice trades safety for drops, it shows two picks: <span style="color:var(--add)">&#9670; now</span>, while resistances and life are still catching up, and <span style="color:var(--fire)">&#9670; end game</span>, once the kit on the Gear tab is on.</p>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Atlas tree"></div>
+
+  <div class="main">
+    <div class="mapbox" id="box">
+      <canvas id="cv" aria-label="Atlas passive tree map"></canvas>
+      <div class="legend"><span><i style="background:#ffd98a"></i>Ticked</span><span><i style="background:#ff6a16"></i>Take next</span><span><i style="background:#6a5a48"></i>Later</span></div>
+      <div class="tb"><button id="zi" type="button" aria-label="Zoom in">+</button><button id="zo" type="button" aria-label="Zoom out">&minus;</button><button id="zf" type="button" aria-label="Show whole Atlas" title="Whole Atlas">&#9711;</button></div>
+      <div class="hint" id="hint">Drag to pan. Click the map, then scroll to zoom.</div>
+      <div id="tip" hidden></div>
+    </div>
+    <aside class="panel">
+      <div class="prog"><h2 id="tname" style="margin:0">Core Atlas</h2><span><b id="pdone">0</b> / <span id="ptot">75</span> points</span></div>
+      <div class="bar"><i id="pbar" style="width:0%"></i></div>
+      <div class="acts"><button id="bnext" type="button">Tick next</button><button id="bundo" type="button">Untick last</button><button id="bclr" type="button">Clear this tree</button></div>
+      <ol class="steps" id="steps"></ol>
+    </aside>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <h2>Atlas Masters</h2>
+    <p class="fine" style="margin:0 0 10px;max-width:100ch">Separate from the trees above. Each Master has 12 passives in four rows, a row unlocks per mission, and once the quest is done you run up to 4 at a time from <b>one</b> Master. They can be switched freely. Doryani fits this order best: three of his passives multiply the strongbox, Magic-pack and Waystone nodes you take first.</p>
+    <div class="mgrid" id="masters"></div>
+    <p class="fine" style="margin:10px 0 0">Jado is the pick for hunting uniques (In The Wrong Hands, Trove Seekers, Long Days, Keen Appraisal). Hilda leans on harder bosses. Passive wording is the 1.0 text on poe2db.tw.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Why this order</h2>
+      <ul>
+        <li><b>Strongboxes, shrines and essences first.</b> They are loot you can take at your current gear. Two notables on neighbouring spokes open each of the three Eons nodes.</li>
+        <li><b>Eons of Contamination third.</b> 110% increased Magic Monsters is the biggest density jump on the tree, and it adds 10% Waystones from map bosses.</li>
+        <li><b>Adaptive Biology and Mutating Monsters</b> next: +1 modifier on every Rare, and each modifier is worth at least 100% rarity on its drops.</li>
+        <li><b>Rogue Exiles and Summoning Circles go late in the first ring.</b> Both add a boss-class fight to the map, and your resistances are still between 26% and 52%. Fellow Outcasts is already ticked because you took it first; Atlas points cannot be refunded, and it costs nothing in the long run since every node gets taken.</li>
+        <li><b>Desert Adept is last of its ring.</b> It makes Desert monsters 20% tougher and doubles Rare effectiveness there.</li>
+        <li><b>Healing the Land and Environment of the Exceptional open the top section:</b> Fracturing Orbs from Cleansed monsters, and Rare tablets with an extra modifier.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>How to read the choices</h2>
+      <ul>
+        <li><b>Effectiveness</b> is not free loot. Every 2% gives monsters 2% more toughness for 1% more items and 1% more experience (wiki, 1.0). Pack Size gives the items without the toughness, so it is the pick until you overkill.</li>
+        <li><b>Price-dependent picks</b> (essence types, orb conversions, unique types, Wombgifts, Abyss items) are marked. The game data has no prices, so check the trade site and switch freely.</li>
+        <li><b>City histories</b> make a city count as a second biome. Each is set to the biome whose Mastery you picked for loot.</li>
+        <li><b>Five unique-map nodes are free.</b> They are ticked as soon as you reach the node beside them.</li>
+      </ul>
+      <h3>Not confirmed</h3>
+      <p class="fine">Which Fortress map unlocks which section is not in the data file. A published guide lists the outer ring as needing a Gateway or Enigma Chamber and the top section as needing the Burning Monolith or the Halls; nodes you cannot take yet will show as locked in game, so take the next one on the list that you can. Side-tree point totals come from counting nodes.</p>
+    </section>
+  </div>
+  <footer>Atlas tree data, node art and wording: Path of Exile 2 by Grinding Gear Games, 1.0 export from poe2db.tw, re-checked unchanged on patch 1.0.1 (28 December 2026). Order and picks are this guide's own.</footer>
+</div>
+
+<script>
+(function(){
+function px(){try{
+  var b=document.body; if(!b) return;
+  var h=0, cs=b.children;
+  for(var i=0;i<cs.length;i++){ var r=cs[i].getBoundingClientRect(); if(r.height) h=Math.max(h,r.bottom); }
+  var st=getComputedStyle(b);
+  h+=parseFloat(st.paddingBottom||0)+parseFloat(st.marginBottom||0);
+  h=Math.ceil(h);
+  var w0=document.querySelector('.wrap')||cs[0], wr=w0?w0.getBoundingClientRect():null;
+  if(h>200) parent.postMessage({__fit:1,name:location.pathname.split('/').pop(),h:h,l:wr?Math.round(wr.left):0,w:wr?Math.round(wr.width):0},'*');
+}catch(e){}}
+addEventListener('load',function(){px();setTimeout(px,350);setTimeout(px,1200);});
+addEventListener('resize',px);
+if(window.ResizeObserver){try{new ResizeObserver(px).observe(document.documentElement)}catch(e){}}
+setInterval(px,1500);
+})();
+</script>
+
+<script>
+(function(){
+var D=null, IMG={}, cv=document.getElementById('cv'), ctx=cv.getContext('2d'), box=document.getElementById('box');
+var view={x:0,y:-3300,s:.07}, cur=0, hover=null, engaged=false, KEY='hlt-atlas-v2', ticks=null;
+try{ticks=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){ticks=null}
+if(!ticks||typeof ticks!=='object')ticks={'1963':1};   /* Hoss took Fellow Outcasts first */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}}
+var TINT=['255,140,40','200,40,40','170,70,255','190,200,215','70,170,255','90,220,110','255,90,60'];
+var SIZE={s:[68,102],N:[98,152],K:[138,218],U:[68,102],S:[0,290]};
+var FR={s:['PSSkillFrame','PSSkillFrameHighlighted','PSSkillFrameActive'],U:['PSSkillFrame','PSSkillFrameHighlighted','PSSkillFrameActive'],
+        N:['NotableFrameUnallocated','NotableFrameCanAllocate','NotableFrameAllocated'],K:['KeystoneFrameUnallocated','KeystoneFrameCanAllocate','KeystoneFrameAllocated'],
+        S:['WormholeFrameAllocated','WormholeFrameAllocated','WormholeFrameAllocated']};
+var KN={s:'Small',N:'Notable',K:'Choice node',U:'Free unique-map node',S:'Start'};
+var orderNo={}, nextOf=[];
+
+function img(src){return new Promise(function(res){var i=new Image();i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+Promise.all([fetch('atlas-data.json').then(function(r){return r.json()}),img('atlas/skills.webp'),img('atlas/frame.webp')]).then(function(a){
+  D=a[0];IMG.sk=a[1];IMG.fr=a[2];
+  D.trees.forEach(function(t,ti){t.order.forEach(function(id,i){orderNo[id]=i+1});});
+  D.trees.forEach(function(t){ticks[t.start]=1});
+  chips(); refresh(); fit(null); resize(); masters();
+}).catch(function(e){document.getElementById('hint').textContent='Could not load the Atlas data.'});
+
+function isOn(id){return !!ticks[id]}
+function computeNext(){nextOf=D.trees.map(function(t){for(var i=0;i<t.order.length;i++){if(!isOn(t.order[i]))return t.order[i]}return null})}
+function pts(t){var n=0;t.order.forEach(function(id){if(isOn(id)&&D.nodes[id].k!=='U')n++});return n}
+
+function chips(){
+  var c=document.getElementById('chips');c.innerHTML='';
+  D.trees.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',i===cur?'true':'false');
+    b.innerHTML=t.name+'<small>'+pts(t)+'/'+t.pts+'</small>';b.onclick=function(){cur=i;chips();list();fit(t);};c.appendChild(b)});
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function short(s){return s.length>46?s.slice(0,44)+'\u2026':s}
+function list(){
+  var t=D.trees[cur], ol=document.getElementById('steps');ol.innerHTML='';
+  document.getElementById('tname').textContent=t.name;
+  var p=pts(t);document.getElementById('pdone').textContent=p;document.getElementById('ptot').textContent=t.pts;document.getElementById('pbar').style.width=(100*p/t.pts)+'%';
+  var nx=nextOf[cur];
+  t.order.forEach(function(id,i){
+    var n=D.nodes[id], li=document.createElement('li');li.className='step'+(isOn(id)?' done':'')+(id===nx?' next':'');li.tabIndex=0;li.dataset.id=id;
+    var c='';
+    if(n.v&&n.p){c=n.p[0]===n.p[1]?'<em>&#9670; '+esc(short(n.v[n.p[0]]))+'</em>':'<em>&#9670; now: '+esc(short(n.v[n.p[0]]))+'</em><br><u>&#9670; end game: '+esc(short(n.v[n.p[1]]))+'</u>';}
+    else if(n.k!=='s'){c=esc(short(n.st[0]||''));}
+    li.innerHTML='<span class="no">'+(i+1)+'</span><input type="checkbox" aria-label="Taken: '+esc(n.n)+'"'+(isOn(id)?' checked':'')+'><span class="t"><b>'+esc(n.n)+'</b><span class="k '+n.k+'">'+(n.k==='s'?'':KN[n.k])+'</span>'+(c?'<span class="c">'+c+'</span>':'')+'</span>';
+    li.querySelector('input').addEventListener('click',function(e){e.stopPropagation();toggle(id,this.checked)});
+    li.addEventListener('click',function(){fly(id)});
+    li.addEventListener('keydown',function(e){if(e.key==='Enter'){fly(id)}});
+    ol.appendChild(li);
+  });
+  var el=ol.querySelector('.next');if(el){ol.scrollTop=Math.max(0,el.offsetTop-ol.offsetTop-60)}
+}
+function toggle(id,on){
+  if(on)ticks[id]=1;else delete ticks[id];
+  save();refresh();
+}
+function refresh(){computeNext();chips();list();draw()}
+document.getElementById('bnext').onclick=function(){var id=nextOf[cur];if(id){ticks[id]=1;save();refresh();fly(nextOf[cur]||id)}};
+document.getElementById('bundo').onclick=function(){var t=D.trees[cur];for(var i=t.order.length-1;i>=0;i--){if(isOn(t.order[i])){delete ticks[t.order[i]];break}}save();refresh()};
+function masters(){var box=document.getElementById('masters');if(!box||!D.masters)return;var by={};D.masters.forEach(function(m){(by[m.master]=by[m.master]||[]).push(m)});
+  var UN={"Doryani's Science":'Unlock: clear a Corrupted Nexus',"Jado's Spycraft":'Unlock: complete an Anomaly map',"Hilda's Hunting":"Unlock: visit Hilda's Campsite, south-west of the start"},h='';
+  ["Doryani's Science","Jado's Spycraft","Hilda's Hunting"].forEach(function(k){var L=by[k]||[];h+='<div class="mcol"><h3>'+esc(k)+(k.indexOf('Doryani')===0?' <span class="rec">recommended</span>':'')+'</h3><p class="fine">'+UN[k]+'</p>';
+    L.forEach(function(m){h+='<div class="mp'+(m.pick?' on':'')+'"><b>'+esc(m.name)+'</b><span class="row">row '+m.row+'</span>'+(m.pick?'<span class="pk '+m.pick+'">'+(m.pick==='both'?'pick':m.pick==='now'?'pick now':'pick at end game')+'</span>':'')+'<span class="ms">'+esc(m.stats.join(' / '))+'</span></div>'});h+='</div>'});
+  box.innerHTML=h}
+document.getElementById('bclr').onclick=function(){D.trees[cur].order.forEach(function(id){delete ticks[id]});save();refresh()};
+
+/* ---------- view ---------- */
+var W=0,H=0,dpr=1;
+function resize(){var r=box.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw()}
+addEventListener('resize',resize);
+function fit(t){
+  var b=t?t.box:[-4700,-6500,4700,-150], pad=t?260:200;
+  var r=box.getBoundingClientRect(), w=r.width||800,h=r.height||600;
+  var s=Math.min(w/(b[2]-b[0]+2*pad),h/(b[3]-b[1]+2*pad));
+  anim({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,s:Math.min(s,.62)});
+}
+function fly(id){var n=D.nodes[id];if(!n)return;hover=id;anim({x:n.x,y:n.y,s:Math.max(view.s,.34)});}
+var raf=0;
+function anim(to){cancelAnimationFrame(raf);var from={x:view.x,y:view.y,s:view.s},t0=performance.now(),red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(now){var k=red?1:Math.min(1,(now-t0)/420);k=1-Math.pow(1-k,3);view.x=from.x+(to.x-from.x)*k;view.y=from.y+(to.y-from.y)*k;view.s=from.s+(to.s-from.s)*k;draw();if(k<1)raf=requestAnimationFrame(step)}
+  raf=requestAnimationFrame(step)}
+function sx(x){return (x-view.x)*view.s+W/2}function sy(y){return (y-view.y)*view.s+H/2}
+function zoomAt(px,py,f){var wx=(px-W/2)/view.s+view.x, wy=(py-H/2)/view.s+view.y;view.s=Math.max(.045,Math.min(1.1,view.s*f));view.x=wx-(px-W/2)/view.s;view.y=wy-(py-H/2)/view.s;draw()}
+document.getElementById('zi').onclick=function(){zoomAt(W/2,H/2,1.35)};
+document.getElementById('zo').onclick=function(){zoomAt(W/2,H/2,1/1.35)};
+document.getElementById('zf').onclick=function(){fit(null)};
+
+/* ---------- drawing ---------- */
+function edgePath(e){
+  var A=D.nodes[e[0]],B=D.nodes[e[1]];ctx.beginPath();
+  if(e.length>2){var cx=e[2],cy=e[3],r=e[4],a1=Math.atan2(A.y-cy,A.x-cx),a2=Math.atan2(B.y-cy,B.x-cx),d=a2-a1;
+    while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+    ctx.arc(sx(cx),sy(cy),r*view.s,a1,a1+d,d<0);}
+  else{ctx.moveTo(sx(A.x),sy(A.y));ctx.lineTo(sx(B.x),sy(B.y));}
+}
+function draw(){
+  if(!D)return;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070a10');g.addColorStop(1,'#090605');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* each tree sits on its own glow; the core gets an astrolabe of rings */
+  D.trees.forEach(function(t,i){var b=t.box,cx=sx((b[0]+b[2])/2),cy=sy((b[1]+b[3])/2),r=Math.max(b[2]-b[0],b[3]-b[1])*.72*view.s;
+    var rg=ctx.createRadialGradient(cx,cy,0,cx,cy,r);rg.addColorStop(0,'rgba('+TINT[i]+',.20)');rg.addColorStop(.55,'rgba('+TINT[i]+',.07)');rg.addColorStop(1,'rgba('+TINT[i]+',0)');
+    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill();});
+  var c0=D.nodes[D.trees[0].start];ctx.save();ctx.translate(sx(c0.x),sy(c0.y));
+  [520,1180,1900,2700,3600].forEach(function(r,i){ctx.beginPath();ctx.arc(0,0,r*view.s,0,7);ctx.strokeStyle='rgba(217,184,114,'+(i%2?.10:.06)+')';ctx.lineWidth=Math.max(1,(i%2?10:26)*view.s);ctx.stroke();
+    if(view.s>.06){ctx.strokeStyle='rgba(217,184,114,.12)';ctx.lineWidth=1;for(var a=0;a<48;a++){var an=a*Math.PI/24,r1=(r+30)*view.s,r2=(r+(a%4?70:130))*view.s;ctx.beginPath();ctx.moveTo(Math.cos(an)*r1,Math.sin(an)*r1);ctx.lineTo(Math.cos(an)*r2,Math.sin(an)*r2);ctx.stroke()}}});
+  ctx.restore();
+  /* links: dim pass, then lit pass */
+  ctx.lineCap='round';
+  D.edges.forEach(function(e){edgePath(e);ctx.strokeStyle='rgba(120,98,70,.55)';ctx.lineWidth=Math.max(1,9*view.s);ctx.stroke()});
+  D.edges.forEach(function(e){if(isOn(e[0])&&isOn(e[1])){edgePath(e);ctx.strokeStyle='rgba(255,190,90,.30)';ctx.lineWidth=Math.max(2,26*view.s);ctx.stroke();edgePath(e);ctx.strokeStyle='#ffd98a';ctx.lineWidth=Math.max(1.2,9*view.s);ctx.stroke()}});
+  var pulse=.5+.5*Math.sin(performance.now()/420);
+  for(var id in D.nodes){var n=D.nodes[id],X=sx(n.x),Y=sy(n.y),sz=SIZE[n.k],fs=sz[1]*view.s;
+    if(X<-fs||Y<-fs||X>W+fs||Y>H+fs)continue;
+    var on=isOn(id),nx=nextOf[n.t]===id,st=on?2:(nx?1:0);
+    if(nx){ctx.beginPath();ctx.arc(X,Y,fs*(.62+.10*pulse),0,7);ctx.fillStyle='rgba(255,106,22,'+(.22+.20*pulse)+')';ctx.fill()}
+    if(n.ic&&IMG.sk){var is=sz[0]*view.s;ctx.save();ctx.beginPath();ctx.arc(X,Y,is/2,0,7);ctx.clip();ctx.globalAlpha=on||nx?1:.5;ctx.drawImage(IMG.sk,n.ic[0],n.ic[1],n.ic[2],n.ic[3],X-is/2,Y-is/2,is,is);ctx.restore()}
+    var f=D.frames[FR[n.k][st]];
+    if(f&&IMG.fr){ctx.globalAlpha=on||nx||n.k==='S'?1:.82;ctx.drawImage(IMG.fr,f[0],f[1],f[2],f[3],X-fs/2,Y-fs/2,fs,fs*f[3]/f[2]);ctx.globalAlpha=1}
+    if(id===hover){ctx.beginPath();ctx.arc(X,Y,fs*.56,0,7);ctx.strokeStyle='#fff3c4';ctx.lineWidth=2;ctx.stroke()}
+    if(view.s>.2&&n.k!=='S'&&!on&&n.t===cur){var no=orderNo[id],bw=view.s>.34?12:9;ctx.font='600 '+bw+'px Cinzel, Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      var tw=ctx.measureText(no).width+8,by=Y+fs/2+bw*.5;ctx.fillStyle=nx?'#ff6a16':'rgba(12,8,6,.88)';ctx.strokeStyle=nx?'#ffd98a':'#6d4f2e';ctx.lineWidth=1;rr(X-tw/2,by-bw*.75,tw,bw*1.5,3);ctx.fill();ctx.stroke();ctx.fillStyle=nx?'#160803':'#d9b872';ctx.fillText(no,X,by+.5)}
+    if(view.s>.42&&n.k!=='s'&&n.k!=='S'){ctx.font='600 12px Cinzel, Georgia, serif';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='rgba(8,6,5,.75)';var w2=ctx.measureText(n.n).width+10;ctx.fillRect(X-w2/2,Y-fs/2-19,w2,17);ctx.fillStyle=on?'#ffd98a':'#cdbd9f';ctx.fillText(n.n,X,Y-fs/2-4)}
+  }
+  /* tree names */
+  D.trees.forEach(function(t,i){var s=D.nodes[t.start],b=t.box;if(view.s>.3)return;var px=Math.max(13,Math.min(26,260*view.s));ctx.font='700 '+px+'px Cinzel, Georgia, serif';ctx.textAlign='center';ctx.textBaseline='bottom';
+    var X=sx((b[0]+b[2])/2),Y=sy(b[1])-10*Math.max(.4,view.s*6);ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillText(t.name.toUpperCase(),X+1,Y+1);ctx.fillStyle=i===cur?'#ffd98a':'#b79a66';ctx.fillText(t.name.toUpperCase(),X,Y)});
+  if(nextOf.some(function(x){return x})&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(draw.p);draw.p=requestAnimationFrame(function(){draw()})}
+}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+/* ---------- pointer ---------- */
+var P={},drag=null,moved=0,pinch=0;
+function pick(px,py){var best=null,bd=1e9;for(var id in D.nodes){var n=D.nodes[id],dx=sx(n.x)-px,dy=sy(n.y)-py,d=Math.sqrt(dx*dx+dy*dy),r=Math.max(12,SIZE[n.k][1]*view.s*.5);if(d<r&&d<bd){bd=d;best=id}}return best}
+function loc(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);P[e.pointerId]=loc(e);var ks=Object.keys(P);moved=0;
+  if(ks.length===1){drag={p:loc(e),x:view.x,y:view.y};cv.classList.add('drag')}
+  else if(ks.length===2){var a=P[ks[0]],b=P[ks[1]];pinch=Math.hypot(a[0]-b[0],a[1]-b[1]);drag=null}});
+cv.addEventListener('pointermove',function(e){if(!D)return;var p=loc(e);
+  if(P[e.pointerId]){P[e.pointerId]=p;var ks=Object.keys(P);
+    if(ks.length===2&&pinch){var a=P[ks[0]],b=P[ks[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pinch);pinch=d;return}
+    if(drag){var dx=p[0]-drag.p[0],dy=p[1]-drag.p[1];moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));view.x=drag.x-dx/view.s;view.y=drag.y-dy/view.s;tip(null);draw();return}}
+  var h=pick(p[0],p[1]);if(h!==hover){hover=h;draw()}tip(h,p)});
+function up(e){delete P[e.pointerId];pinch=0;cv.classList.remove('drag');
+  if(drag&&moved<6){var p=loc(e),h=pick(p[0],p[1]);
+    if(h){hover=h;var n=D.nodes[h];if(n.t!==cur){cur=n.t;chips();list()}var li=document.querySelector('.step[data-id="'+h+'"]');if(li){var ol=li.parentNode;ol.scrollTop=Math.max(0,li.offsetTop-ol.offsetTop-60)}tip(h,p);draw()}}
+  drag=null}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',function(){if(!drag){hover=null;tip(null);draw()}});
+function setEngaged(v){engaged=v;document.getElementById('hint').textContent=v?'Scroll to zoom. Click outside the map to scroll the page again.':'Drag to pan. Click the map, then scroll to zoom.'}
+box.addEventListener('pointerdown',function(){setEngaged(true)});
+document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))setEngaged(false)},true);
+box.addEventListener('wheel',function(e){if(!D||(!engaged&&!e.ctrlKey))return;e.preventDefault();var p=loc(e);zoomAt(p[0],p[1],e.deltaY>0?1/1.16:1.16)},{passive:false});
+
+var tipEl=document.getElementById('tip');
+function tip(id,p){
+  if(!id){tipEl.hidden=true;return}
+  var n=D.nodes[id],h='<div class="nm">'+esc(n.n)+'</div><div class="ty">'+KN[n.k]+(n.k!=='S'?' &middot; step '+orderNo[id]+' of '+D.trees[n.t].order.length+' in '+esc(D.trees[n.t].name):'')+'</div>';
+  n.st.forEach(function(s){h+='<div class="s">'+esc(s)+'</div>'});
+  if(n.v){n.v.forEach(function(o,i){var now=n.p&&n.p[0]===i,end=n.p&&n.p[1]===i;h+='<div class="op'+(now?' now':'')+(end?' end':'')+'">'+esc(o)+(now&&end?'<span class="tag">pick</span>':now?'<span class="tag">pick now</span>':end?'<span class="tag">pick at end game</span>':'')+'</div>'});
+    if(n.p){h+='<div class="why">'+esc(n.p[3])+(n.p[2]==='price'?' <span class="tag">price-dependent</span>':n.p[2]==='open'?' <span class="tag">default, not a firm call</span>':'')+'</div>'}}
+  if(n.k==='U'){h+='<div class="why">Costs no point.</div>'}
+  tipEl.innerHTML=h;tipEl.hidden=false;
+  var bw=box.clientWidth,bh=box.clientHeight,tw=tipEl.offsetWidth,th=tipEl.offsetHeight,x=p[0]+18,y=p[1]+18;
+  if(x+tw>bw-8)x=Math.max(8,p[0]-tw-18);if(y+th>bh-8)y=Math.max(8,bh-th-8);tipEl.style.left=x+'px';tipEl.style.top=y+'px';
+}
+})();
+</script>
+</body></html>

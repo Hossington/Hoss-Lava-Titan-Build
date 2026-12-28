@@ -1,0 +1,816 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><title>Hoss' Lava Titan Build gear</title><style>
+:root{
+  --bg:#0a0605; --panel:#15100c; --panel2:#1c1410; --edge:#3a2a1d; --edge-hi:#6d4f2e;
+  --text:#ded0b6; --dim:#93836b; --gold:#d9b872; --fire:#ff6a16; --ember:#ffd98a;
+  --rare:#ffee77; --unique:#d98a3d; --magic:#8f8fff; --desecr:#5fe0b8;
+  --core:#ff8a3c; --good:#8fd98f; --bonus:#9a8d74;
+  --ok:#6fcf8e; --warn:#ff9a74;
+  --u:min(100.6px,calc((100vw - 106px)/10));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.5;
+  background:radial-gradient(90% 58% at 50% -12%,rgba(255,96,16,.20) 0%,rgba(120,36,8,.10) 38%,rgba(10,6,5,0) 72%),
+    linear-gradient(180deg,#160d08 0%,var(--bg) 46%);
+  background-attachment:fixed;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+  padding-block:8px 44px}
+.wrap{max-width:1080px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.jwhd{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.jwhd h2{margin:0}
+.jwic{flex:none;display:grid;place-items:center;width:64px;height:64px;border:1px solid #c9a227;background:radial-gradient(circle at 50% 45%,rgba(255,226,120,.16),rgba(20,12,8,.95) 70%);box-shadow:inset 0 0 12px rgba(0,0,0,.8),0 0 10px rgba(201,162,39,.25)}
+.jwic{padding:0;color:inherit;font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.jwic:hover,.jwic:focus-visible,.jwic.pin{outline:none;border-color:var(--gold);box-shadow:0 0 14px rgba(255,170,60,.55),inset 0 0 18px rgba(255,120,30,.2)}
+.jwic img{width:54px;height:54px;image-rendering:auto;pointer-events:none}
+
+
+.hero{position:relative;margin-top:-1px;padding-block:30px 46px;overflow:hidden}
+.flamewrap{position:absolute;inset:auto -2% 0 -2%;height:132px;pointer-events:none;z-index:0;opacity:.78;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 44%,#000 74%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 44%,#000 74%,transparent 100%)}
+.flamewrap svg{display:block;width:100%;height:100%}
+.hero .inner{position:relative;z-index:1}
+h1{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.055em;margin:0;
+  font-size:clamp(28px,5.4vw,50px);line-height:1.06;text-wrap:balance;
+  background:linear-gradient(176deg,#fff6d2 2%,#ffd27a 30%,#ff9a28 62%,#e8530f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(255,110,25,.34))}
+.sub{color:var(--gold);margin:8px 0 0;font-size:clamp(14px,2vw,17px)}
+.sub b{color:var(--ember);font-weight:600}
+
+
+.note{background:linear-gradient(180deg,rgba(32,19,11,.92),rgba(20,12,8,.92));
+  border:1px solid var(--edge);border-left:3px solid var(--fire);padding:11px 15px;font-size:14.5px;margin:0 0 16px}
+.note b{color:var(--ember)}
+.legend{display:flex;flex-wrap:wrap;gap:7px 18px;font-size:13px;color:var(--dim);margin-bottom:18px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;border-radius:2px;font-family:Spectral,serif}
+.p-core{color:var(--core)}.p-good{color:var(--good)}.p-bonus{color:var(--bonus)}
+sup.fn{color:var(--fire);font-size:.68em;font-weight:700;margin-left:2px;letter-spacing:.02em}
+
+
+.stage{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.board{position:relative;padding:18px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge-hi);
+  box-shadow:0 0 0 3px #0a0605,0 0 40px rgba(255,90,20,.14),inset 0 0 40px rgba(0,0,0,.6);max-width:100%}
+.doll{display:grid;grid-template-columns:repeat(10,var(--u));grid-template-rows:repeat(6,var(--u));gap:4px}
+.slot{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;
+  padding:3px;border:1px solid var(--edge);background:linear-gradient(180deg,#120c09,#0b0706);color:var(--text);cursor:pointer;
+  font:inherit;overflow:hidden;min-width:0}
+.slot:hover,.slot:focus-visible,.slot.pin{outline:none;border-color:var(--gold);box-shadow:0 0 14px rgba(255,170,60,.45),inset 0 0 18px rgba(255,120,30,.14)}
+.slot .lab{position:absolute;top:4px;left:6px;right:4px;text-align:left;white-space:nowrap;overflow:hidden;font-size:min(11.5px,calc(var(--u)*.17));letter-spacing:.08em;text-transform:uppercase;color:var(--dim);z-index:2}
+.slot .nm{position:relative;z-index:2;font-family:Cinzel,Georgia,serif;font-size:min(18px,calc(var(--u)*.2));line-height:1.1;font-weight:500;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 1px 3px #000,0 0 8px #000}
+.slot .bs{position:relative;z-index:2;font-size:min(14px,calc(var(--u)*.16));color:var(--dim);line-height:1.1;margin-top:1px;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.slot img{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);max-width:82%;max-height:70%;
+  object-fit:contain;z-index:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8));pointer-events:none}
+.slot.rare{border-color:#6e6128}.slot.rare .nm{color:var(--rare)}
+.slot.unique{border-color:#7b4b1e}.slot.unique .nm{color:var(--unique)}
+.slot.magic{border-color:#3d3d86}.slot.magic .nm{color:var(--magic)}
+.slot.ghost{opacity:.35;cursor:default;border-style:dashed}
+.slot.compact .nm,.slot.compact .bs{display:none}
+.slot.compact img{top:50%;max-width:74%;max-height:76%}
+.slot.compact{justify-content:center}
+.slot .art{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:auto;height:66%;z-index:1;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.85));pointer-events:none}
+.socks{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:calc(var(--u)*.1);z-index:2;pointer-events:none}
+.socks.h{flex-direction:row}
+.sk{width:calc(var(--u)*.5);height:calc(var(--u)*.5);border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 42%,#2a2019 0%,#0b0807 72%);border:1.5px solid #b08a4a;
+  box-shadow:0 0 0 1.5px #1a120c,0 1px 5px rgba(0,0,0,.9),inset 0 0 6px rgba(0,0,0,.9)}
+.slot .socks img,.tip .ri{position:static;transform:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8));max-width:none;max-height:none}
+.slot .socks img{width:84%;height:84%;object-fit:contain}
+.ri{width:20px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:6px}
+.slot.flask .art{height:50%;top:50%}
+.slot.charm .art{height:46%;top:47%}
+.slot.charm .nm{font-size:max(10px,calc(var(--u)*.16))}
+.slot.flask .nm{font-size:max(10px,calc(var(--u)*.16))}
+.tabs{display:flex;gap:6px;justify-content:center;margin:0 0 10px}
+.tab{font-family:Cinzel,Georgia,serif;font-size:14px;letter-spacing:1px;color:var(--dim);background:#120c09;border:1px solid var(--edge);padding:6px 18px;cursor:pointer}
+.tab[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);background:#1f140c}
+.belt-row{display:flex;gap:4px;margin-top:10px;justify-content:center;flex-wrap:wrap}
+.belt-row .grp{display:flex;gap:4px;align-items:flex-start}
+.flask{width:calc(var(--u)*1.1);height:calc(var(--u)*1.7)}
+.charm{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1)}
+.sep{width:14px}
+.hint{font-size:13px;color:var(--dim);text-align:center;margin-top:12px}
+
+
+#tip{position:fixed;z-index:50;width:min(420px,calc(100vw - 20px));max-height:calc(100vh - 20px);overflow:auto;display:none;pointer-events:none;
+  background:rgba(7,5,4,.98);border:1px solid var(--edge-hi);box-shadow:0 10px 40px rgba(0,0,0,.85),0 0 0 2px #060403}
+#tip.pinned{pointer-events:auto}
+.t-head{text-align:center;padding:8px 10px 7px;border-bottom:1px solid var(--edge)}
+.t-head .n{font-family:Cinzel,Georgia,serif;font-size:19px;font-weight:700;line-height:1.15}
+.t-head .b{font-family:Cinzel,Georgia,serif;font-size:14px;margin-top:2px}
+.rare-h{background:linear-gradient(180deg,#3a3510,#1d1a08)}.rare-h .n,.rare-h .b{color:var(--rare)}
+.unique-h{background:linear-gradient(180deg,#4a2a0e,#25150a)}.unique-h .n,.unique-h .b{color:var(--unique)}
+.magic-h{background:linear-gradient(180deg,#1d1d4a,#101028)}.magic-h .n,.magic-h .b{color:var(--magic)}
+.t-body{text-align:center;padding:8px 12px;font-size:14px;line-height:1.5}
+.t-body .row{margin:0}
+.t-body .lab{color:var(--dim)}
+.t-body .aug{color:#9a9aff}
+.t-div{height:1px;margin:7px auto;width:88%;background:linear-gradient(90deg,transparent,var(--edge-hi),transparent)}
+.req{color:var(--dim);font-size:13.5px}
+.modlist{text-align:left;padding:4px 12px 10px;display:flex;flex-direction:column;gap:7px}
+.m{display:grid;grid-template-columns:auto 1fr;gap:7px;align-items:start;font-size:14px}
+.m .pill{align-self:start;margin-top:2px}
+.m .txt{color:var(--magic);line-height:1.35}
+.m.des .txt{color:var(--desecr)}
+.m.imp .txt{color:#a8a8ff}
+.m .rg{display:block;color:var(--dim);font-size:12.5px;margin-top:1px}
+.m .rg b{color:#bda887;font-weight:600}
+.t-tiers{padding:0 12px 10px;display:flex;flex-direction:column;gap:5px;font-size:13px}
+.t-tiers div{display:grid;grid-template-columns:72px 1fr;gap:8px}
+.t-tiers span.k{color:var(--gold);font-family:Cinzel,serif;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding-top:2px}
+.t-note{text-align:left;padding:9px 12px 11px;background:#140d09;border-top:2px solid var(--fire);font-size:13.5px;line-height:1.45}
+.t-note .nh{font-family:Cinzel,Georgia,serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.t-note ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:4px}
+.t-note li b{color:var(--gold);font-weight:600}
+
+
+.ledgers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:32px;align-items:start}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge);padding:16px 18px}
+.panel h2{font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.08em;color:var(--gold);margin:0 0 10px;font-weight:700;text-transform:uppercase}
+.panel p{margin:0 0 8px;font-size:14.5px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+td,th{padding:4px 5px;border-bottom:1px solid #2a1d14;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.5px}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.sum td,tr.sum th{border-top:1px solid var(--edge-hi);border-bottom:none;font-weight:600;color:var(--ember);padding-top:7px}
+tr.pen td{color:var(--warn)}
+tr.net td,tr.net th{border-top:2px solid var(--fire);font-weight:700;color:#fff}
+tr.net td.cap{color:var(--ok)}
+tr.net td.short{color:var(--warn)}
+.fine{font-size:12.5px;color:var(--dim)}
+.scroll{overflow-x:auto}
+.statname{color:var(--text)}
+.statsrc{color:var(--dim);font-size:12px;display:block}
+.rank{color:var(--fire);font-variant-numeric:tabular-nums;font-weight:600;width:18px}
+
+/* skin: pages sit on the shell's basalt ground */
+html,body{background:transparent!important}
+body{background-image:none!important}
+::selection{background:#ff7a1c;color:#160803}
+*{scrollbar-color:#6d4f2e #0d0907;scrollbar-width:thin}
+h2,h3{text-shadow:0 1px 0 rgba(0,0,0,.8)}
+.doll{max-width:100%}.slot{min-width:0}.slot.ghost{overflow:hidden}.slot .bs{white-space:normal;overflow-wrap:anywhere}
+.note,.panel{border-color:transparent!important;border-radius:3px;background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(11,8,6,.97)) padding-box,linear-gradient(165deg,#8d6c3d 0%,#3a2a1d 20%,#17100b 55%,#5e4426 100%) border-box!important;box-shadow:inset 0 1px 0 rgba(255,220,165,.09),inset 0 -1px 0 rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.65)!important}
+.slot{background:radial-gradient(120% 95% at 50% 26%,#221a14 0%,#0d0907 58%,#040302 100%)!important;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 12px 24px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,220,160,.07),0 1px 0 rgba(255,220,160,.06),0 6px 14px rgba(0,0,0,.5)}
+.slot.unique{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 12px 24px rgba(0,0,0,.8),inset 0 0 30px rgba(190,98,32,.30),0 6px 14px rgba(0,0,0,.5)}
+.slot.rare{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 12px 24px rgba(0,0,0,.8),inset 0 0 28px rgba(210,190,70,.13),0 6px 14px rgba(0,0,0,.5)}
+.slot.magic{box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 12px 24px rgba(0,0,0,.8),inset 0 0 26px rgba(110,110,255,.16),0 6px 14px rgba(0,0,0,.5)}
+.slot img,.slot .art{filter:drop-shadow(0 12px 10px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(255,150,60,.16)) contrast(1.07) saturate(1.08)}
+.slot:hover img,.slot.pin img{filter:drop-shadow(0 12px 10px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(255,160,70,.5)) contrast(1.1) saturate(1.15)}
+</style></head><body>
+
+
+<div class="wrap">
+  
+</div>
+
+
+<div class="wrap">
+  <p class="note"><b>Read the mod, not the number.</b> Each slot lists the modifiers that matter in priority order. The number beside each is a <b>realistic roll to shop for</b> &mdash; perfect rolls are mirror-tier and this kit does not need them. Every tooltip also gives a budget version you can wear tonight and a dream version to grow into.</p>
+  <div class="legend">
+    <span class="pill p-core">Core</span><span>the slot is not worth buying without it</span>
+    <span class="pill p-good">Good</span><span>take it when the price is right</span>
+    <span class="pill p-bonus">Bonus</span><span>filler, never pay extra for it</span>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <div class="stage">
+    <div class="board">
+      <div class="tabs" role="group" aria-label="Weapon set">
+        <button class="tab" id="tabI" aria-pressed="true" type="button">Weapon set I</button>
+        <button class="tab" id="tabII" aria-pressed="false" type="button">Weapon set II</button>
+      </div>
+      <div class="doll" id="doll"></div>
+      <div class="belt-row">
+        <div class="grp" id="flasks"></div>
+        <div class="sep"></div>
+        <div class="grp" id="charms"></div>
+      </div>
+      <div class="hint">Hover a slot for the detail. Click to pin it and scroll the notes (tap on a phone).</div>
+    </div>
+  </div>
+</div>
+
+
+<div id="tip" role="tooltip"></div>
+
+
+<div class="wrap">
+  <div class="ledgers">
+
+    <section class="panel">
+      <h2>End-game numbers</h2>
+      <p class="fine" style="margin-bottom:10px">Level 100, the gear on this page at top-tier rolls, the tree and gems from the other tabs, against Path of Building&rsquo;s pinnacle boss. Calculated in Path of Building 2 (0.28.1, patch 1.0.1 data).</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Survival</th><th class="r">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Life</td><td class="r">3,472</td></tr>
+          <tr><td>Armour</td><td class="r">19,830</td></tr>
+          <tr><td>Fire / Cold / Lightning / Chaos resistance</td><td class="r">77 / 77 / 77 / 77</td></tr>
+          <tr><td>Biggest physical hit survived</td><td class="r">7,392</td></tr>
+          <tr><td>Biggest fire / cold / lightning hit survived</td><td class="r">19,390 / 22,165 / 22,165</td></tr>
+          <tr><td>Biggest chaos hit survived</td><td class="r">17,462</td></tr>
+          <tr><td>Life recovery<span class="statsrc">37 regeneration + Time of Need every 8.1s</span></td><td class="r">about 115 / s</td></tr>
+          <tr><td>Mana spent vs regenerated</td><td class="r">74 / 78 per s</td></tr>
+          <tr><td>Spirit used<span class="statsrc">with Herald of Ash and Berserk both socketed; 171 needs Uhtred&rsquo;s Boon</span></td><td class="r">170 of 171</td></tr>
+          <tr><td>Strength / Dexterity / Intelligence<span class="statsrc">needed: 163 / 57 / 48</span></td><td class="r">205 / 70 / 70</td></tr>
+        </tbody>
+      </table></div>
+      <div class="scroll" style="margin-top:12px"><table>
+        <thead><tr><th>Damage per hit</th><th class="r">Now planned</th><th class="r">Old plan</th></tr></thead>
+        <tbody>
+          <tr><td>Volcanic Fissure hit</td><td class="r">62,610</td><td class="r">18,446</td></tr>
+          <tr><td>Each fissure eruption<span class="statsrc">60% of the hit since patch 1.0.1 (was 30%)</span></td><td class="r">37,570</td><td class="r">5,534</td></tr>
+          <tr><td>Forge Hammer impact</td><td class="r">272,800</td><td class="r">95,438</td></tr>
+          <tr><td>Forge Hammer fissure hit</td><td class="r">89,280</td><td class="r">31,037</td></tr>
+          <tr><td>Mace Strike<span class="statsrc">2.23 hits a second</span></td><td class="r">119,600</td><td class="r">26,400</td></tr>
+          <tr><td>Shockwave Totem slam<span class="statsrc">three totems, 1.11 slams a second each</span></td><td class="r">16,320</td><td class="r">&ndash;</td></tr>
+          <tr><td>Jagged Ground eruption<span class="statsrc">set off by a totem slam</span></td><td class="r">47,070</td><td class="r">&ndash;</td></tr>
+          <tr><td>Volcanic Step<span class="statsrc">Ancestral Cry, one per 1.2 metres moved</span></td><td class="r">126,500</td><td class="r">&ndash;</td></tr>
+          <tr><td>Volcanic Eruption<span class="statsrc">Ancestral Cry, per projectile</span></td><td class="r">58,560</td><td class="r">&ndash;</td></tr>
+          <tr><td>Multipliers on every hit of yours<span class="statsrc">not in the rows above</span></td><td class="r">Rage &times;1.28 &middot; War Banner &times;1.25</td><td class="r">&ndash;</td></tr>
+          <tr class="net"><td>Estimated boss damage per second</td><td class="r cap">3.17M</td><td class="r">0.14M</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine" style="margin-top:10px"><b>The hit numbers are Path of Building&rsquo;s</b>, before Rage and War Banner. The last row is my own rotation estimate built on them, because Path of Building does not model fissure eruptions, rage upkeep, banners, Ancestral Cry or Jagged Ground. It assumes eight Volcanic Fissure and ten Forge Hammer fissures kept up, three quarters of them under the boss, three totems, the boss ignited, a fifth of the fight spent moving, 28 Rage, War Banner up 91% of the time, Ancestral Cry up 71% of the time and Attrition averaging +15% over a one-minute fight. Standing still it is 3.34M. With Berserk on, 3.69M. Only your own ignites are counted toward Ancestral Cry&rsquo;s Glory; if totem ignites count too, it is 3.27M. The hits are a little lower than before because four tree points moved from damage to attack area, which adds more through bigger eruptions than it takes away.</p>
+      <p class="fine"><b>Why the fissure hit reads lower than the earlier 104k:</b> that figure included Elemental Conflux, which this character cannot run (it needs 103 Intelligence), and Fire Attunement, which Tectonic Ground replaced. With Rage and War Banner up, the same hit lands for about 100k.</p>
+      <p class="fine"><b>Protection:</b> 7,392 physical hit survived and 26,773 effective health, with 3,472 life. That is up from 5,750 and 21,008 before the 1.0.1 rerun. The gear did not change: Path of Building 0.28.1 now counts every campaign reward and the three Expedition Boons (Endgame tab), and it changed how it works out the largest hit you survive.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Final Build Resistances</h2>
+      <p class="fine" style="margin-bottom:10px">Top-tier rolls, as planned on this page.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Source</th><th class="r">Fire</th><th class="r">Cold</th><th class="r">Light.</th><th class="r">Chaos</th></tr></thead>
+        <tbody>
+          <tr><td>Helmet</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">45</td><td class="r">27</td></tr>
+          <tr><td class="fine">&#8627; Greater Glacial Rune</td><td class="r">&ndash;</td><td class="r">18</td><td class="r">&ndash;</td><td class="r">&ndash;</td></tr>
+          <tr><td>Body Armour</td><td class="r">&ndash;</td><td class="r">45</td><td class="r">&ndash;</td><td class="r">27</td></tr>
+          <tr><td class="fine">&#8627; Soul Core of Tacati</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">13</td></tr>
+          <tr><td>Gloves</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">45</td><td class="r">&ndash;</td></tr>
+          <tr><td class="fine">&#8627; Greater Glacial Rune</td><td class="r">&ndash;</td><td class="r">18</td><td class="r">&ndash;</td><td class="r">&ndash;</td></tr>
+          <tr><td>Boots</td><td class="r">&ndash;</td><td class="r">45</td><td class="r">&ndash;</td><td class="r">27</td></tr>
+          <tr><td class="fine">&#8627; Greater Desert Rune</td><td class="r">18</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">&ndash;</td></tr>
+          <tr><td>Amulet &mdash; Xoph's Blood</td><td class="r">100</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">&ndash;</td></tr>
+          <tr><td>Ring 1</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">45</td><td class="r">&ndash;</td></tr>
+          <tr><td>Ring 2 &mdash; all elements</td><td class="r">16</td><td class="r">16</td><td class="r">16</td><td class="r">&ndash;</td></tr>
+          <tr><td>Campaign rewards</td><td class="r">10</td><td class="r">10</td><td class="r">10</td><td class="r">&ndash;</td></tr>
+          <tr><td>Vorana&rsquo;s Boon<span class="statsrc">Expedition reward, Endgame tab</span></td><td class="r">5</td><td class="r">5</td><td class="r">5</td><td class="r">&ndash;</td></tr>
+          <tr class="sum"><td>Total Raw</td><td class="r">149</td><td class="r">157</td><td class="r">166</td><td class="r">94</td></tr>
+          <tr class="pen"><td>End-game penalty</td><td class="r">&minus;60</td><td class="r">&minus;60</td><td class="r">&minus;60</td><td class="r">0</td></tr>
+          <tr class="net"><td>Net, capped at 77</td><td class="r cap">77</td><td class="r cap">77</td><td class="r cap">77</td><td class="r cap">77</td></tr>
+          <tr><td class="fine">Spare above the cap</td><td class="r">12</td><td class="r">20</td><td class="r">29</td><td class="r">17</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine" style="margin-top:10px"><b>All four cap with no totem, jewel or tree node needed.</b> The spare is your room for lower rolls: fire has the least, so roll Xoph&rsquo;s Blood high or keep the Desert rune. Chaos is new here: the old plan stopped at 64%. All four cap at 77, not 75, because each Biostatic Ring adds 1% to every maximum resistance.</p>
+    </section>
+
+    <section class="panel">
+      <div class="jwhd"><button type="button" class="jwic" id="jewelPic" aria-label="Jewel: Dread Shard, rare Ruby"><img src="items/jewel.webp" alt="" width="54" height="54"></button><h2>Jewel: rare Ruby</h2></div>
+      <p>Ruby is the jewel base (the red, Strength jewel). Your tree has one socket, two points in. Look for a <b>rare Ruby</b> with the four modifiers below. Hover the picture (tap on a phone) to see it as it looks in game, with the planned rolls.</p>
+      <div class="scroll"><table><tbody>
+        <tr><td>Increased Fire Damage</td><td class="r">8&ndash;12%</td></tr>
+        <tr><td>Increased Damage with Maces</td><td class="r">9&ndash;12%</td></tr>
+        <tr><td>Increased Attack Speed</td><td class="r">2&ndash;4%</td></tr>
+        <tr><td>Increased Skill Effect Duration</td><td class="r">6&ndash;9%</td></tr>
+      </tbody></table></div>
+      <p class="fine" style="margin-top:9px">Worth <b>+5.4%</b> damage. The only thing that beats it is a <b>Prism of Belief rolled +3 Forge Hammer</b> (about 3% more); a +3 Volcanic Fissure Prism only ties, and other Prism rolls lose. Also tested: a Grand Spectrum (+1.2% protection) and the Fissure-chance suffix in place of skill duration (+4.7%). A second socket costs four points and is not worth them. The three Grand Spectrums from the old plan are gone: gear caps resistances without them.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Campaign reward choices</h2>
+      <p class="fine" style="margin-bottom:8px">Several are still ahead of you. Each option was tested.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Reward</th><th>Take</th><th class="r">Effect</th></tr></thead>
+        <tbody>
+          <tr><td>Tribal Medicine<span class="statsrc">Act 4</span></td><td>30% Global Armour</td><td class="r">+2% hit survived</td></tr>
+          <tr><td>Venom Draught<span class="statsrc">Act 3</span></td><td>25% Mana Regeneration</td><td class="r">+6 mana / s</td></tr>
+          <tr><td>Ngamahu&rsquo;s, Tasalio&rsquo;s, Tawhoa&rsquo;s Tests<span class="statsrc">Act 4</span></td><td>+5 Strength, Intelligence, Dexterity</td><td class="r">resistances are already over</td></tr>
+          <tr><td>Goddess of Justice<span class="statsrc">Act 4</span></td><td>30% Life Recovery from Flasks</td><td class="r">&ndash;</td></tr>
+        </tbody>
+      </table></div>
+      <p class="fine" style="margin-top:9px">The Seven Pillars choice I listed earlier no longer exists: 1.0 removed the Interludes and that bonus with them. If you already took another Venom Draught option, one more mana node covers it.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+function mod(txt, rg, prio, kind){ return {txt:txt, rg:rg||'', prio:prio||'good', kind:kind||''}; }
+const RUNE_ICON={'Soul Core of Citaqualotl':'items/rune_citaqualotl.webp','Greater Glacial Rune':'items/rune_glacial.webp','Soul Core of Tacati':'items/rune_tacati.webp','Legacy of Blackbraid':'items/rune_blackbraid.webp','Greater Desert Rune':'items/rune_desert.webp'};
+function runeIcon(r){return RUNE_ICON[String(r).split(':')[0].trim()]||''}
+function socksHtml(it){
+  if(!it||!it.runes||!it.runes.length) return '';
+  let h='<span class="socks">';
+  it.runes.forEach(function(r){const ic=runeIcon(r); h+='<span class="sk">'+(ic?'<img src="'+ic+'" alt="">':'')+'</span>'});
+  return h+'</span>';
+}
+const I = {};
+
+I.mainI = {
+  slot:'Main hand', rarity:'rare', name:'Two-hand mace', base:'Massive Greathammer', icon:'items/main.webp',
+  props:[['Two Hand Mace'],['Physical Damage','109&ndash;147 base','aug'],['Attacks per Second','1.10 base','aug']],
+  req:'Requires: Level 77, 163 Str',
+  runes:['Soul Core of Citaqualotl: 40% increased Elemental Damage with Attacks','Soul Core of Citaqualotl: 40% increased Elemental Damage with Attacks'],
+  impl:[],
+  mods:[
+    mod('+5 to Level of all Melee Skills','suffix &middot; item level 81 &middot; worth <b>+19%</b> damage','core'),
+    mod('Increased Physical Damage (local)','prefix &middot; top tier <b>170&ndash;179%</b>','core'),
+    mod('Adds Physical Damage (local)','prefix &middot; top tier <b>34&ndash;51 to 58&ndash;86</b>','core'),
+    mod('Adds Fire Damage','prefix &middot; top tier <b>123&ndash;143 to 187&ndash;216</b>','core'),
+    mod('Chance for Fissure skills to create an additional Fissure','suffix &middot; rolls <b>40&ndash;60%</b> &middot; worth +10%','core'),
+    mod('Increased Attack Speed','suffix &middot; top tier <b>26&ndash;28%</b> &middot; worth +8.5%','core')
+  ],
+  tiers:[
+    ['Budget','The Hammer of Faith: the best unique, at 73% of this rare&rsquo;s damage.'],
+    ['Realistic','+5 melee levels and two of the three damage prefixes. Fill the rest as you find it.'],
+    ['Dream','All six mods above at top tier, with two Citaqualotl soul cores.']
+  ],
+  notes:[
+    '<b>All 20 prefix combinations were run through Path of Building.</b> Local physical %, flat physical and flat fire win. Swapping flat fire for the physical/accuracy hybrid ties it. Elemental Damage with Attacks as a prefix is 8.5% behind at its best.',
+    '<b>All 20 suffix combinations too.</b> +5 melee levels (+19%), the Fissure suffix (+10%) and attack speed (+8.5%). &ldquo;Warcries Empower an additional Attack&rdquo; is 8% behind attack speed; Strength and slam aftershock chance are 11% behind.',
+    '<b>Why attack speed still matters.</b> Your totems use your weapon and slam at half its speed. Slower weapon, fewer eruptions.',
+    '<b>What the Fissure suffix really does.</b> The limit stays at eight. The extra fissure means fewer swings spent keeping eight alive, and it adds a sixth fissure to each Forge Hammer shatter.',
+    '<b>Every two-handed mace unique was tested and loses.</b> Share of this rare&rsquo;s total damage: The Hammer of Faith 73% &middot; Marohi Erqi 39% &middot; Tidebreaker 34% &middot; Quecholli 26% &middot; The Empty Roar 19%. Twisted Empyrean converts your fire to cold and breaks the build.',
+    '<b>Two sockets, two Citaqualotl cores.</b> Each is 40% increased Elemental Damage with Attacks.'
+  ]
+};
+
+I.mainII = {
+  slot:'Main hand (set II)', rarity:'rare', name:'One-hand mace', base:'Crown Mace', icon:'items/mainII.webp',
+  props:[['One Hand Mace'],['Attacks per Second','1.35 base','aug']],
+  req:'Requires: Level 72',
+  impl:[mod('20&ndash;25% Surpassing chance for Empowered Slams to cause an Aftershock','on the base','core','imp')],
+  mods:[
+    mod('Increased Physical Damage (local)','target only','core'),
+    mod('Adds Fire Damage','target only','good'),
+    mod('Increased Attack Speed','target only','good')
+  ],
+  tiers:[
+    ['Budget','Do not build this yet.'],
+    ['Realistic','Only once set I is finished and a specific boss keeps killing you.'],
+    ['Dream','Crown Mace plus a block shield for hard single-target fights.']
+  ],
+  notes:[
+    '<b>The idea:</b> a defensive swap. Crown Mace has a 1.0 implicit giving Empowered Slams a chance to aftershock, and Infernal Cry is your empowering source.',
+    '<b>The cost:</b> a one-hander deals roughly 0.77 of a two-hander\'s base damage, swapping costs time, and weapon-set passives change with it.',
+    '<b>Same implicit:</b> Plated Mace, both Marching Maces and Runeforged Marching Mace.'
+  ]
+};
+
+I.offII = {
+  slot:'Off hand (set II)', rarity:'rare', name:'Tower shield', base:'Tawhoan Tower Shield', icon:'items/off.webp',
+  props:[['Shield'],['Chance to Block','26% base','aug']],
+  req:'Requires: Level 80',
+  impl:[],
+  mods:[
+    mod('+Maximum Life','target only','core'),
+    mod('Increased Armour','target only','core'),
+    mod('Elemental resistance','target only','good')
+  ],
+  tiers:[['Budget','Skip entirely.'],['Realistic','Any Strength tower shield with life and armour, if you want the swap at all.'],['Dream','Not worth planning until the rest of the kit is done.']],
+  notes:[
+    '<b>Why it exists:</b> 26% base block is the highest of the Strength shields, and block plus armour is a cheap second defensive layer.',
+    '<b>Honest take:</b> your tree is not built around block, so this is optional and I would not spend on it.'
+  ]
+};
+
+I.helm = {
+  slot:'Helmet', rarity:'rare', name:'Greathelm', base:'Imperial Greathelm', icon:'items/helm.webp',
+  props:[['Armour','high Strength base','aug']],
+  req:'Requires: Level 80, 115 Str',
+  runes:['Greater Glacial Rune: +18% to Cold Resistance'],
+  impl:[],
+  mods:[
+    mod('+Maximum Life','prefix &middot; top tier <b>160&ndash;179</b>','core'),
+    mod('+% of Armour also applies to Elemental Damage','suffix &middot; rolls <b>38&ndash;43%</b>','core'),
+    mod('+Lightning Resistance','suffix &middot; top tier 41&ndash;45% &middot; <b>35%+</b> still caps','core'),
+    mod('+Chaos Resistance','suffix &middot; top tier <b>24&ndash;27%</b> &middot; one of your three','core'),
+    mod('Increased Armour','prefix &middot; top tier 92&ndash;100%','good'),
+    mod('+Armour','prefix &middot; top tier 191&ndash;221','good')
+  ],
+  tiers:[
+    ['Budget','Life and one resistance.'],
+    ['Realistic','Life, armour applies to elemental, lightning resistance.'],
+    ['Dream','All six at top tier.']
+  ],
+  notes:[
+    '<b>59 unique helmets were tested.</b> None beats this rare on both damage and protection. Blood Price adds 3% damage but turns every mana cost into a life cost of about 68 a second.',
+    '<b>Chaos resistance has no campaign penalty.</b> Three 24&ndash;27% suffixes (helmet, body, boots) plus the Tacati core reach the cap (77% with both rings) with 17% to spare.'
+  ]
+};
+
+I.amulet = {
+  slot:'Amulet', rarity:'unique', name:"Xoph's Blood", base:'Amber Amulet', icon:'items/amulet.webp',
+  props:[], req:'Requires: Level 52',
+  impl:[mod('+Strength','rolls 10&ndash;15','bonus','imp')],
+  mods:[
+    mod('Enemies in your Presence have &minus;25% to Fire Resistance','fixed &middot; stacks with Exposure','core'),
+    mod('Grants Avatar of Fire','1.0 copies only &middot; refund the keystone','core'),
+    mod('Increased maximum Life','rolls 10&ndash;20% &middot; aim <b>18%+</b>','core'),
+    mod('+% to Fire Resistance','rolls 50&ndash;100% &middot; aim <b>90%+</b>, it is your main fire source','core'),
+    mod('Non-Fire Damage taken as Fire Damage','rolls 10&ndash;20% &middot; aim <b>18%+</b>','good')
+  ],
+  tiers:[
+    ['Budget','A rare amulet with +3 melee levels, life and resistances: 7% less damage than Xoph&rsquo;s.'],
+    ['Realistic','Any 1.0 Xoph&rsquo;s Blood. Old copies lack Avatar of Fire.'],
+    ['Dream','18%+ life, 90%+ fire resistance, 18%+ taken as fire.']
+  ],
+  notes:[
+    '<b>Tested against a top rare amulet</b> (+3 melee levels, 159 life, 50 Spirit, resistances): Xoph&rsquo;s Blood is 7% more damage and 4% more effective health.',
+    '<b>34 unique amulets tested.</b> Yoke of Suffering is the only other one that adds damage (+4%), and it leaves fire resistance at 36%.',
+    '<b>Avatar of Fire</b> turns 75% of what Volcanic Fissure leaves unconverted into fire: 95% of the hit is fire, 5% is lost.'
+  ]
+};
+
+I.body = {
+  slot:'Body Armour', rarity:'rare', name:'Cuirass', base:'Warlord Cuirass', icon:'items/body.webp',
+  props:[['Armour','496 base','aug']],
+  req:'Requires: Level 80, 121 Str',
+  runes:['Soul Core of Tacati: +13% to Chaos Resistance','Legacy of Blackbraid: +50% of Armour also applies to Elemental Damage'],
+  impl:[mod('+% of Armour also applies to Elemental Damage','15&ndash;25% on the base','core','imp')],
+  mods:[
+    mod('+Spirit','prefix &middot; top tier <b>57&ndash;61</b> &middot; pays for War Banner (about +25% damage)','core'),
+    mod('+Maximum Life','prefix &middot; top tier <b>225&ndash;250</b>','core'),
+    mod('+% of Armour also applies to Elemental Damage','suffix &middot; rolls <b>44&ndash;50%</b>','core'),
+    mod('+Cold Resistance','suffix &middot; top tier 41&ndash;45% &middot; <b>30%+</b> still caps','core'),
+    mod('+Chaos Resistance','suffix &middot; top tier <b>24&ndash;27%</b>','core'),
+    mod('Increased Armour','prefix &middot; top tier 101&ndash;110%','good')
+  ],
+  tiers:[
+    ['Budget','Life, cold resistance, any armour.'],
+    ['Realistic','Life, Spirit, armour applies to elemental.'],
+    ['Dream','All six at top tier with Legacy of Blackbraid socketed.']
+  ],
+  notes:[
+    '<b>Spirit replaces flat armour as the third prefix.</b> It costs 5% of your biggest survivable hit and buys 60 Spirit of buffs: War Banner alone is about 25% damage.',
+    '<b>Kaom&rsquo;s Heart was tested:</b> +17% effective health, but &ldquo;You have no Spirit&rdquo; removes War Banner, Attrition and Time of Need. Not worth it.',
+    '<b>Lightning Coil was tested:</b> +56% physical hit survived, but it has no Spirit, &minus;30% lightning resistance and 150 less life.',
+    '<b>82 unique body armours tested.</b> None beats this rare.'
+  ]
+};
+
+I.gloves = {
+  slot:'Gloves', rarity:'rare', name:'Mitts', base:'Massive Mitts', icon:'items/gloves.webp',
+  props:[['Armour','high Strength base','aug']],
+  req:'Requires: Level 80, 101 Str',
+  runes:['Greater Glacial Rune: +18% to Cold Resistance'],
+  impl:[],
+  mods:[
+    mod('+2 to Level of all Melee Skills','suffix &middot; item level 41','core'),
+    mod('Increased Attack Speed','suffix &middot; top tier <b>14&ndash;16%</b> &middot; worth +7.6%','core'),
+    mod('+Maximum Life','prefix &middot; top tier <b>140&ndash;159</b>','core'),
+    mod('Adds Fire Damage to Attacks','prefix &middot; top tier <b>25&ndash;29 to 37&ndash;45</b>','core'),
+    mod('Adds Lightning Damage to Attacks','prefix &middot; top tier <b>1&ndash;4 to 60&ndash;71</b>','good'),
+    mod('+Lightning Resistance','suffix &middot; top tier 41&ndash;45% &middot; <b>35%+</b> still caps','good')
+  ],
+  tiers:[
+    ['Budget','+2 melee levels and life.'],
+    ['Realistic','+2 melee levels, attack speed, life, flat fire.'],
+    ['Dream','All six at top tier.']
+  ],
+  notes:[
+    '<b>Flat lightning beats flat physical as the third prefix.</b> Avatar of Fire converts 75% of it to fire, and its top roll is far larger. All ten prefix combinations were tested.',
+    '<b>Attack speed returns.</b> It is worth 7.6% here because your totems inherit your attack speed. It replaces &ldquo;armour applies to elemental&rdquo;, which costs 3% of your elemental hit survived.',
+    '<b>42 unique gloves tested.</b> Every one loses at least 8% damage.'
+  ]
+};
+
+I.boots = {
+  slot:'Boots', rarity:'rare', name:'Greaves', base:'Tasalian Greaves', icon:'items/boots.webp',
+  props:[['Armour','high Strength base','aug']],
+  req:'Requires: Level 80, 108 Str',
+  runes:['Greater Desert Rune: +18% to Fire Resistance'],
+  impl:[],
+  mods:[
+    mod('Increased Movement Speed','prefix &middot; <b>35%</b> is top tier, item level 82','core'),
+    mod('+Maximum Life','prefix &middot; top tier <b>140&ndash;159</b>','core'),
+    mod('+% of Armour also applies to Elemental Damage','suffix &middot; rolls <b>38&ndash;43%</b>','core'),
+    mod('+Cold Resistance','suffix &middot; top tier 41&ndash;45% &middot; <b>30%+</b> still caps','core'),
+    mod('+Chaos Resistance','suffix &middot; top tier <b>24&ndash;27%</b>','core'),
+    mod('Increased Armour','prefix &middot; top tier 92&ndash;100%','good')
+  ],
+  tiers:[
+    ['Budget','Movement speed and life.'],
+    ['Realistic','Movement speed, life, cold resistance.'],
+    ['Dream','All six at top tier.']
+  ],
+  notes:[
+    '<b>The socket changed.</b> A Greater Desert Rune (+18% fire) replaces Zalatl&rsquo;s core. Without it fire resistance lands at 66%.',
+    '<b>30 unique boots tested.</b> Shankgonne matches the protection but you cannot sprint; Kaom&rsquo;s Roots carries no resistances.'
+  ]
+};
+
+I.belt = {
+  slot:'Belt', rarity:'unique', name:'Goregirdle', base:'Plate Belt', icon:'items/belt.webp',
+  props:[['Charm Slots','1 to 2, rolled','aug']],
+  req:'Requires: Level 25',
+  impl:[],
+  mods:[
+    mod('Defend with 200% of Armour','fixed on the unique','core'),
+    mod('Maximum Physical Damage Reduction is 50%','fixed &middot; the cost','core'),
+    mod('+Armour','rolls 140&ndash;180','good'),
+    mod('+Strength','rolls 20&ndash;30','good'),
+    mod('Life Regeneration per second','rolls 10&ndash;20','good'),
+    mod('Charm Slots','rolls 1&ndash;2 &middot; want <b>2</b>','good')
+  ],
+  tiers:[
+    ['Budget','Any Goregirdle.'],
+    ['Realistic','Two charm slots.'],
+    ['Dream','Two charm slots, 180 armour, 30 Strength, 20 regeneration.']
+  ],
+  notes:[
+    '<b>Tested against the alternatives.</b> A top rare belt (life, armour, resistances) gives 5% more effective health but 6% less on your biggest survivable hit. Ingenuity gives 3.9% more damage and 12% less on that hit. Goregirdle keeps the hit you can survive highest.',
+    '<b>Your weakest number is the physical hit you can take:</b> about 7,400. That is why this slot stays defensive.',
+    '<b>25 unique belts tested.</b>'
+  ]
+};
+
+function ring(n, sufA, sufB){
+  return {
+    slot:'Ring '+n, rarity:'rare', name:'Ring', base:'Biostatic Ring', icon:'items/ring'+n+'.webp',
+    props:[], req:'Requires: Level 52',
+    impl:[mod('+1% to all Maximum Resistances','on the base','good','imp')],
+    mods:[
+      mod('Increased Mana Regeneration Rate','suffix &middot; top tier <b>60&ndash;69%</b> &middot; on both rings','core'),
+      mod('+Maximum Life','prefix &middot; top tier <b>120&ndash;139</b>','core'),
+      mod('Adds Fire Damage to Attacks','prefix &middot; top tier <b>25&ndash;29 to 37&ndash;45</b>','core'),
+      mod('Adds Lightning Damage to Attacks','prefix &middot; top tier <b>1&ndash;4 to 60&ndash;71</b>','good'),
+      sufA, sufB
+    ],
+    tiers:[
+      ['Budget','Life and a resistance. Both of your current rings fail that test.'],
+      ['Realistic','Life, mana regeneration and one damage prefix.'],
+      ['Dream','All six at top tier.']
+    ],
+    notes:[
+      '<b>Leveling: wear Glowswarm.</b> This unique Lazuli Ring is awesome while you level and strongly encouraged. It refills your mana flask by itself (up to 0.5 charges a second in 1.0), adds mana, and every flask use gives a Guard shield. Swap to the rare rings here once both carry mana regeneration and your Clarity gems are in.',
+      '<b>Mana regeneration on both rings is what makes the build run.</b> The end-game rotation spends about 74 mana a second and regenerates 78. Without these two suffixes it regenerates far less than it spends.',
+      '<b>All 20 prefix combinations were tested.</b> Flat fire and flat lightning are worth about 2.5% each per ring. Increased Fire Damage (35&ndash;40%) is worth 1.3%, because the tree already supplies so much increased damage.',
+      '<b>Chaos resistance moved off the rings.</b> Helmet, body and boots cover it. The freed suffix carries the Dexterity and Intelligence your Spirit gems need.',
+      '<b>39 unique rings tested.</b> Bursting Decay adds 5% damage but drains 5% of your life every second.'
+    ]
+  };
+}
+I.ring1 = ring(1, mod('+Lightning Resistance','suffix &middot; top tier 41&ndash;45% &middot; <b>35%+</b> still caps','core'), mod('+Intelligence','suffix &middot; top tier <b>31&ndash;33</b> &middot; <b>keep it</b>. Eight other suffixes were tested here: none adds damage, and without this one mana regeneration falls from 78 to 74 a second against 74 spent. +33 Strength is the only swap worth a thought (+52 life)','core'));
+I.ring2 = ring(2, mod('+% to all Elemental Resistances','suffix &middot; top tier <b>15&ndash;16%</b>','core'), mod('+Dexterity','suffix &middot; top tier <b>31&ndash;33</b> &middot; Attrition needs 57','core'));
+
+I.lifeFlask = {
+  slot:'Life Flask', rarity:'magic', name:'Life Flask', base:'Gargantuan Life Flask',
+  props:[['Recovers Life over time']], req:'One prefix and one suffix. Flasks are magic only.', impl:[],
+  mods:[
+    mod('Increased Amount Recovered <span class="lab">(prefix)</span>','aim <b>50&ndash;60%</b> &middot; Opaque 41&ndash;45% up to Saturated 76&ndash;80%','core'),
+    mod('Gains Charges per Second <span class="lab">(suffix)</span>','aim <b>0.20</b> &middot; of the Foliage 0.15 up to of the Sylvan 0.25','core'),
+    mod('Part of Recovery applied instantly <span class="lab">(prefix, alt)</span>','Simmering 20&ndash;23% up to Bubbling 28&ndash;30%','good'),
+    mod('Increased Recovery rate <span class="lab">(prefix, alt)</span>','Dense 41&ndash;45% up to Catalysed 66&ndash;70%','good'),
+    mod('Reduced Charges per use <span class="lab">(suffix, alt)</span>','of the Apprentice 15&ndash;17% up to of the Chemist 30&ndash;32%','good')
+  ],
+  tiers:[
+    ['Budget','Your Hearty Gargantuan has 53% recovery rate and 0.20 charges per second. A decent pairing already.'],
+    ['Realistic','Amount Recovered around 50&ndash;60% with Gains Charges per Second.'],
+    ['Dream','Saturated prefix with of the Sylvan.']
+  ],
+  notes:[
+    '<b>Charges per second beats charge-on-kill.</b> On-kill suffixes do nothing in a boss fight, which is where an 1,100-life armour character dies.',
+    '<b>If burst is what opens you up,</b> take Bubbling over Saturated. The instant slice is what saves you from a heavy stun into a second hit.',
+    '<b>Avoid the Impairing to Sapping prefix</b> &mdash; more life recovered, but 15% of it comes out of your mana.'
+  ]
+};
+I.manaFlask = {
+  slot:'Mana Flask', rarity:'magic', name:'Mana Flask', base:'Gargantuan Mana Flask',
+  props:[['Recovers Mana over time']], req:'One prefix and one suffix.', impl:[],
+  mods:[
+    mod('Increased Amount Recovered <span class="lab">(prefix)</span>','aim <b>50&ndash;60%</b>','core'),
+    mod('Gains Charges per Second <span class="lab">(suffix)</span>','aim <b>0.20</b>','core'),
+    mod('Reduced Charges per use <span class="lab">(suffix, alt)</span>','up to of the Chemist 30&ndash;32%','good')
+  ],
+  tiers:[['Budget','Your Undiluted Gargantuan has 50% recovery and 29% charge-on-kill. Swap the suffix when you can.'],
+         ['Realistic','Amount Recovered plus Gains Charges per Second.'],['Dream','Saturated plus of the Sylvan.']],
+  notes:[
+    '<b>Keep the slot.</b> Totems pay mana on every placement out of a small pool. Shockwave Totem costs 70% less in 1.0, which helps but does not remove the need.',
+    '<b>Avoid the Aged to Caustic prefix</b> &mdash; more mana, 15% of it taken from life.'
+  ]
+};
+function charm(name,base,line,notes,tiersArr){
+  return {slot:'Charm', rarity:'magic', name:name, base:base, props:[], req:'One prefix and one suffix, same suffix pool as flasks.', impl:[],
+    mods:[mod(line,'','core'),
+      mod('Also grants Guard <span class="lab">(prefix)</span>','Sunny 44&ndash;66 up to Sunburst 355&ndash;500','core'),
+      mod('Recover Life when used <span class="lab">(prefix, alt)</span>','Herbal 8&ndash;12 up to Evergreen 285&ndash;350','good'),
+      mod('Increased Duration <span class="lab">(prefix, alt)</span>','Investigator\'s 16&ndash;20% up to Experimenter\'s 36&ndash;40%','good'),
+      mod('Reduced Charges per use <span class="lab">(suffix)</span>','up to of the Chemist 30&ndash;32%','good')],
+    tiers:tiersArr, notes:notes};
+}
+I.charm1 = charm('Stone','Triggers when you become Stunned','Cannot be Stunned for 3 seconds',[
+  '<b>Slot 1, always.</b> You stand still to slam, and a heavy stun followed by another hit is how armour characters die.',
+  '<b>It does not end the stun that triggers it;</b> it stops the next one for 3 seconds. Your armour and stun threshold have to survive the first.',
+  '<b>Best prefix: Also grants Guard.</b> A big Guard roll soaks the follow-up hit while you recover.'
+],[['Budget','Any Stone Charm.'],
+   ['Realistic','Stone Charm with a mid Guard prefix and reduced charges per use.'],
+   ['Dream','Sunburst Stone Charm with of the Chemist.']]);
+I.charm2 = charm('Grounding','Triggers when you become Shocked','Immune to Shock for 3 seconds',[
+  '<b>Slot 2 at end-game.</b> Shock makes you take more damage from every hit, and it stacks badly with a boss combo. You already wear one.',
+  '<b>Why not a resistance charm here at end-game:</b> the finished gear caps fire, cold and lightning with spare, and a charm cannot raise the cap, so +25% resistance would do nothing.',
+  '<b>While leveling,</b> put the Sapphire Charm (next box) here instead until your cold resistance is capped.'
+],[['Budget','Any Grounding Charm. Your current one is fine.'],
+   ['Realistic','Grounding Charm with a Guard prefix.'],
+   ['Dream','Sunburst Grounding Charm with of the Chemist.']]);
+I.charm3 = charm('Sapphire','Triggers when you take Cold damage from a Hit','+25% to Cold Resistance for 4 seconds (Ruby and Topaz: same for fire, lightning)',[
+  '<b>Leveling and early maps: use a resistance charm in slot 2, matched to your lowest resistance.</b> Sapphire for cold, Ruby for fire, Topaz for lightning. Until your gear caps everything, this is the charm that does the most for you.',
+  '<b>It fires after the first cold hit</b> and covers the hits that follow, which is what kills you at low resistance.',
+  '<b>Retire it once gear caps cold.</b> Then swap back to Grounding. Only keep it if a belt gives you a third charm slot; Goregirdle rolls 1 or 2. Thawing (freeze immunity) is the other good third-slot choice.',
+  '<b>Ruby Charm only while fire is uncapped.</b> The finished gear overcaps fire with Xoph&rsquo;s Blood, so it does nothing at end-game, but until then it is as useful as this one.'
+],[['Budget','Any Sapphire Charm, a level 5 base.'],
+   ['Realistic','Sapphire Charm with a Guard or Recover Life prefix.'],
+   ['Dream','Sunburst Sapphire Charm with of the Chemist.']]);
+
+I.jewel = {
+  slot:'Jewel', rarity:'rare', name:'Dread Shard', base:'Ruby', icon:'items/jewel.webp',
+  props:[['Jewel']],
+  impl:[],
+  mods:[
+    mod('12% increased Fire Damage','rolls <b>8&ndash;12%</b>','core'),
+    mod('12% increased Damage with Maces','rolls <b>9&ndash;12%</b>','core'),
+    mod('4% increased Attack Speed','rolls <b>2&ndash;4%</b>','core'),
+    mod('9% increased Skill Effect Duration','rolls <b>6&ndash;9%</b> &middot; with the Fissure-chance suffix here instead, the jewel is worth +4.7%','good')
+  ],
+  notes:[
+    '<b>Worth +5.4% damage</b> with all four modifiers. The rolls shown are the planned ones, each at the top of its range.',
+    '<b>Only one jewel beats it:</b> a Prism of Belief rolled +3 Forge Hammer, by about 3%.',
+    '<b>Where it goes:</b> the one jewel socket on your tree, two points in.'
+  ]
+};
+
+I.lifeFlask.icon='items/lifeflask.webp'; I.manaFlask.icon='items/manaflask.webp';
+I.charm1.icon='items/charm1.webp'; I.charm2.icon='items/charm2.webp'; I.charm3.icon='items/charm3.webp';
+
+const ph = {
+  lifeflask:'<svg class="art" viewBox="0 0 48 72"><defs>'
+    +'<linearGradient id="lfG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8e0d12"/><stop offset=".45" stop-color="#d81f28"/><stop offset="1" stop-color="#ff5a5f"/></linearGradient>'
+    +'<linearGradient id="glsG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe3ef" stop-opacity=".30"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#7f9aa8" stop-opacity=".22"/></linearGradient></defs>'
+    +'<path d="M18 6h12v12c0 3 9 11 9 25v17a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V43c0-14 9-22 9-25z" fill="#120b08"/>'
+    +'<path d="M12 42c0-12 9-20 9-23h6c0 3 9 11 9 23v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="url(#lfG)"/>'
+    +'<path d="M18 6h12v12c0 3 9 11 9 25v17a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V43c0-14 9-22 9-25z" fill="url(#glsG)" stroke="#5b4634" stroke-width="2"/>'
+    +'<rect x="15" y="2" width="18" height="8" rx="2" fill="#6b4a2c" stroke="#3a2718" stroke-width="1.5"/>'
+    +'<path d="M16 44c0-7 3-12 5-15" stroke="#ffd9d9" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".45"/></svg>',
+  manaflask:'<svg class="art" viewBox="0 0 48 72"><defs>'
+    +'<linearGradient id="mfG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0d2b8e"/><stop offset=".45" stop-color="#1f5fd8"/><stop offset="1" stop-color="#5fa8ff"/></linearGradient></defs>'
+    +'<path d="M18 6h12v12c0 3 9 11 9 25v17a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V43c0-14 9-22 9-25z" fill="#120b08"/>'
+    +'<path d="M12 42c0-12 9-20 9-23h6c0 3 9 11 9 23v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="url(#mfG)"/>'
+    +'<path d="M18 6h12v12c0 3 9 11 9 25v17a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V43c0-14 9-22 9-25z" fill="url(#glsG)" stroke="#5b4634" stroke-width="2"/>'
+    +'<rect x="15" y="2" width="18" height="8" rx="2" fill="#6b4a2c" stroke="#3a2718" stroke-width="1.5"/>'
+    +'<path d="M16 44c0-7 3-12 5-15" stroke="#d9e8ff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".45"/></svg>',
+  stone:charmSvg('#b9b3a6','#6f6a5e','#e6e2d6'),
+  grounding:charmSvg('#ffe07a','#8a6a12','#fff4c2'),
+  sapphire:charmSvg('#5f8cff','#13307f','#cfdcff')
+};
+function charmSvg(a,b,hi){
+  return '<svg class="art" viewBox="0 0 52 52">'
+   +'<path d="M26 4 44 16v20L26 48 8 36V16z" fill="#1a110b" stroke="#6b4a2c" stroke-width="2.5" stroke-linejoin="round"/>'
+   +'<path d="M26 10 39 19v14l-13 9-13-9V19z" fill="'+b+'"/>'
+   +'<path d="M26 12 37 20v12l-11 8-11-8V20z" fill="'+a+'"/>'
+   +'<path d="M26 14 30 20l-4 5-4-5z" fill="'+hi+'" opacity=".75"/>'
+   +'<path d="M20 22l-4 4 10 11 10-11-4-4" fill="none" stroke="'+hi+'" stroke-width="1.4" opacity=".4"/></svg>';
+}
+const grid = [
+  {id:'main', col:'1 / 3',  row:'1 / 5'},
+  {id:'off',  col:'9 / 11', row:'1 / 5'},
+  {id:'helm', col:'5 / 7',  row:'1 / 3'},
+  {id:'amulet',col:'7 / 8', row:'2 / 3', compact:true},
+  {id:'body', col:'5 / 7',  row:'3 / 6'},
+  {id:'gloves',col:'3 / 5', row:'4 / 6'},
+  {id:'boots',col:'7 / 9',  row:'4 / 6'},
+  {id:'ring1',col:'4 / 5',  row:'6 / 7', compact:true},
+  {id:'belt', col:'5 / 7',  row:'6 / 7', compact:true},
+  {id:'ring2',col:'7 / 8',  row:'6 / 7', compact:true}
+];
+let set='I';
+function itemFor(id){
+  if(id==='main') return set==='I'?I.mainI:I.mainII;
+  if(id==='off')  return set==='I'?null:I.offII;
+  return I[id];
+}
+const doll=document.getElementById('doll'), tip=document.getElementById('tip');
+let pinned=null;
+
+function render(){
+  doll.innerHTML='';
+  grid.forEach(function(g){
+    const it=itemFor(g.id), b=document.createElement('button');
+    b.type='button'; b.className='slot '+(it?it.rarity:'ghost')+(g.compact?' compact':'');
+    b.style.gridColumn=g.col; b.style.gridRow=g.row; b.dataset.id=g.id;
+    let h='<span class="lab">'+(it?it.slot:'Off hand')+'</span>';
+    if(it){
+      if(it.icon) h+='<img src="'+it.icon+'" alt="" loading="lazy">';
+      h+=socksHtml(it);
+      h+='<span class="nm">'+it.name+'</span><span class="bs">'+(it.base||'')+'</span>';
+      b.setAttribute('aria-label',it.slot+': '+it.name+' '+(it.base||''));
+    } else { h+='<span class="bs">Two-handed weapon in use</span>'; b.disabled=true; }
+    b.innerHTML=h;
+    attach(b,function(){return itemFor(g.id)});
+    doll.appendChild(b);
+  });
+}
+function mk(id,cls,key,phKey){
+  const it=I[key], b=document.createElement('button');
+  b.type='button'; b.className='slot '+cls+' '+it.rarity;
+  b.innerHTML=(it.icon?'<img class="art" src="'+it.icon+'" alt="" loading="lazy">':ph[phKey])+'<span class="lab">'+it.slot+'</span><span class="bs">'+it.name+'</span>';
+  b.setAttribute('aria-label',it.slot+': '+it.name);
+  attach(b,function(){return I[key]});
+  document.getElementById(id).appendChild(b);
+}
+
+function modRow(m){
+  return '<div class="m '+(m.kind||'')+'"><span class="pill p-'+m.prio+'">'+m.prio+'</span>'+
+         '<span class="txt">'+m.txt+(m.rg?'<span class="rg">'+m.rg+'</span>':'')+'</span></div>';
+}
+function html(it){
+  let h='<div class="t-head '+it.rarity+'-h"><div class="n">'+it.name+'</div>'+(it.base?'<div class="b">'+it.base+'</div>':'')+'</div>';
+  if((it.props&&it.props.length)||it.req||(it.runes&&it.runes.length)){
+    h+='<div class="t-body">';
+    (it.props||[]).forEach(function(p){
+      h+= p.length===1 ? '<p class="row lab">'+p[0]+'</p>'
+        : '<p class="row"><span class="lab">'+p[0]+': </span><span class="'+(p[2]||'')+'">'+p[1]+'</span></p>';
+    });
+    if(it.req) h+='<p class="row req">'+it.req+'</p>';
+    (it.runes||[]).forEach(function(r){const ic=runeIcon(r); h+='<p class="row req">'+(ic?'<img class="ri" src="'+ic+'" alt="">':'')+r+'</p>'});
+    h+='</div><div class="t-div"></div>';
+  }
+  h+='<div class="modlist">';
+  (it.impl||[]).forEach(function(m){h+=modRow(m)});
+  it.mods.forEach(function(m){h+=modRow(m)});
+  h+='</div>';
+  if(it.tiers&&it.tiers.length){
+    h+='<div class="t-div"></div><div class="t-tiers">';
+    it.tiers.forEach(function(t){h+='<div><span class="k">'+t[0]+'</span><span>'+t[1]+'</span></div>'});
+    h+='</div>';
+  }
+  h+='<div class="t-note"><div class="nh">Advisor notes</div><ul>'+
+     it.notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul></div>';
+  return h;
+}
+function place(x,y){
+  const pad=12,w=tip.offsetWidth,h=tip.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let left=x+18, top=y+14;
+  if(left+w>vw-pad) left=x-w-18;
+  if(left<pad) left=Math.max(pad,(vw-w)/2);
+  if(top+h>vh-pad) top=vh-h-pad;
+  if(top<pad) top=pad;
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+function show(it,x,y){ tip.innerHTML=html(it); tip.style.display='block'; place(x,y); }
+function hide(){ tip.style.display='none'; tip.classList.remove('pinned');
+  Array.prototype.forEach.call(document.querySelectorAll('.slot.pin,.jwic.pin'),function(s){s.classList.remove('pin')}); pinned=null; }
+function attach(el,get){
+  el.addEventListener('mouseenter',function(e){ if(pinned)return; const it=get(); if(it) show(it,e.clientX,e.clientY); });
+  el.addEventListener('mousemove',function(e){ if(!pinned&&tip.style.display==='block') place(e.clientX,e.clientY); });
+  el.addEventListener('mouseleave',function(){ if(!pinned) tip.style.display='none'; });
+  el.addEventListener('focus',function(){ if(pinned)return; const it=get(); if(!it)return; const r=el.getBoundingClientRect(); show(it,r.right,r.top); });
+  el.addEventListener('blur',function(){ if(!pinned) tip.style.display='none'; });
+  el.addEventListener('click',function(e){
+    e.stopPropagation(); const it=get(); if(!it)return;
+    if(pinned===el){hide();return}
+    hide(); pinned=el; el.classList.add('pin'); tip.classList.add('pinned');
+    const r=el.getBoundingClientRect(); show(it,e.clientX||r.right,e.clientY||r.top);
+  });
+}
+document.addEventListener('click',function(e){ if(pinned&&!tip.contains(e.target)) hide(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide(); });
+addEventListener('scroll',function(){ if(pinned) hide(); },{passive:true});
+function setSet(s){
+  set=s; hide();
+  document.getElementById('tabI').setAttribute('aria-pressed',s==='I');
+  document.getElementById('tabII').setAttribute('aria-pressed',s==='II');
+  render();
+}
+document.getElementById('tabI').onclick=function(){setSet('I')};
+document.getElementById('tabII').onclick=function(){setSet('II')};
+render();
+mk('flasks','flask','lifeFlask','lifeflask'); mk('flasks','flask','manaFlask','manaflask');
+mk('charms','charm','charm1','stone'); mk('charms','charm','charm2','grounding'); mk('charms','charm','charm3','sapphire');
+attach(document.getElementById('jewelPic'),function(){return I.jewel});
+</script>
+
+<script>
+(function(){
+function px(){try{
+  var b=document.body; if(!b) return;
+  var h=0, cs=b.children;
+  for(var i=0;i<cs.length;i++){ var r=cs[i].getBoundingClientRect(); if(r.height) h=Math.max(h,r.bottom); }
+  var st=getComputedStyle(b);
+  h+=parseFloat(st.paddingBottom||0)+parseFloat(st.marginBottom||0);
+  h=Math.ceil(h);
+  var w0=document.querySelector('.wrap')||cs[0], wr=w0?w0.getBoundingClientRect():null;
+  if(h>200) parent.postMessage({__fit:1,name:location.pathname.split('/').pop(),h:h,l:wr?Math.round(wr.left):0,w:wr?Math.round(wr.width):0},'*');
+}catch(e){}}
+addEventListener('load',function(){px();setTimeout(px,350);setTimeout(px,1200);});
+addEventListener('resize',px);
+if(window.ResizeObserver){try{new ResizeObserver(px).observe(document.documentElement)}catch(e){}}
+setInterval(px,1500);
+})();
+</script>
+</body></html>

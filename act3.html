@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><title>Act 3 - The Vaal jungle</title><style>
+:root{--bg:#0a0605;--panel:#15100c;--panel2:#1c1410;--edge:#3a2a1d;--edge-hi:#6d4f2e;
+  --text:#ded0b6;--dim:#93836b;--gold:#d9b872;--fire:#ff6a16;--ember:#ffd98a;--ok:#6fcf8e;--warn:#e8a33d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:transparent}
+body{margin:0;color:var(--text);font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:4px 28px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;text-wrap:balance}
+.head{display:flex;flex-direction:column;gap:10px}
+.head h1{font-size:clamp(24px,4vw,34px);color:var(--ember);letter-spacing:.04em;font-weight:700;text-shadow:0 0 22px rgba(255,120,30,.35)}
+.head .sub{color:var(--dim);font-size:15.5px;max-width:70ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--edge-hi);background:linear-gradient(180deg,var(--panel2),var(--panel));padding:7px 12px;border-radius:3px;display:flex;flex-direction:column;min-width:0}
+.chip .k{font-family:Cinzel,Georgia,serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.chip .v{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.draft{border:1px dashed var(--edge-hi);color:var(--dim);font-size:13.5px;padding:8px 12px;border-radius:3px;margin:0}
+.draft b{color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;align-items:start}
+.card{min-width:0;border:1px solid transparent;border-radius:3px;padding:15px 17px 16px;position:relative;
+  background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(11,8,6,.97)) padding-box,linear-gradient(165deg,#8d6c3d 0%,#3a2a1d 20%,#17100b 55%,#5e4426 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,220,165,.09),0 14px 32px rgba(0,0,0,.5)}
+.card.wide{grid-column:1/-1}
+.card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--c,linear-gradient(90deg,#7c2306,#ff7a1c 22%,#ffd98a 50%,#ff7a1c 78%,#7c2306))}
+.card.c-skill{--c:linear-gradient(90deg,#7c2306,#ff7a1c 30%,#ffd98a 50%,#ff7a1c 70%,#7c2306)}
+.card.c-gear{--c:linear-gradient(90deg,#4a3a14,#d9b872 50%,#4a3a14)}
+.card.c-must{--c:linear-gradient(90deg,#1c4a2a,#6fcf8e 50%,#1c4a2a)}
+.card.c-tree{--c:linear-gradient(90deg,#5a4410,#f0c14b 50%,#5a4410)}
+.card.c-note{--c:linear-gradient(90deg,#1d3550,#7fb4e0 50%,#1d3550)}
+.card h2{font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 4px}
+.card .why{color:var(--dim);font-size:13.5px;margin:0 0 10px}
+ul.l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+ul.l li{padding-left:16px;position:relative;line-height:1.42}
+ul.l li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe36a,#ff4a12)}
+ul.l b{color:var(--ember);font-weight:600}
+.tag{display:inline-block;font-family:Cinzel,Georgia,serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--edge-hi);color:var(--gold);padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.tag.new{border-color:#a04a12;color:var(--fire)}
+.tag.q{border-color:#7a6a2a;color:var(--warn)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #2a1d14}
+th{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600}
+td b{color:var(--ember);font-weight:600}
+td.r{color:var(--ok);white-space:nowrap}
+td .s{display:block;color:var(--dim);font-size:12.5px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.steps li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;border:1px solid #2a1d14;background:#120c08;padding:6px 10px;border-radius:2px}
+.steps .n{color:var(--fire);font-weight:700;font-variant-numeric:tabular-nums;min-width:2.2em}
+.steps .p{color:var(--dim);font-size:12.5px;white-space:nowrap}
+.fine{color:var(--dim);font-size:13px;margin:10px 0 0}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:13.5px}
+.route li{border:1px solid #2a1d14;background:#120c08;padding:4px 9px;border-radius:2px;min-width:0}
+.route li b{color:var(--gold);font-weight:600}
+.route li i{color:var(--dim);font-style:normal;font-variant-numeric:tabular-nums}
+.route li.boss{border-color:#5a2a12}
+.c-skill,.c-gear{align-self:stretch;display:flex;flex-direction:column}
+.sk{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;gap:8px}
+.sk .pick{flex:1 0 auto;grid-template-columns:60px 1fr;gap:13px;border:1px solid #2a1d14;border-radius:3px;background:rgba(18,12,8,.72);padding:8px 12px 8px 8px}
+.sk .pick .slot{width:60px;height:60px;padding:3px}
+.sk .pick .slot img{width:100%;height:100%;object-fit:contain;border-radius:2px}
+.sk .tx{font-size:14.5px;line-height:1.45}
+.g{white-space:nowrap;color:var(--ember);font-weight:600}
+.g img{width:19px;height:19px;object-fit:contain;vertical-align:-4px;margin-right:4px;border-radius:2px}
+.gems{display:flex;flex-wrap:wrap;gap:8px 4px;margin-top:9px}
+.gt{flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;line-height:1.2;color:var(--gold);text-align:center}
+.sk .pick .gt .slot{width:44px;height:44px;padding:2px}
+.sk.big .pick{grid-template-columns:76px 1fr;padding:10px 14px 10px 10px}
+.sk.big .pick>.slot{width:76px;height:76px}
+.picks.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 14px}
+.picks.two .pick:last-child:nth-child(odd){grid-column:1/-1}
+.gx{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.gx h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:600;margin:0 0 7px}
+.bases{display:flex;flex-wrap:wrap;gap:8px 22px}
+.base{flex:1 1 104px;max-width:150px;min-width:0;display:flex;flex-direction:column;gap:4px;position:relative}
+.base + .base::before{content:"›";position:absolute;left:-16px;top:62px;color:var(--edge-hi);font-size:24px;line-height:1}
+.slot{border:1px solid #4a3622;border-radius:3px;background:radial-gradient(ellipse at 50% 38%,#2b1f15 0%,#120c08 72%);box-shadow:inset 0 0 14px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,220,165,.07);display:flex;align-items:center;justify-content:center}
+.base .slot{height:150px;padding:6px}
+.base .slot img{height:100%;width:auto;filter:drop-shadow(0 3px 5px rgba(0,0,0,.7))}
+.base.best .slot{border-color:#b8863a;box-shadow:inset 0 0 14px rgba(0,0,0,.7),0 0 12px rgba(255,140,40,.22)}
+.base .nm{font-family:Cinzel,Georgia,serif;font-size:12.5px;color:var(--ember);font-weight:600;line-height:1.2}
+.base .lv{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}
+.base .st{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;line-height:1.3}
+.base .bar{height:5px;border-radius:2px;background:#22170f;overflow:hidden}
+.base .bar i{display:block;height:100%;background:linear-gradient(90deg,#7c2306,#ff7a1c,#ffd98a)}
+.picks{display:flex;flex-direction:column;gap:8px}
+.pick{display:grid;grid-template-columns:52px 1fr;gap:11px;align-items:center;min-width:0}
+.pick .slot{width:52px;height:52px;padding:4px}
+.pick .slot img{max-width:100%;max-height:100%}
+.pick .tx{min-width:0;font-size:14px;line-height:1.38}
+.pick .tx b{color:var(--ember);font-weight:600}
+.prio{display:flex;flex-direction:column;gap:7px}
+.prow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;font-size:13px}
+.prow .on{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);flex:0 0 86px}
+.pill{border:1px solid var(--edge-hi);background:#120c08;border-radius:2px;padding:2px 8px 2px 5px;display:inline-flex;gap:6px;align-items:baseline}
+.pill u{text-decoration:none;color:var(--fire);font-weight:700;font-variant-numeric:tabular-nums}
+.gx .fine{margin:0}
+@media (max-width:460px){.base + .base::before{display:none}.bases{gap:10px}.prow .on{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="wrap"><div class="head"><h1>Act 3 &middot; The Vaal jungle</h1><p class="sub">Forge Hammer, your second 30 Spirit and the supports that reshape Volcanic Fissure all arrive in this act.</p><div class="chips"><div class="chip"><span class="k">Area levels</span><span class="v">33 &ndash; 45</span></div><div class="chip"><span class="k">Leave at about</span><span class="v">level 45</span></div><div class="chip"><span class="k">Passive points</span><span class="v">56</span></div><div class="chip"><span class="k">Uncut gems drop up to</span><span class="v">skill 11 &middot; support 4</span></div></div></div><div class="grid"><section class="card c-skill"><h2>Skills and gems</h2><p class="why">What unlocks this act and what to socket. Icons from poe2db.</p><ul class="sk"><li class="pick"><span class="slot"><img src="skillart/Forge_Hammer.webp" alt="Forge Hammer" loading="lazy"></span><span class="tx"><span class="tag new">New</span><b>Forge Hammer</b> needs a level 9 gem; they drop from the first zone of the act. Throw it, then <span class="g"><img src="skillart/Infernal_Cry.webp" alt="" loading="lazy">Infernal Cry</span> to shatter it into five more fissures.</span></li><li class="pick"><span class="slot"><img src="skillart/Uncut_Support_Gem.webp" alt="Uncut Support Gem" loading="lazy"></span><span class="tx"><span class="tag new">New</span>Level 3 supports drop from area level 33. The first two go on Volcanic Fissure and Forge Hammer.<span class="gems"><span class="gt"><span class="slot"><img src="skillart/Elemental_Focus.webp" alt="" loading="lazy"></span><span>Elemental Focus</span></span><span class="gt"><span class="slot"><img src="skillart/Immolate.webp" alt="" loading="lazy"></span><span>Immolate</span></span><span class="gt"><span class="slot"><img src="skillart/Prolonged_Duration_II.webp" alt="" loading="lazy"></span><span>Prolonged Duration&nbsp;II</span></span><span class="gt"><span class="slot"><img src="skillart/Urgent_Totems_II.webp" alt="" loading="lazy"></span><span>Urgent Totems&nbsp;II</span></span><span class="gt"><span class="slot"><img src="skillart/Magnified_Area_II.webp" alt="" loading="lazy"></span><span>Magnified Area&nbsp;II</span></span></span></span></li><li class="pick"><span class="slot"><img src="skillart/Mace_Strike.webp" alt="Mace Strike" loading="lazy"></span><span class="tx">Once Elemental Focus or Immolate is on Fissure it <b>stops igniting</b>. Keep hitting with <b>Mace Strike</b> so the target stays ignited.</span></li><li class="pick"><span class="slot"><img src="skillart/Uncut_Spirit_Gem.webp" alt="Uncut Spirit Gem" loading="lazy"></span><span class="tx"><span class="tag new">New</span>Spirit reaches 60 at the Azak Bog. Run <b>Herald of Ash</b> plus <b>Attrition</b> or <b>Time of Need</b> (30 each).<span class="gems"><span class="gt"><span class="slot"><img src="skillart/Herald_of_Ash.webp" alt="" loading="lazy"></span><span>Herald of Ash</span></span><span class="gt"><span class="slot"><img src="skillart/Attrition.webp" alt="" loading="lazy"></span><span>Attrition</span></span><span class="gt"><span class="slot"><img src="skillart/Time_of_Need.webp" alt="" loading="lazy"></span><span>Time of Need</span></span></span></span></li><li class="pick"><span class="slot"><img src="skillart/Ancestral_Empowerment.webp" alt="Ancestral Empowerment" loading="lazy"></span><span class="tx"><b>Titan:</b> the Trial of Chaos gives points 3 and 4. Take <b>Ancestral Empowerment</b>.</span></li></ul></section><section class="card c-gear"><h2>Gear to look for</h2><p class="why">Bases and modifiers worth stopping for. Art and base stats from poe2db.</p><div class="gx"><div><h3>Mace bases, in the order you find them</h3><div class="bases"><div class="base"><span class="slot"><img src="gearart/Leaden_Greathammer.webp" alt="Leaden Greathammer" loading="lazy"></span><span class="nm">Leaden Greathammer</span><span class="lv">Level 33</span><span class="st">53&ndash;72 damage<br>1.10 attacks/s</span><span class="bar"><i style="width:81%"></i></span><span class="st">69 base damage/s</span></div><div class="base"><span class="slot"><img src="gearart/Crumbling_Maul.webp" alt="Crumbling Maul" loading="lazy"></span><span class="nm">Crumbling Maul</span><span class="lv">Level 38</span><span class="st">56&ndash;69 damage<br>1.10 attacks/s</span><span class="bar"><i style="width:81%"></i></span><span class="st">69 base damage/s</span></div><div class="base best"><span class="slot"><img src="gearart/Pointed_Maul.webp" alt="Pointed Maul" loading="lazy"></span><span class="nm">Pointed Maul</span><span class="lv">Level 45</span><span class="st">62&ndash;93 damage<br>1.10 attacks/s</span><span class="bar"><i style="width:100%"></i></span><span class="st">85 base damage/s</span></div></div></div><div><h3>Modifiers to look for, best first</h3><div class="prio"><div class="prow"><span class="on">Everything else</span><span class="pill"><u>1</u>Fire resistance</span><span class="pill"><u>2</u>Cold resistance</span><span class="pill"><u>3</u>Lightning resistance</span><span class="pill"><u>4</u>Life</span></div></div></div><div><h3>Also worth picking up</h3><div class="picks"><div class="pick"><span class="slot"><img src="gearart/Greater_Jewellers_Orb.webp" alt="Greater Jeweller&rsquo;s Orb" loading="lazy"></span><span class="tx"><b>Greater Jeweller&rsquo;s Orb</b> gives a skill its fourth support socket. Spend the first ones on Volcanic Fissure.</span></div><div class="pick"><span class="slot"><img src="gearart/Uncut_Skill_Gem.webp" alt="Uncut Skill Gem" loading="lazy"></span><span class="tx">The <b>Treasures of Utzaal</b> quest unlocks the Forgemaster&rsquo;s Bench and gives a level 10 <b>Uncut Skill Gem</b>.</span></div></div></div><p class="fine">Start caring about <b>all three resistances</b>; the campaign penalty is building toward &minus;60%.</p></div></section><section class="card c-must wide"><h2>Do not skip</h2><p class="why">Permanent rewards and unlocks — be sure to complete all prior to moving on to next Act.</p><div class="scroll"><table><thead><tr><th>Where</th><th>What to do</th><th>Reward</th></tr></thead><tbody><tr><td><b>Jungle Ruins</b></td><td>Kill Mighty Silverfist</td><td class="r">+2 passive points</td></tr><tr><td><b>The Venom Crypts</b></td><td>Bring the Corpse-snake Venom to Servi</td><td class="r">Take 25% mana regeneration</td></tr><tr><td><b>The Azak Bog</b></td><td>Kill Ignagduk, the Bog Witch</td><td class="r">+30 Spirit and a level 10 Uncut Spirit Gem</td></tr><tr><td><b>Chimeral Wetlands</b></td><td>Kill Xyclucian for the Ultimatum, then clear the Trial of Chaos</td><td class="r">Ascendancy +2 points</td></tr><tr><td><b>Jiquani&rsquo;s Machinarium</b></td><td>Kill Blackjaw, the Remnant</td><td class="r">+10% fire resistance</td></tr><tr><td><b>Aggorat</b></td><td>Collect a Sacrificial Heart and offer it at the altar</td><td class="r">+2 passive points</td></tr></tbody></table></div></section><section class="card c-tree"><h2>Passive tree this act</h2><p class="why">Notables to reach, in tested order. Full path on the Passive Tree tab.</p><ol class="steps"><li><span class="n">1</span><span>Crushing Verdict</span><span class="p">by point 45</span></li><li><span class="n">2</span><span>Nimble Strength</span><span class="p">by point 51</span></li><li><span class="n">3</span><span>In Your Face</span><span class="p">by point 56</span></li></ol></section><section class="card c-note"><h2>Notes</h2><p class="why">Puzzles, choices and things that are easy to get wrong.</p><ul class="l"><li><b>Venom Draught is a one-time choice</b> between stun threshold, ailment threshold and mana regeneration. This build runs short of mana at end game, so take mana regeneration.</li><li><b>Trial of Chaos:</b> the quest Ultimatum from Xyclucian is returned to you if you fail, and the run cannot be ended before the fourth room.</li><li><b>Ignagduk</b> also lets you pick one magic charm: Thawing, Staunching, Antidote, Dousing or Grounding.</li><li><b>The act runs in two halves:</b> zones at levels 33&ndash;38 first, then 39&ndash;45.</li></ul></section><section class="card wide"><h2>Zones and bosses</h2><p class="why">Area level beside each zone; a red border means a named boss.</p><ul class="route"><li class="boss"><b>Sandswept Marsh</b> <i>33</i> &middot; Rootdredge</li><li class="boss"><b>Jungle Ruins</b> <i>34</i> &middot; Mighty Silverfist</li><li><b>The Venom Crypts</b> <i>34</i></li><li><b>Infested Barrens</b> <i>35</i></li><li class="boss"><b>Chimeral Wetlands</b> <i>36</i> &middot; Xyclucian</li><li class="boss"><b>Jiquani&rsquo;s Machinarium</b> <i>37</i> &middot; Blackjaw</li><li class="boss"><b>Jiquani&rsquo;s Sanctum</b> <i>38</i> &middot; Zicoatl</li><li><b>The Matlan Waterways</b> <i>39</i></li><li class="boss"><b>The Azak Bog</b> <i>40</i> &middot; Ignagduk</li><li><b>The Drowned City</b> <i>40</i></li><li class="boss"><b>The Molten Vault</b> <i>41</i> &middot; Mektul</li><li class="boss"><b>Apex of Filth</b> <i>41</i> &middot; Queen of Filth</li><li class="boss"><b>Temple of Kopec</b> <i>42</i> &middot; Ketzuli</li><li class="boss"><b>Utzaal</b> <i>43</i> &middot; Viper Napuatzi</li><li><b>Aggorat</b> <i>44</i></li><li class="boss"><b>The Black Chambers</b> <i>45</i> &middot; Doryani</li></ul></section></div></div><script>
+(function(){function px(){try{var b=document.body,h=0,cs=b.children;for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(r.height)h=Math.max(h,r.bottom);}
+h+=parseFloat(getComputedStyle(b).paddingBottom||0);h=Math.ceil(h);if(h>200)parent.postMessage({__fit:1,name:location.pathname.split('/').pop(),h:h},'*');}catch(e){}}
+addEventListener('load',function(){px();setTimeout(px,350);setTimeout(px,1200);});addEventListener('resize',px);
+if(window.ResizeObserver){try{new ResizeObserver(px).observe(document.documentElement)}catch(e){}}setInterval(px,1500);})();
+</script></body></html>

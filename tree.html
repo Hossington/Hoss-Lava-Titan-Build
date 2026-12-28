@@ -1,0 +1,902 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"><title>Hoss' Lava Titan Build tree</title><style>
+/* Layout: the real tree canvas dominates; plan list rides beside it; analysis panels sit beneath. */
+:root{
+  --bg:#0a0605; --bg2:#120b08; --panel:#15100c; --panel2:#1b130e;
+  --edge:#3a2a1d; --edge-hi:#6d4f2e; --gold:#d9b872; --gold-dim:#9a7f4e;
+  --text:#ded0b6; --dim:#93836b;
+  --fire:#ff6a16; --fire-hi:#ffb347; --ember:#ffd98a;
+  --have:#f0bb46; --add:#56e08d; --add-dim:#2f7a4d;
+  --hi:#6fcf8e; --mid:#e8c65e; --lo:#ff9a74;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{
+  margin:0;color:var(--text);font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.5;
+  background:
+    radial-gradient(90% 60% at 50% -12%,rgba(255,96,16,.20) 0%,rgba(120,36,8,.10) 38%,rgba(10,6,5,0) 72%),
+    linear-gradient(180deg,#160d08 0%,var(--bg) 46%);
+  background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:8px 44px;
+}
+.wrap{max-width:1320px;margin:0 auto}
+
+/* ---------- header with real fire ---------- */
+.hero{position:relative;margin-top:-1px;padding-block:30px 46px;overflow:hidden}
+.flamewrap{position:absolute;inset:auto -2% 0 -2%;height:132px;pointer-events:none;z-index:0;opacity:.78;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 44%,#000 74%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 44%,#000 74%,transparent 100%)}
+.flamewrap svg{display:block;width:100%;height:100%}
+.hero .inner{position:relative;z-index:1}
+h1{
+  font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.055em;margin:0;
+  font-size:clamp(30px,5.6vw,52px);line-height:1.06;text-wrap:balance;
+  background:linear-gradient(176deg,#fff6d2 2%,#ffd27a 30%,#ff9a28 62%,#e8530f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(255,110,25,.34));
+}
+.sub{color:var(--gold);margin:8px 0 0;font-size:clamp(14px,2vw,17px)}
+.sub b{color:var(--ember);font-weight:600}
+.rule{height:1px;margin:16px 0 0;background:linear-gradient(90deg,transparent,var(--edge-hi) 18%,var(--fire) 50%,var(--edge-hi) 82%,transparent);opacity:.75}
+
+.note{
+  background:linear-gradient(180deg,rgba(32,19,11,.92),rgba(20,12,8,.92));
+  border:1px solid var(--edge);border-left:3px solid var(--fire);
+  padding:11px 15px;font-size:14.5px;margin:18px 0 16px;border-radius:2px;
+}
+.note b{color:var(--ember)}
+
+/* ---------- map ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 332px;gap:16px;align-items:start}
+@media(max-width:940px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapbox{
+  position:relative;border:1px solid var(--edge-hi);background:#050302;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.6) inset,0 18px 48px rgba(0,0,0,.6),0 0 42px rgba(255,92,18,.10);
+  height:660px;min-height:400px;overflow:hidden;touch-action:none;
+}
+#map{width:100%;height:100%;display:block;cursor:grab}
+#map.drag{cursor:grabbing}
+.ovl{position:absolute;z-index:3;display:flex;gap:6px}
+.ovl.tl{top:10px;left:10px;flex-direction:column}
+.ovl.tr{top:10px;right:10px;flex-direction:column;align-items:flex-end}
+.ovl.bl{bottom:10px;left:10px;flex-direction:column;gap:4px}
+.btn,.chip,#q{
+  font:inherit;font-size:13.5px;color:var(--text);
+  background:rgba(14,9,6,.93);border:1px solid var(--edge-hi);border-radius:2px;
+  padding:6px 10px;cursor:pointer;backdrop-filter:blur(3px);
+}
+.btn{width:34px;height:34px;padding:0;font-size:17px;line-height:1;display:grid;place-items:center}
+.btn:hover,.chip:hover,.btn:focus-visible,.chip:focus-visible{border-color:var(--gold);color:#fff3d8;outline:none}
+.chip{display:flex;align-items:center;gap:7px;user-select:none}
+.chip input{accent-color:var(--fire);margin:0}
+#q{width:190px;cursor:text}
+#q::placeholder{color:var(--dim)}
+.nextchip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;max-width:min(92%,460px);
+  font:600 14px Cinzel,Georgia,serif;letter-spacing:.04em;color:#160803;cursor:pointer;text-align:left;
+  background:linear-gradient(180deg,#ffd98a,#ff8a22);border:1px solid #fff0c0;border-radius:3px;padding:7px 12px;
+  box-shadow:0 0 18px rgba(255,120,30,.65),0 6px 16px rgba(0,0,0,.6)}
+.nextchip small{display:block;font:400 12.5px Spectral,Georgia,serif;letter-spacing:0;color:#3a1c05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextchip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.legend{
+  background:rgba(12,8,5,.9);border:1px solid var(--edge);border-radius:2px;
+  padding:7px 11px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;backdrop-filter:blur(3px);
+}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+.loading{position:absolute;inset:0;display:grid;place-items:center;z-index:4;background:#050302;color:var(--gold);font-family:Cinzel,serif;letter-spacing:.1em;font-size:14px;text-align:center;padding:20px}
+
+/* ---------- tooltip ---------- */
+#tip{
+  position:fixed;z-index:60;display:none;pointer-events:none;
+  width:min(330px,calc(100vw - 20px));
+  background:linear-gradient(180deg,rgba(7,5,4,.985),rgba(12,8,6,.985));
+  border:1px solid #6b5533;box-shadow:0 10px 36px rgba(0,0,0,.85);
+}
+#tip .t{font-family:Cinzel,serif;font-weight:700;font-size:15.5px;padding:8px 11px 7px;border-bottom:1px solid #3a2d1c;letter-spacing:.03em}
+#tip .k{font-size:11.5px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;padding:6px 11px 0}
+#tip .s{padding:6px 11px 9px;font-size:14px;color:#9aa7ff;display:flex;flex-direction:column;gap:3px}
+#tip .w{padding:7px 11px 9px;font-size:13.5px;border-top:1px solid #4a3620;background:rgba(32,17,8,.8);color:var(--text)}
+#tip .w b{color:var(--add)}
+
+/* ---------- side ---------- */
+.side{display:flex;flex-direction:column;gap:12px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge);border-radius:2px;padding:14px 16px}
+.panel h2{font-family:Cinzel,serif;font-size:15px;letter-spacing:.09em;color:var(--gold);margin:0 0 9px;text-transform:uppercase}
+.panel h2 .tag{float:right;text-transform:none;letter-spacing:0}
+.bar{height:9px;background:#241812;border:1px solid var(--edge);display:flex;margin:4px 0 7px}
+.bar i{display:block;height:100%}
+.fine{font-size:12.8px;color:var(--dim);margin:0}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;max-height:430px;overflow:auto}
+ol.steps button{
+  width:100%;text-align:left;display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:baseline;
+  font:inherit;font-size:14px;color:var(--text);background:#120c08;border:1px solid var(--edge);
+  padding:6px 9px;cursor:pointer;border-radius:2px;
+}
+ol.steps button:hover,ol.steps button:focus-visible,ol.steps button.on{border-color:var(--add);background:#15190f;outline:none}
+ol.steps .n{color:var(--add);font-variant-numeric:tabular-nums;font-weight:600}
+ol.steps .c{color:var(--dim);font-size:12.5px;font-variant-numeric:tabular-nums}
+ol.steps{max-height:520px}
+ol.steps li{display:grid;grid-template-columns:auto 1fr;gap:4px;align-items:stretch}
+ol.steps button{grid-template-columns:20px 34px minmax(0,1fr) auto;gap:7px;align-items:center;padding:5px 8px}
+ol.steps .c{text-align:right;line-height:1.25}
+ol.steps .c span{display:block}
+/* real node icons, painted from the tree's own sprite sheets; the ring matches the map (green = still to take) */
+.nic{position:relative;display:block;flex:none;width:var(--s);height:var(--s)}
+.nic canvas{position:relative;display:block;width:100%;height:100%}
+.nic::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid var(--add);box-shadow:0 0 7px rgba(86,224,141,.45)}
+.done .nic::before{border-color:transparent;box-shadow:0 0 9px rgba(255,176,56,.45)}
+ol.steps .nic{--s:34px}
+.ndot{justify-self:center;width:7px;height:7px;border-radius:50%;background:#4a3a2c;box-shadow:0 0 0 1px #6d4f2e}
+ol.steps .nm{display:flex;flex-direction:column;min-width:0}
+ol.steps .sd{color:var(--dim);font-size:12px;line-height:1.3}
+ol.steps li.big button{border-color:var(--edge-hi)}
+ol.steps li.big .nm>span:first-child{color:var(--gold);font-weight:600}
+ol.steps li.done .n,ol.steps li.done .nm,ol.steps li.done .c{opacity:.62}
+ol.steps li.done .nm>span:first-child{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.25)}
+ol.steps li.act{display:block;font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);padding:9px 2px 3px;border-bottom:1px solid var(--edge)}
+.ck{display:grid;place-items:center;width:30px;min-height:30px;border:1px solid var(--edge);background:#120c08;border-radius:2px;cursor:pointer;position:relative}
+.ck input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.ck i{width:14px;height:14px;border:1px solid var(--edge-hi);border-radius:2px;display:block;background:#0a0605}
+.ck input:checked+i{background:linear-gradient(135deg,#ffe36a,#ff6a16);border-color:#ffb45e;box-shadow:0 0 8px rgba(255,120,30,.6)}
+.ck input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.prog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.prog b{color:var(--ember);font-variant-numeric:tabular-nums}
+.prog .pb{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;color:var(--gold);border:1px solid var(--edge-hi);padding:3px 8px;border-radius:2px;background:#140d09}
+.prog .pb:hover,.prog .pb:focus-visible{border-color:var(--gold)}
+.tb .tiles .tw{display:grid;grid-template-columns:auto 1fr;gap:4px;min-width:0}
+.tb .tiles .tw.done .nx{opacity:.62}
+
+/* ---------- below ---------- */
+.below{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}
+.below p{margin:0 0 9px;font-size:14.5px}
+.below ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+.below li b{color:var(--gold);font-weight:600}
+.tag{font-size:12px;font-weight:600;font-family:Spectral,serif}
+.tag.h{color:var(--hi)}.tag.m{color:var(--mid)}.tag.l{color:var(--lo)}
+footer{margin-top:22px;font-size:12.5px;color:var(--dim);text-align:center}
+
+.brief{margin-top:20px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--edge-hi);
+  border-top:3px solid var(--fire);padding:20px 22px}
+.brief h2{font-family:Cinzel,Georgia,serif;font-size:19px;letter-spacing:.07em;color:var(--ember);margin:0 0 4px;font-weight:700;text-transform:uppercase}
+.brief .lede{font-size:15.5px;margin:0 0 18px;color:var(--text)}
+.brief h3{font-family:Cinzel,Georgia,serif;font-size:13.5px;letter-spacing:.1em;color:var(--gold);
+  margin:0 0 9px;font-weight:600;text-transform:uppercase;border-bottom:1px solid var(--edge);padding-bottom:5px}
+/* compact tree summary */
+.tb .jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin:12px 0 18px}
+.tb .job{display:flex;align-items:center;gap:9px;padding:9px 12px;background:#140d09;border:1px solid var(--edge);border-left:3px solid var(--c);font-size:14px}
+.tb .job b{color:var(--text);font-weight:600}
+.tb .jn{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#140b06;font-weight:700;font-size:12px;flex:none}
+.tb .j1{--c:var(--fire)} .tb .j2{--c:var(--have)} .tb .j3{--c:#7fb6d8}
+.tb h3 .hint{font-family:Spectral,Georgia,serif;text-transform:none;letter-spacing:0;color:var(--dim);font-size:12.5px;font-weight:400;margin-left:6px}
+.tb .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin-bottom:18px}
+.tb .nt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:flex-start;gap:11px;padding:10px 12px;background:#140d09;border:1px solid var(--edge);border-top:3px solid var(--c);min-width:0}
+.tb .nt .nic{--s:46px;margin-top:1px}
+.tb .nx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tb .nt:hover,.tb .nt:focus-visible{border-color:var(--c);background:#1c120c}
+.tb .nn{color:var(--gold);font-weight:600;font-size:14px;line-height:1.3}
+.tb .ne{color:var(--dim);font-size:13px;line-height:1.35}
+.tb .asc{--m:76px;list-style:none;margin:0;padding:22px 10px 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  border:1px solid var(--edge-hi);border-radius:3px;
+  background:radial-gradient(70% 90% at 50% 34%,rgba(255,106,22,.13),rgba(255,106,22,0) 70%),linear-gradient(180deg,#1a110b,#0b0705)}
+.tb .asc li{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.4}
+/* path from the previous medallion: gold once taken, green while planned */
+.tb .asc li+li::before{content:"";position:absolute;z-index:0;height:4px;border-radius:2px;right:50%;width:100%;top:calc(28px + var(--m)/2 - 2px);
+  background:var(--add);box-shadow:0 0 9px rgba(86,224,141,.55);opacity:.8}
+.tb .asc li.done+li.done::before{background:linear-gradient(180deg,#ffe3a0,#d08a26);box-shadow:0 0 10px rgba(255,170,50,.7);opacity:1}
+.tb .asc li .abtn{position:relative;z-index:1;background:none!important;border:0;padding:0 10px;height:auto;flex:1;width:100%;
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;text-align:center;cursor:pointer}
+.tb .at{height:28px;font-family:Cinzel,Georgia,serif;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--ember);white-space:nowrap}
+.tb .asc .nic{--s:var(--m);border-radius:50%;background:radial-gradient(circle,#0b0705 58%,transparent 60%)}
+.tb .asc .nic::before{inset:7%;border-width:2px;box-shadow:0 0 16px rgba(86,224,141,.5)}
+.tb .asc .done .nic::before{border-color:transparent;box-shadow:0 0 22px 2px rgba(255,150,40,.6)}
+.tb .abtn .ax{display:flex;flex-direction:column;gap:3px;margin-top:9px;min-width:0}
+.tb .an{color:var(--gold);font-weight:600;font-size:16px;line-height:1.25}
+.tb .ae{color:var(--text);font-size:13.5px;line-height:1.4}
+.tb .aw{color:var(--dim);font-size:12.5px}
+.tb .abtn:hover .nic,.tb .abtn:focus-visible .nic{filter:brightness(1.22)}
+.tb .abtn:hover .an,.tb .abtn:focus-visible .an{color:#fff3d8;text-decoration:underline;text-underline-offset:3px}
+.tb .abtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tb .atk{display:inline-flex;align-items:center;gap:7px;width:auto;min-height:30px;padding:0 11px;font-size:12.5px;color:var(--add);z-index:1}
+.tb .atk span::before{content:"To take"}
+.tb .done .atk{color:var(--have)}
+.tb .done .atk span::before{content:"Taken"}
+@media(max-width:760px){
+  .tb .asc{--m:68px;grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 12px}
+  .tb .asc li{align-items:stretch;gap:6px}
+  .tb .asc li+li::before{right:auto;left:calc(var(--m)/2 - 2px);width:4px;height:calc(100% + 20px);top:auto;bottom:calc(100% - var(--m)/2)}
+  .tb .asc li .abtn{grid-template-columns:var(--m) minmax(0,1fr);column-gap:13px;padding:0;justify-items:start;text-align:left}
+  .tb .at{grid-column:2;grid-row:1;height:auto;font-size:13px}
+  .tb .asc .nic{grid-column:1;grid-row:1/3}
+  .tb .abtn .ax{grid-column:2;grid-row:2;margin-top:1px}
+  .tb .atk{align-self:flex-start;margin-left:calc(var(--m) + 13px)}
+}
+.tb .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.tb .fx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tb .fx li{display:block;padding-left:14px;position:relative;line-height:1.4}
+.tb .fx li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;transform:rotate(45deg);background:var(--fire)}
+.tb .fx b{color:var(--gold);font-weight:600}
+.tb .skip{display:flex;flex-wrap:wrap;gap:6px}
+.tb .skip span{font-size:13px;padding:3px 9px;border:1px solid var(--edge);color:var(--dim)}
+.tb .skip span::before{content:"\00d7  ";color:var(--fire);font-weight:700}
+.tb .ws{margin:0;font-size:14px;line-height:1.45}
+.tb .ws b{color:var(--gold);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.brief ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.brief li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;line-height:1.45}
+.brief li .b{color:var(--fire);font-weight:700;font-size:12px}
+.brief li b{color:var(--gold);font-weight:600}
+.foot{margin-top:20px;background:#100b08;border:1px solid var(--edge);padding:15px 18px}
+.foot h2{font-family:Cinzel,Georgia,serif;font-size:13px;letter-spacing:.1em;color:var(--dim);margin:0 0 10px;font-weight:600;text-transform:uppercase}
+.foot ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--dim);line-height:1.5}
+.foot ol li::marker{color:var(--fire);font-weight:700}
+.foot b{color:var(--gold);font-weight:600}
+@media(prefers-reduced-motion:reduce){.flamewrap{display:none}}
+
+.zhint{position:absolute;z-index:4;left:50%;top:14px;transform:translateX(-50%);background:rgba(12,8,5,.92);border:1px solid var(--edge-hi);color:var(--gold);font-size:12.5px;letter-spacing:.04em;padding:5px 12px;border-radius:2px;pointer-events:none;backdrop-filter:blur(3px);transition:opacity .2s}
+.zhint.off{opacity:0}
+
+/* skin: pages sit on the shell's basalt ground */
+html,body{background:transparent!important}
+body{background-image:none!important}
+::selection{background:#ff7a1c;color:#160803}
+*{scrollbar-color:#6d4f2e #0d0907;scrollbar-width:thin}
+h2,h3{text-shadow:0 1px 0 rgba(0,0,0,.8)}
+.panel,.note,.brief{border-color:transparent!important;border-radius:3px;background:linear-gradient(180deg,rgba(30,21,15,.95),rgba(11,8,6,.97)) padding-box,linear-gradient(165deg,#8d6c3d 0%,#3a2a1d 20%,#17100b 55%,#5e4426 100%) border-box!important;box-shadow:inset 0 1px 0 rgba(255,220,165,.09),inset 0 -1px 0 rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.55),0 2px 5px rgba(0,0,0,.65)!important}
+.brief{position:relative}
+.brief::before{content:'';position:absolute;left:-1px;right:-1px;top:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#7c2306,#ff7a1c 22%,#ffd98a 50%,#ff7a1c 78%,#7c2306);box-shadow:0 0 14px rgba(255,110,25,.75),0 0 34px rgba(255,90,14,.35);pointer-events:none}
+.brief{border-top-width:1px!important}
+.tb .nt,.tb .asc button{-webkit-appearance:none!important;appearance:none!important;background:#140d09!important;background-image:none!important;color:#e9dcc6!important;-webkit-text-fill-color:currentColor;forced-color-adjust:none;color-scheme:dark;font:inherit}.tb .nt:hover,.tb .nt:focus-visible,.tb .asc button:hover,.tb .asc button:focus-visible{background:#1c120c!important}:root{color-scheme:dark}
+.mapbox{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.7) inset,0 26px 60px rgba(0,0,0,.7),0 0 60px rgba(255,100,20,.12)!important}
+</style></head><body><div class="wrap">
+  
+
+  <p class="note"><b>Gold</b> is allocated, <b>green</b> is the plan. Drag to pan, scroll to zoom, hover a node for its stats.</p>
+
+  <div class="main">
+    <div class="mapbox" id="mapbox">
+        <button type="button" id="nextChip" class="nextchip" hidden></button>
+      <canvas id="map"></canvas>
+      <div class="loading" id="loading">Loading the passive tree&hellip;</div>
+      <div class="ovl tl">
+        <button class="btn" id="zi" type="button" aria-label="Zoom in">+</button>
+        <button class="btn" id="zo" type="button" aria-label="Zoom out">&minus;</button>
+        <button class="btn" id="zf" type="button" aria-label="Fit to your build" title="Fit to your build">&#9737;</button>
+        <button class="btn" id="za" type="button" aria-label="Show the whole tree" title="Whole tree">&#9635;</button>
+        <button class="btn" id="zt" type="button" aria-label="Go to the Titan ascendancy" title="Titan ascendancy">&#9876;</button>
+      </div>
+      <div class="ovl tr">
+        <input id="q" type="search" placeholder="Search passives&hellip;" aria-label="Search passives">
+        <label class="chip"><input type="checkbox" id="focus"> Dim the rest</label>
+        <label class="chip"><input type="checkbox" id="labels" checked> Step numbers</label>
+      </div>
+      <div class="zhint" id="zhint">Click the map to zoom</div>
+      <div class="ovl bl">
+        <div class="legend">
+          <span><i style="background:var(--have);box-shadow:0 0 7px var(--have)"></i>Ticked as taken (<span id="nHave">77</span> nodes)</span>
+          <span><i style="background:var(--add);box-shadow:0 0 7px var(--add)"></i>Still to take (<span id="nAdd">0</span>)</span>
+          <span><i style="background:#4a3a2c"></i>Not taken</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="panel">
+        <h2>Points</h2>
+        <div class="bar"><i id="bHave" style="background:var(--have);width:58%"></i><i id="bAdd" style="background:var(--add);width:41%"></i></div>
+        <p class="fine" id="ptsLine"><span id="nAdd2">0</span> planned. Titan points are separate.</p>
+      </section>
+      <section class="panel">
+        <h2>Skill Tree Point Order</h2>
+        <p class="fine" style="margin-bottom:8px">Every point from level 2 to level 100, in tested order. Tick a step when you have taken it; click its name to fly to it. The page remembers your ticks.</p>
+        <div class="prog"><span><b id="ckPts">0</b> of 123 points ticked</span><button type="button" class="pb" id="ckHoss">Hoss&rsquo;s progress</button><button type="button" class="pb" id="ckNew">New character</button></div>
+        <ol class="steps" id="steps"></ol>
+      </section>
+    </div>
+  </div>
+
+  <section class="brief tb">
+    <h2>The tree, in short</h2>
+    <div class="jobs">
+      <div class="job j1"><span class="jn">1</span><b>Bigger fissure hits</b></div>
+      <div class="job j2"><span class="jn">2</span><b>More slams on them</b></div>
+      <div class="job j3"><span class="jn">3</span><b>Armour that holds</b></div>
+    </div>
+    <p class="fine" style="margin:0 0 14px">The order was found by running the finished tree through Path of Building 2 (1.0.1 data) and always taking the step that adds the most damage and survival per point. A new character can follow it from the first point; gold on the map is what Hoss has taken so far.</p>
+
+    <h3>Key nodes <span class="hint">all 28, in order &middot; tick as you take them &middot; click to find on the tree</span></h3>
+    <div class="tiles" id="tiles"></div>
+
+    <h3>Ascendancy order</h3>
+    <ol class="asc" id="asc">
+      <li><button type="button" class="abtn" data-node="Earthbreaker"><span class="at">1st Trial</span><span class="nic"></span><span class="ax"><span class="an">Earthbreaker</span><span class="ae"></span><span class="aw">Act 2</span></span></button><label class="ck atk"><input type="checkbox" data-asc="Earthbreaker" aria-label="Taken: Earthbreaker"><i></i><span aria-hidden="true"></span></label></li>
+      <li><button type="button" class="abtn" data-node="Ancestral Empowerment"><span class="at">2nd Trial</span><span class="nic"></span><span class="ax"><span class="an">Ancestral Empowerment</span><span class="ae"></span><span class="aw">Act 3 &middot; +7.6% damage</span></span></button><label class="ck atk"><input type="checkbox" data-asc="Ancestral Empowerment" aria-label="Taken: Ancestral Empowerment"><i></i><span aria-hidden="true"></span></label></li>
+      <li><button type="button" class="abtn" data-node="Colossal Capacity"><span class="at">3rd Trial</span><span class="nic"></span><span class="ax"><span class="an">Colossal Capacity</span><span class="ae"></span><span class="aw">The step to Hulking Form</span></span></button><label class="ck atk"><input type="checkbox" data-asc="Colossal Capacity" aria-label="Taken: Colossal Capacity"><i></i><span aria-hidden="true"></span></label></li>
+      <li><button type="button" class="abtn" data-node="Hulking Form"><span class="at">4th Trial</span><span class="nic"></span><span class="ax"><span class="an">Hulking Form</span><span class="ae"></span><span class="aw">+25% damage</span></span></button><label class="ck atk"><input type="checkbox" data-asc="Hulking Form" aria-label="Taken: Hulking Form"><i></i><span aria-hidden="true"></span></label></li>
+    </ol>
+    <p class="fine" style="margin:8px 0 14px">You have 8 Titan points and each notable costs 2. All 26 legal combinations were tested: this one gives the most damage. Stone Skin plus Mysterious Lineage instead is 20% less damage for 12% more protection.</p>
+
+    <div class="two">
+      <div>
+        <h3>Refund (Hoss&rsquo;s character)</h3>
+        <ul class="fx">
+          <li><b>Now: Battle Fever and its three Physical Damage nodes</b> (4 points). Increased physical damage does nothing once the hit is fire.</li>
+          <li><b>With Xoph&rsquo;s Blood: Avatar of Fire</b> (1 point). The amulet grants it.</li>
+          <li><b>With end-game armour: Prism Guard, two Armour to Fire nodes and one Armour to Lightning node</b> (4 points). Gear suffixes cover it; these add nothing to your weakest hit.</li>
+          <li><b>With end-game rings: Sturdy Mind and Mana Regeneration</b> (2 points). Keep them until both rings carry mana regeneration.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tested and skipped</h3>
+        <div class="skip"><span>Devastation</span><span>Cataclysm</span><span>Resolute Technique</span><span>Flare (needs Endurance Charges)</span><span>Kaom&rsquo;s Roar</span><span>Second jewel socket (4 pts)</span></div>
+        <p class="ws" style="margin-top:8px"><b>Not counted:</b> Ruination and Tawhoa&rsquo;s Overgrowth add branches, and in 1.0 a branch is part of the same fissure, so it adds reach but no extra hit on a boss.</p>
+        <h3 style="margin-top:14px">Attribute nodes</h3>
+        <p class="ws">Of your 27 attribute nodes, set <b>5 to Dexterity and 3 to Intelligence</b>, the rest Strength. That meets every gem requirement: 163 Str, 57 Dex, 65 Int.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <style>
+  .wsbox{background:linear-gradient(180deg,rgba(26,16,11,.96),rgba(12,7,5,.97));border:1px solid var(--edge-hi);
+    border-left:3px solid var(--fire);padding:16px 19px;margin-top:18px}
+  .wsbox h3{font-family:Cinzel,Georgia,serif;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ember);margin:0 0 10px;font-weight:700}
+  .wsbox p{margin:0 0 10px;font-size:14.5px;line-height:1.5}
+  .wsbox ul{margin:0 0 10px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px}
+  .wsbox li{padding-left:15px;position:relative;line-height:1.45}
+  .wsbox li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;transform:rotate(45deg);
+    background:linear-gradient(135deg,#ffe36a,#ff4a12)}
+  .wsbox b{color:var(--gold)}
+  .wsnote{color:var(--dim);font-size:13px!important;margin-bottom:0!important}
+  </style>
+  
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+'use strict';
+var SHEETS={skills:'art/skills.webp',dis:'art/skills-disabled.webp',frame:'art/frame.webp',
+  mast:'art/mastery-effect-active.webp',bg:'art/background.webp',circle:'art/group-background.webp',
+  cls:'art/background-warrior.webp'};
+var cv=document.getElementById('map'),box=document.getElementById('mapbox'),
+    tip=document.getElementById('tip'),loading=document.getElementById('loading');
+var ctx=cv.getContext('2d',{alpha:false});
+var D=null,IMG={},ready=false;
+var view={x:0,y:0,z:0.08},dpr=1,W=0,H=0;
+var hoverIdx=-1,focusMode=false,showLabels=true,query='',matches=null;
+var S=2; // sheet pixels -> tree units
+
+var WHY={
+ 'Increased Duration':'10% skill effect duration: fissures last longer, so you spend fewer swings keeping eight alive. +5.3% for one point.',
+ 'Crushing Verdict':'50% increased attack damage for 5% reduced attack speed. +14.5% damage, the best four points available.',
+ 'Damage against Burning Enemies':'14% increased damage against burning enemies. Mace Strike keeps the boss ignited. +2.9% each.',
+ 'Nimble Strength':'10% attack damage, and accuracy equal to your Strength: this is what takes hit chance from 86% to 100%. +11.4%.',
+ 'In Your Face':'40% increased melee damage on targets within 2 metres. Stand on the boss. +10.8%.',
+ 'Molten Being':'5% of damage as extra fire, and 5% of physical damage taken as fire instead. +5.9% damage, +4.7% protection.',
+ 'Blood Rush':'6% skill speed for one point. +2.7%.',
+ 'Fire Damage and Armour':'6% fire damage and 10% armour for one point.',
+ 'Ancestral Artifice':'+1 melee totem. With Overabundance II that is three Shockwave Totems slamming your fissures. +10.7%.',
+ 'Ramakos Solstice':'8% attack speed while you have a totem, which is always. +5.2%.',
+ 'Sigil of Fire':'30% increased damage against ignited enemies. +6.7%.',
+ 'Burning Nature':'25% increased fire damage. +6.4%.',
+ 'Attack Speed with Totem':'4% attack speed while you have a totem. +2.0% for one point.',
+ 'Projectile Bulwark':'30% increased armour. The most protection per point left on the tree: +7.8%.',
+ 'Impact Force':'25% increased attack area damage. +5.4%.',
+ 'Attack Area':'6% bigger attacks. Since patch 1.0.1 fissure eruptions are over half your damage, and a bigger eruption reaches a boss from more fissures at once. About +2% for the point, and wider clear in maps.',
+ 'Impact Area':'12% bigger attacks, 24% after a stun. Same reasoning as the Attack Area nodes leading to it. About +4% for the two points.',
+ 'Melee Damage':'12% increased melee damage. +1.7% for one point.',
+ 'Ngamahus Scorching':'10% of damage as extra fire while you have a totem. +6.0%.',
+ 'Jewel socket':'Two points for a socket. A rare Ruby with fire damage, mace damage, attack speed and skill duration adds +5.4%, more than any two points left.',
+ 'Sturdy Metal':'80% increased armour from your body armour for 2 points. +2.9% protection.',
+ 'Increased Duration and Stun Threshold':'8% skill effect duration and 8% stun threshold. Take it with the points the end-game refunds free up. +2.7%.',
+ 'Rage on Hit':'Gain 1 Rage on melee hit. Rage is 1% more attack damage per point, up to 30, and Mace Strike keeps it topped up. +11% for the point, the best one on the tree.',
+ 'Grounded in the Earth':'16% skill effect duration. With the Increased Duration node next to it, Forge Hammer fissures last long enough to keep all ten alive, and Ancestral Cry lasts longer. +2.9%.',
+ 'Spike Pit':'Enemies standing in Jagged Ground you create take 10% increased damage. Tectonic Ground on Volcanic Fissure keeps a boss in it. +4.3%. Take it once Tectonic Ground is socketed.',
+ 'Relentless':'15% armour, 0.5% life regeneration per second and +10 Strength. +2.8% protection.'
+};
+function wkey(s){return s.replace(/['’]/g,'')}
+
+/* ---------- loading ---------- */
+function loadImg(src){return new Promise(function(res,rej){
+  var i=new Image(); i.onload=function(){res(i)}; i.onerror=function(){rej(new Error(src))}; i.src=src;
+});}
+var t0=Date.now();
+Promise.all([
+  fetch('tree-data.json').then(function(r){if(!r.ok)throw new Error('data');return r.json()}),
+  Promise.all(Object.keys(SHEETS).map(function(k){
+    return loadImg(SHEETS[k]).then(function(im){IMG[k]=im});
+  }))
+]).then(function(r){
+  D=r[0]; ready=true; loading.style.display='none';
+  buildSteps(); fitBuild(); draw();
+}).catch(function(e){
+  loading.textContent='Could not load the tree files. Reload the page to try again.';
+  loading.style.color='#ff9a74';
+});
+
+/* ---------- sizing ---------- */
+function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  W=box.clientWidth; H=box.clientHeight;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  cv.style.width=W+'px'; cv.style.height=H+'px';
+  if(ready)draw();
+}
+window.addEventListener('resize',resize);
+
+/* ---------- transforms ---------- */
+function w2s(x,y){return [(x-view.x)*view.z+W/2,(y-view.y)*view.z+H/2]}
+function s2w(x,y){return [(x-W/2)/view.z+view.x,(y-H/2)/view.z+view.y]}
+
+function fitTo(minx,miny,maxx,maxy,pad){
+  pad=pad||400;
+  var w=maxx-minx+pad*2,h=maxy-miny+pad*2;
+  view.z=Math.min(W/w,H/h);
+  view.x=(minx+maxx)/2; view.y=(miny+maxy)/2;
+}
+function fitBuild(){
+  var a=1e9,b=1e9,c=-1e9,d=-1e9;
+  D.nodes.forEach(function(n){
+    if(n[4]&&n[2]<4){a=Math.min(a,n[0]);c=Math.max(c,n[0]);b=Math.min(b,n[1]);d=Math.max(d,n[1])}
+  });
+  fitTo(a,b,c,d,620); draw();
+}
+function fitAsc(){
+  var a=1e9,b=1e9,c=-1e9,d=-1e9;
+  D.nodes.forEach(function(n){
+    if(n[2]>=4){a=Math.min(a,n[0]);c=Math.max(c,n[0]);b=Math.min(b,n[1]);d=Math.max(d,n[1])}
+  });
+  fitTo(a,b,c,d,260); draw();
+}
+function fitAll(){var B=D.box; fitTo(B[0],B[1],B[2],B[3],600); draw();}
+
+/* ---------- drawing ---------- */
+var KIND=[
+  {f:'PSSkillFrame',fa:'PSSkillFrameActive',r:51},
+  {f:'NotableFrameUnallocated',fa:'NotableFrameAllocated',r:76},
+  {f:'KeystoneFrameUnallocated',fa:'KeystoneFrameAllocated',r:109},
+  {f:'JewelFrameUnallocated',fa:'JewelFrameAllocated',r:76},
+  {f:'AscendancyFrameNormalUnallocated',fa:'AscendancyFrameNormalAllocated',r:40},
+  {f:'AscendancyFrameNotableUnallocated',fa:'AscendancyFrameNotableAllocated',r:51},
+  {f:'AscendancyStartNode',fa:'AscendancyStartNode',r:22}
+];
+var LINE={0:'rgba(92,74,52,.55)',1:'rgba(243,190,84,.95)',2:'rgba(86,224,141,.95)'};
+var LINEW={0:16,1:26,2:26};
+
+function drawSheet(img,rect,cx,cy,scale,alpha){
+  var w=rect[2]*S*scale,h=rect[3]*S*scale;
+  if(alpha!==undefined)ctx.globalAlpha=alpha;
+  ctx.drawImage(img,rect[0],rect[1],rect[2],rect[3],cx-w/2,cy-h/2,w,h);
+  if(alpha!==undefined)ctx.globalAlpha=1;
+}
+
+function draw(){
+  if(!ready)return;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#050302'; ctx.fillRect(0,0,W,H);
+
+  // tiled background, in screen space
+  var pat=ctx.createPattern(IMG.bg,'repeat');
+  var ts=Math.max(0.55,Math.min(2.4,view.z*S*2));
+  ctx.save();
+  var m=new DOMMatrix(); m.a=ts; m.d=ts;
+  var o=w2s(0,0); m.e=o[0]%(128*ts); m.f=o[1]%(128*ts);
+  pat.setTransform(m);
+  ctx.fillStyle=pat; ctx.globalAlpha=.55; ctx.fillRect(0,0,W,H); ctx.globalAlpha=1;
+  ctx.restore();
+
+  ctx.save();
+  ctx.translate(W/2,H/2); ctx.scale(view.z,view.z); ctx.translate(-view.x,-view.y);
+
+  var vw=W/view.z,vh=H/view.z;
+  var vx0=view.x-vw/2,vx1=view.x+vw/2,vy0=view.y-vh/2,vy1=view.y+vh/2;
+  function vis(x,y,r){return x+r>vx0&&x-r<vx1&&y+r>vy0&&y-r<vy1}
+
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+
+  // central class art + ring
+  if(vis(0,0,2200)){
+    ctx.globalAlpha=.85;
+    ctx.drawImage(IMG.cls,1500,0,1500,1500,-1500,-1500,3000,3000);
+    ctx.globalAlpha=.9;
+    ctx.drawImage(IMG.circle,2000,0,2000,2000,-2000,-2000,4000,4000);
+    ctx.globalAlpha=1;
+  }
+
+  // mastery cluster patterns
+  var dimAll=focusMode||!!query;
+  for(var i=0;i<D.masteries.length;i++){
+    var M=D.masteries[i];
+    if(!vis(M[0],M[1],700))continue;
+    var rc=D.mastRects[M[2]];
+    drawSheet(IMG.mast,rc,M[0],M[1],1.35,(M[3]?0.62:0.16)*(dimAll?0.45:1));
+  }
+
+  // connections
+  ctx.lineCap='round';
+  for(var pass=0;pass<2;pass++){
+    for(var e=0;e<D.edges.length;e++){
+      var E=D.edges[e],st=E[E.length-1];
+      if((pass===0)!==(st===0))continue;
+      var dim=dimAll&&st===0?0.3:1;
+      ctx.strokeStyle=LINE[st];
+      ctx.lineWidth=LINEW[st];
+      ctx.globalAlpha=dim;
+      ctx.beginPath();
+      if(E[0]===1){
+        if(!vis(E[1],E[2],E[3]+60))continue;
+        ctx.arc(E[1],E[2],E[3],E[4],E[5]);
+      }else{
+        if(!vis((E[1]+E[3])/2,(E[2]+E[4])/2,Math.hypot(E[3]-E[1],E[4]-E[2])/2+60))continue;
+        ctx.moveTo(E[1],E[2]); ctx.lineTo(E[3],E[4]);
+      }
+      if(st){ctx.shadowColor=st===2?'rgba(86,224,141,.75)':'rgba(255,170,50,.65)';ctx.shadowBlur=22;}
+      ctx.stroke();
+      ctx.shadowBlur=0;
+    }
+  }
+  ctx.globalAlpha=1;
+
+  // nodes
+  var fr=D.frames;
+  for(var k=0;k<D.nodes.length;k++){
+    var n=D.nodes[k],kd=KIND[n[2]];
+    if(!vis(n[0],n[1],kd.r*2))continue;
+    var st=n[4];
+    var isMatch=matches?matches.has(k):false;
+    var lit=st>0||isMatch;
+    var alpha=1;
+    if(dimAll&&!lit)alpha=0.26;
+
+    // glow under allocated / planned
+    if(st){
+      var g=ctx.createRadialGradient(n[0],n[1],0,n[0],n[1],kd.r*2.3);
+      var col=st===2?'86,224,141':'255,176,56';
+      g.addColorStop(0,'rgba('+col+',0.40)');
+      g.addColorStop(1,'rgba('+col+',0)');
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(n[0],n[1],kd.r*2.3,0,6.2832); ctx.fill();
+    }
+    if(isMatch&&!st){
+      ctx.strokeStyle='rgba(255,140,40,.95)'; ctx.lineWidth=10;
+      ctx.beginPath(); ctx.arc(n[0],n[1],kd.r*1.5,0,6.2832); ctx.stroke();
+    }
+
+    ctx.globalAlpha=alpha;
+    // icon
+    if(n[3]>=0){
+      drawSheet(st?IMG.skills:IMG.dis,D.iconRects[n[3]],n[0],n[1],1);
+    }
+    // frame
+    drawSheet(IMG.frame,fr[st?kd.fa:kd.f],n[0],n[1],1);
+
+    // planned tint ring
+    if(st===2){
+      ctx.strokeStyle='rgba(86,224,141,.95)'; ctx.lineWidth=9;
+      ctx.beginPath(); ctx.arc(n[0],n[1],kd.r*1.12,0,6.2832); ctx.stroke();
+    }
+    if(k===hoverIdx){
+      ctx.strokeStyle='rgba(255,245,210,.95)'; ctx.lineWidth=8;
+      ctx.beginPath(); ctx.arc(n[0],n[1],kd.r*1.3,0,6.2832); ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+  }
+
+  // step numbers on everything still to take
+  if(showLabels&&view.z>0.03&&typeof LK!=='undefined'&&LK){
+    var fs=Math.max(46,Math.min(120,26/view.z));
+    ctx.textAlign='center'; ctx.lineJoin='round';
+    for(var s2=0;s2<D.steps.length;s2++){
+      var sp=D.steps[s2],ti=LK.tgt[sp.n],tn=ti==null?null:D.nodes[ti];
+      if(!tn||tn[4]!==2||(LK.next&&LK.next.n===sp.n))continue;
+      if(!vis(tn[0],tn[1],1400))continue;
+      var rr0=KIND[tn[2]].r;
+      {
+        var bs=fs*0.62,bx=tn[0]+rr0*0.95,by=tn[1]-rr0*0.95;
+        ctx.beginPath(); ctx.arc(bx,by,bs*0.95,0,6.2832);
+        ctx.fillStyle='rgba(8,20,12,.94)'; ctx.fill();
+        ctx.lineWidth=bs*0.14; ctx.strokeStyle='#56e08d'; ctx.stroke();
+        ctx.font='700 '+bs+'px Cinzel, Georgia, serif'; ctx.textBaseline='middle';
+        ctx.fillStyle='#c9ffdd'; ctx.fillText(sp.n,bx,by+bs*0.06);
+      }
+    }
+  }
+  // the next step to take: orange rings on its nodes and a callout on its target
+  if(typeof LK!=='undefined'&&LK&&LK.next){
+    var NS=LK.next,nti=LK.tgt[NS.n],ntn=nti==null?null:D.nodes[nti];
+    for(var kk=0;kk<D.nodes.length;kk++){var nn2=D.nodes[kk];
+      if(nn2[5]!==NS.n||nn2[4]!==2||!vis(nn2[0],nn2[1],400))continue;
+      var r2=KIND[nn2[2]].r;
+      ctx.shadowColor='rgba(255,120,30,.95)'; ctx.shadowBlur=40;
+      ctx.strokeStyle='#ff7a1c'; ctx.lineWidth=Math.max(12,3.2/view.z);
+      ctx.beginPath(); ctx.arc(nn2[0],nn2[1],r2*1.45,0,6.2832); ctx.stroke();
+      ctx.shadowBlur=0; ctx.strokeStyle='#ffe2a0'; ctx.lineWidth=Math.max(4,1.1/view.z);
+      ctx.beginPath(); ctx.arc(nn2[0],nn2[1],r2*1.45,0,6.2832); ctx.stroke();
+    }
+    if(ntn&&vis(ntn[0],ntn[1],1600)){
+      var f2=Math.max(40,Math.min(150,15/view.z)),lab='NEXT NODE',sub=NS.n+'. '+((NS.name==='Strength'||NS.name==='Dexterity'||NS.name==='Intelligence')?'Attribute node':NS.name);
+      ctx.font='700 '+f2+'px Cinzel, Georgia, serif'; var w1=ctx.measureText(sub).width;
+      ctx.font='700 '+(f2*0.62)+'px Cinzel, Georgia, serif'; var w0=ctx.measureText(lab).width;
+      var bw=Math.max(w0,w1)+f2*1.1,bh=f2*2.35,r3=KIND[ntn[2]].r,bx0=ntn[0]-bw/2,by0=ntn[1]-r3*1.7-bh-f2*0.75;
+      ctx.shadowColor='rgba(255,120,30,.8)'; ctx.shadowBlur=30;
+      ctx.fillStyle='#ff8a22'; ctx.beginPath(); ctx.moveTo(ntn[0]-f2*0.45,by0+bh-1); ctx.lineTo(ntn[0],by0+bh+f2*0.6); ctx.lineTo(ntn[0]+f2*0.45,by0+bh-1); ctx.closePath(); ctx.fill();
+      var gr=ctx.createLinearGradient(0,by0,0,by0+bh); gr.addColorStop(0,'#ffd98a'); gr.addColorStop(1,'#ff8a22');
+      ctx.fillStyle=gr; ctx.fillRect(bx0,by0,bw,bh); ctx.shadowBlur=0;
+      ctx.strokeStyle='#fff0c0'; ctx.lineWidth=Math.max(2,f2*0.05); ctx.strokeRect(bx0,by0,bw,bh);
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#4a2206';
+      ctx.fillText(lab,ntn[0],by0+f2*0.62);
+      ctx.font='700 '+f2+'px Cinzel, Georgia, serif'; ctx.fillStyle='#160803'; ctx.fillText(sub,ntn[0],by0+f2*1.55);
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- hit testing ---------- */
+function pick(sx,sy){
+  var p=s2w(sx,sy),best=-1,bd=1e18;
+  for(var k=0;k<D.nodes.length;k++){
+    var n=D.nodes[k],r=KIND[n[2]].r;
+    var dx=p[0]-n[0],dy=p[1]-n[1],d=dx*dx+dy*dy;
+    if(d<r*r&&d<bd){bd=d;best=k}
+  }
+  return best;
+}
+var KINDNAME=['Small passive','Notable','Keystone','Jewel socket','Ascendancy passive','Ascendancy notable','Ascendancy start'];
+function showTip(k,cx,cy){
+  var n=D.nodes[k],st=n[4];
+  var col=st===2?'#56e08d':st===1?'#f0bb46':'#ded0b6';
+  var h='<div class="t" style="color:'+col+'">'+esc(n[6]||'Passive')+'</div>';
+  h+='<div class="k">'+KINDNAME[n[2]]+' &middot; '+(st===2?'Proposed &mdash; step '+n[5]:st===1?'Allocated':'Not taken')+'</div>';
+  h+='<div class="s">'+(n[7].length?n[7].map(function(s){return esc(s)}).join('</div><div>'):'<span style="color:#93836b">No stats listed</span>')+'</div>';
+  if(st===2){
+    var sp=null;
+    for(var i=0;i<D.steps.length;i++)if(D.steps[i].n===n[5])sp=D.steps[i];
+    if(sp){var w=WHY[wkey(sp.name)]; if(w)h+='<div class="w"><b>Why '+esc(sp.name)+':</b> '+w+'</div>';}
+  }
+  tip.innerHTML=h; tip.style.display='block'; placeTip(cx,cy);
+}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function placeTip(x,y){
+  var w=tip.offsetWidth,h=tip.offsetHeight,l=x+18,t=y+16;
+  if(l+w>innerWidth-8)l=x-w-18; if(l<8)l=8;
+  if(t+h>innerHeight-8)t=innerHeight-h-8; if(t<8)t=8;
+  tip.style.left=l+'px'; tip.style.top=t+'px';
+}
+
+/* ---------- interaction ---------- */
+var pts=new Map(),pd=0,moved=false;
+cv.addEventListener('pointerdown',function(e){
+  cv.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  moved=false; cv.classList.add('drag'); tip.style.display='none';
+  if(pts.size===2){var v=[].concat(Array.from(pts.values()));pd=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y)}
+});
+cv.addEventListener('pointermove',function(e){
+  var r=box.getBoundingClientRect();
+  if(!pts.has(e.pointerId)){
+    var k=pick(e.clientX-r.left,e.clientY-r.top);
+    if(k!==hoverIdx){hoverIdx=k;draw()}
+    if(k>=0)showTip(k,e.clientX,e.clientY); else tip.style.display='none';
+    return;
+  }
+  var p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(Math.abs(dx)+Math.abs(dy)>2)moved=true;
+  if(pts.size===1){view.x-=dx/view.z; view.y-=dy/view.z; draw()}
+  else if(pts.size===2){
+    var v=Array.from(pts.values()),d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);
+    if(pd)zoomAt(d/pd,(v[0].x+v[1].x)/2,(v[0].y+v[1].y)/2);
+    pd=d;
+  }
+});
+function up(e){pts.delete(e.pointerId);if(pts.size<2)pd=0;if(!pts.size)cv.classList.remove('drag')}
+cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',function(){hoverIdx=-1;tip.style.display='none';if(ready)draw()});
+
+function zoomAt(f,cx,cy){
+  var r=box.getBoundingClientRect();
+  var before=s2w(cx-r.left,cy-r.top);
+  view.z=Math.max(0.012,Math.min(0.9,view.z*f));
+  var after=s2w(cx-r.left,cy-r.top);
+  view.x+=before[0]-after[0]; view.y+=before[1]-after[1];
+  draw();
+}
+var engaged=false, zhint=document.getElementById('zhint');
+function setEngaged(v){ engaged=v; if(zhint) zhint.classList.toggle('off',v); }
+box.addEventListener('wheel',function(e){
+  if(!engaged||!ready) return;
+  e.preventDefault();
+  zoomAt(e.deltaY>0?1/1.16:1.16,e.clientX,e.clientY);
+},{passive:false});
+box.addEventListener('pointerdown',function(){ setEngaged(true); });
+document.addEventListener('pointerdown',function(e){ if(!box.contains(e.target)) setEngaged(false); },true);
+function centreZoom(f){var r=box.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)}
+document.getElementById('zi').onclick=function(){centreZoom(1.35)};
+document.getElementById('zo').onclick=function(){centreZoom(1/1.35)};
+document.getElementById('zf').onclick=fitBuild;
+document.getElementById('za').onclick=fitAll;
+document.getElementById('zt').onclick=fitAsc;
+document.getElementById('focus').onchange=function(e){focusMode=e.target.checked;draw()};
+document.getElementById('labels').onchange=function(e){showLabels=e.target.checked;draw()};
+
+var qt;
+document.getElementById('q').addEventListener('input',function(e){
+  clearTimeout(qt); var v=e.target.value.trim().toLowerCase();
+  qt=setTimeout(function(){
+    query=v;
+    if(!v){matches=null;draw();return}
+    matches=new Set();
+    for(var k=0;k<D.nodes.length;k++){
+      var n=D.nodes[k];
+      if((n[6]||'').toLowerCase().indexOf(v)>=0){matches.add(k);continue}
+      for(var j=0;j<n[7].length;j++)if(n[7][j].toLowerCase().indexOf(v)>=0){matches.add(k);break}
+    }
+    draw();
+  },160);
+});
+
+/* ---------- plan list ---------- */
+var CK_KEY='hlt-tree-v6',ck=null,LK=null;
+try{ck=JSON.parse(localStorage.getItem(CK_KEY)||'null')}catch(e){}
+function ckSave(){try{localStorage.setItem(CK_KEY,JSON.stringify(ck))}catch(e){}}
+function ascOwned(name){if(!LK)linkInit();for(var z=0;z<D.nodes.length;z++)if(D.nodes[z][6]===name&&D.nodes[z][2]>=4)return LK.base[z]===1;return false}
+function ckDefault(){var o={};D.steps.forEach(function(s){if(s.own)o['s'+s.n]=1});
+  ['Earthbreaker','Ancestral Empowerment','Colossal Capacity','Hulking Form'].forEach(function(a){if(ascOwned(a))o['a'+a]=1});return o}
+function flyStep(s){
+  var tn=null;
+  for(var z=0;z<D.nodes.length;z++)if(D.nodes[z][5]===s.n&&D.nodes[z][6]===s.name){tn=D.nodes[z];break}
+  if(!tn)for(var z2=0;z2<D.nodes.length;z2++)if(D.nodes[z2][5]===s.n){tn=D.nodes[z2];break}
+  if(!tn)return;
+  view.x=tn[0]; view.y=tn[1]; view.z=Math.max(view.z,0.17); draw();
+}
+/* The checklist drives the map: a ticked step is drawn as taken, an unticked one as still to take with its step number. */
+function linkInit(){
+  LK={base:[],ea:[],eb:[],own:{},tgt:{},asc:{}};
+  var grid={},C=40;
+  function key(x,y){return Math.round(x/C)+','+Math.round(y/C)}
+  D.nodes.forEach(function(n,k){LK.base[k]=n[4];var q=key(n[0],n[1]);(grid[q]=grid[q]||[]).push(k)});
+  function near(x,y){var gx=Math.round(x/C),gy=Math.round(y/C),best=-1,bd=64;
+    for(var i=-1;i<=1;i++)for(var j=-1;j<=1;j++){var L=grid[(gx+i)+','+(gy+j)];if(!L)continue;
+      for(var m=0;m<L.length;m++){var n=D.nodes[L[m]],d=(n[0]-x)*(n[0]-x)+(n[1]-y)*(n[1]-y);if(d<bd){bd=d;best=L[m]}}}
+    return best}
+  D.edges.forEach(function(E,e){
+    if(E[0]===1){LK.ea[e]=near(E[1]+E[3]*Math.cos(E[4]),E[2]+E[3]*Math.sin(E[4]));LK.eb[e]=near(E[1]+E[3]*Math.cos(E[5]),E[2]+E[3]*Math.sin(E[5]))}
+    else{LK.ea[e]=near(E[1],E[2]);LK.eb[e]=near(E[3],E[4])}});
+  D.steps.forEach(function(s){LK.own[s.n]=!!s.own;
+    for(var z=0;z<D.nodes.length;z++)if(D.nodes[z][5]===s.n&&D.nodes[z][6]===s.name){LK.tgt[s.n]=z;break}
+    if(LK.tgt[s.n]==null)for(var z2=0;z2<D.nodes.length;z2++)if(D.nodes[z2][5]===s.n){LK.tgt[s.n]=z2;break}});
+  ['Earthbreaker','Ancestral Empowerment','Colossal Capacity','Hulking Form'].forEach(function(a){
+    for(var z=0;z<D.nodes.length;z++)if(D.nodes[z][6]===a&&D.nodes[z][2]>=4){LK.asc[a]=z;break}});
+}
+function linkApply(){
+  if(!LK)linkInit();
+  var hoss=!ck._new;   /* a new character does not start with Hoss's off-plan nodes */
+  D.nodes.forEach(function(n,k){
+    if(n[5]){var on=!!ck['s'+n[5]]; n[4]=on?1:((hoss&&LK.base[k]===1&&!LK.own[n[5]])?1:2);}
+    else if(n[2]<4&&LK.base[k]===1){n[4]=hoss?1:0}
+  });
+  for(var a in LK.asc){D.nodes[LK.asc[a]][4]=ck['a'+a]?1:2}
+  D.edges.forEach(function(E,e){var A=LK.ea[e],B=LK.eb[e];if(A<0||B<0)return;
+    var x=D.nodes[A][4],y=D.nodes[B][4];E[E.length-1]=(x===1&&y===1)?1:((x>0&&y>0)?2:0)});
+  LK.next=null; for(var q=0;q<D.steps.length;q++){if(!ck['s'+D.steps[q].n]){LK.next=D.steps[q];break}}
+  var chip=document.getElementById('nextChip');
+  if(chip){ if(LK.next){var ns=LK.next,nn=(ns.name==='Strength'||ns.name==='Dexterity'||ns.name==='Intelligence')?'Attribute node':ns.name;
+      chip.hidden=false; chip.innerHTML='Next node: '+ns.n+'. '+esc(nn)+' <span style="font-weight:500">('+ns.cost+' pt'+(ns.cost>1?'s':'')+')</span>'+(ns.stat?'<small>'+esc(ns.stat)+'</small>':'');
+      chip.onclick=function(){flyStep(ns)}; }
+    else chip.hidden=true; }
+  var have=0,add=0,mh=0,mp=0;
+  D.nodes.forEach(function(x){if(x[4]===1)have++;else if(x[4]===2)add++;if(x[2]<4){if(x[4]===1)mh++;else if(x[4]===2)mp++}});
+  document.getElementById('nHave').textContent=have;document.getElementById('nAdd').textContent=add;
+  var den=Math.max(mh+mp,123);
+  document.getElementById('bHave').style.width=(mh/den*100).toFixed(1)+'%';
+  document.getElementById('bAdd').style.width=(mp/den*100).toFixed(1)+'%';
+  if(typeof draw==='function')draw();
+}
+function ckSync(){
+  var pts=0;
+  D.steps.forEach(function(s){var on=!!ck['s'+s.n]; if(on)pts+=s.cost;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-step="'+s.n+'"]'),function(cb){cb.checked=on; var w=cb.closest('li,.tw'); if(w)w.classList.toggle('done',on);});});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-asc]'),function(cb){cb.checked=!!ck['a'+cb.getAttribute('data-asc')]; var w=cb.closest('li'); if(w)w.classList.toggle('done',cb.checked)});
+  document.getElementById('ckPts').textContent=pts;
+  linkApply();
+}
+/* node icons for the lists: same sprites and frames as the map, painted once at device resolution */
+var ICONS=[];
+function paintIcon(c){
+  var n=D.nodes[c._k],f=D.frames[KIND[n[2]].fa],q=Math.min(window.devicePixelRatio||1,3);
+  var px=Math.round(c._css*q),s=px/Math.max(f[2],f[3]),g=c.getContext('2d');
+  c.width=c.height=px; g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+  function put(img,a){var w=a[2]*s,h=a[3]*s;g.drawImage(img,a[0],a[1],a[2],a[3],(px-w)/2,(px-h)/2,w,h)}
+  if(n[3]>=0)put(IMG.skills,D.iconRects[n[3]]);
+  put(IMG.frame,f);
+}
+function addIcon(host,k,css){
+  if(!host||k==null)return;
+  var c=document.createElement('canvas'); c._k=k; c._css=css; c.setAttribute('aria-hidden','true');
+  host.appendChild(c); ICONS.push(c); paintIcon(c);
+}
+var iconDpr=window.devicePixelRatio;
+window.addEventListener('resize',function(){if(iconDpr!==window.devicePixelRatio){iconDpr=window.devicePixelRatio;ICONS.forEach(paintIcon)}});
+function buildSteps(){
+  if(!LK)linkInit();
+  if(!ck||typeof ck!=='object') ck=ckDefault();
+  Array.prototype.forEach.call(document.querySelectorAll('#asc .abtn'),function(b){
+    var k=LK.asc[b.getAttribute('data-node')]; if(k==null)return;
+    addIcon(b.querySelector('.nic'),k,76); b.querySelector('.ae').textContent=D.nodes[k][7].join('. ');
+  });
+  var ol=document.getElementById('steps'),tiles=document.getElementById('tiles');
+  var ACTS=[[18,'Act 1 \u00b7 to point 18'],[38,'Act 2 \u00b7 to point 38'],[56,'Act 3 \u00b7 to point 56'],[68,'Act 4 \u00b7 to point 68'],[79,'Act 5 \u00b7 to point 79'],[85,'Act 6 \u00b7 to point 85'],[123,'Endgame \u00b7 to point 123']],ai=-1,prev=0;
+  D.steps.forEach(function(s){
+    while(ai<ACTS.length-1&&(ai<0||prev>=ACTS[ai][0])){ai++;var h=document.createElement('li');h.className='act';h.textContent=ACTS[ai][1];ol.appendChild(h);}
+    prev=s.pts;
+    var big=s.typ!=='N', nm=(s.name==='Strength'||s.name==='Dexterity'||s.name==='Intelligence')?'Attribute node':s.name;
+    var tk=LK.tgt[s.n],kind=tk==null?0:D.nodes[tk][2],pic=kind>=1&&kind<=3;
+    var li=document.createElement('li'); if(big)li.className='big';
+    li.innerHTML='<label class="ck"><input type="checkbox" data-step="'+s.n+'" aria-label="Taken: '+esc(nm)+'"><i></i></label>'+
+      '<button type="button"><span class="n">'+s.n+'</span>'+(pic?'<span class="nic"></span>':'<span class="ndot"></span>')+'<span class="nm"><span>'+esc(nm)+'</span>'+(s.stat?'<span class="sd">'+esc(s.stat)+'</span>':'')+'</span><span class="c"><span>'+s.cost+' pt'+(s.cost>1?'s':'')+'</span> <span>\u00b7 '+s.pts+'</span></span></button>';
+    if(pic)addIcon(li.querySelector('.nic'),tk,34);
+    li.querySelector('button').onclick=function(){
+      Array.prototype.forEach.call(ol.querySelectorAll('button'),function(x){x.classList.remove('on')});
+      this.classList.add('on'); flyStep(s);
+    };
+    ol.appendChild(li);
+    if(big&&tiles){
+      var w=document.createElement('div'); w.className='tw';
+      var why=(typeof WHY!=='undefined'&&WHY[wkey(s.name)])||s.stat||'';
+      w.innerHTML='<label class="ck"><input type="checkbox" data-step="'+s.n+'" aria-label="Taken: '+esc(nm)+'"><i></i></label>'+
+        '<button type="button" class="nt '+(/Armour|Life|Stun Threshold|taken as/.test(s.stat||'')?'j3':(/Totem|Warcr/.test(s.stat||'')?'j2':'j1'))+'">'+(pic?'<span class="nic"></span>':'')+'<span class="nx"><span class="nn">'+esc(nm)+'</span><span class="ne">'+esc(why)+'</span></span></button>';
+      if(pic)addIcon(w.querySelector('.nic'),tk,46);
+      w.querySelector('button').onclick=function(){flyStep(s); var m=document.getElementById('mapbox'); if(m&&m.scrollIntoView)m.scrollIntoView({block:'nearest',behavior:'smooth'});};
+      tiles.appendChild(w);
+    }
+  });
+  document.addEventListener('change',function(e){var t=e.target; if(!t||!t.getAttribute)return;
+    var st=t.getAttribute('data-step'),as=t.getAttribute('data-asc');
+    if(st){ if(t.checked)ck['s'+st]=1; else delete ck['s'+st]; ckSave(); ckSync(); }
+    else if(as){ if(t.checked)ck['a'+as]=1; else delete ck['a'+as]; ckSave(); ckSync(); }
+  });
+  document.getElementById('ckHoss').onclick=function(){ck=ckDefault();ckSave();ckSync()};
+  document.getElementById('ckNew').onclick=function(){ck={_new:1};ckSave();ckSync()};
+  ckSync();
+  var mh=0,mp=0; LK.base.forEach(function(b,k){var x=D.nodes[k];if(x[2]<4){if(b===1)mh++;else if(b===2)mp++;}});
+  var REF=D.refunds||0,tot=mh+mp,cap=123;
+  document.getElementById('ptsLine').textContent='Hoss: '+mh+' spent \u2212 '+REF+' refunds + '+mp+' still to take = '+(tot-REF)+' of the '+cap+' a level 100 character gets. Titan points are separate.';
+}
+
+/* summary tiles: find the node on the tree */
+Array.prototype.forEach.call(document.querySelectorAll('.tb [data-node]'),function(btn){
+  btn.addEventListener('click',function(){
+    if(!D||!D.nodes)return;
+    var name=btn.getAttribute('data-node'),tn=null;
+    for(var z=0;z<D.nodes.length;z++)if(D.nodes[z][6]===name){tn=D.nodes[z];break}
+    if(!tn)return;
+    var q=document.getElementById('q'); q.value=name; q.dispatchEvent(new Event('input'));
+    view.x=tn[0]; view.y=tn[1]; view.z=Math.max(view.z,0.17); draw();
+    try{box.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){box.scrollIntoView()}
+  });
+});
+resize();
+})();
+</script>
+
+<script>
+(function(){
+function px(){try{
+  var b=document.body; if(!b) return;
+  var h=0, cs=b.children;
+  for(var i=0;i<cs.length;i++){ var r=cs[i].getBoundingClientRect(); if(r.height) h=Math.max(h,r.bottom); }
+  var st=getComputedStyle(b);
+  h+=parseFloat(st.paddingBottom||0)+parseFloat(st.marginBottom||0);
+  h=Math.ceil(h);
+  var w0=document.querySelector('.wrap')||cs[0], wr=w0?w0.getBoundingClientRect():null;
+  if(h>200) parent.postMessage({__fit:1,name:location.pathname.split('/').pop(),h:h,l:wr?Math.round(wr.left):0,w:wr?Math.round(wr.width):0},'*');
+}catch(e){}}
+addEventListener('load',function(){px();setTimeout(px,350);setTimeout(px,1200);});
+addEventListener('resize',px);
+if(window.ResizeObserver){try{new ResizeObserver(px).observe(document.documentElement)}catch(e){}}
+setInterval(px,1500);
+})();
+</script>
+</body></html>

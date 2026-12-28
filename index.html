@@ -1,0 +1,491 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Hoss' Lava Titan Build</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Complete Path of Exile 2 build plan for Hoss, a Warrior Titan fire slam build in the Conquerors of Wraeclast league. Four tabs in one page: an overview, a skills and support gem layout, an end-game gear plan laid out like the in-game inventory with the modifiers that matter and realistic rolls, and the real 1.0 passive skill tree drawn with the game's own artwork showing allocated nodes and an end-game plan. Dark volcanic look with a live molten-rock and fire header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: a full-bleed live volcanic scene (cracked basalt, lava, fire) carries the title; forged tab plates sit on its lower edge;
+   the four build pages float on one continuous basalt ground; a lava seam closes the page. */
+:root{
+  --bg:#070504; --stone:#0d0907; --panel:#15100c; --edge:#3a2a1d; --edge-hi:#6d4f2e;
+  --text:#ded0b6; --dim:#93836b; --gold:#d9b872; --fire:#ff6a16; --ember:#ffd98a; --white-hot:#fff3d0;
+  --display:Cinzel,Georgia,serif; --body:Spectral,Georgia,serif;
+  --gut:max(16px,env(safe-area-inset-left,0px)); --gutr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(120% 70% at 50% 0%,rgba(255,96,16,.10) 0%,rgba(7,5,4,0) 60%),
+    linear-gradient(180deg,rgba(7,5,4,.50),rgba(7,5,4,.80)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .7' numOctaves='5' seed='11' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='3.2' diffuseConstant='1.1' lighting-color='%23533a2c'%3E%3CfeDistantLight azimuth='225' elevation='48'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size:auto,auto,360px 360px;
+  background-attachment:fixed,fixed,scroll;
+  padding-block:0 0;
+}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+
+/* lava areas: clicks break the crust, never select text */
+.seamend{-webkit-user-select:none;user-select:none}
+
+/* ---------- the scene ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  height:clamp(300px,52vh,500px);
+  background:
+    radial-gradient(70% 60% at 62% 100%,#ff7a1c 0%,#a02c06 22%,#2a0d05 52%,#070504 80%),#070504;
+}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,5,4,0),rgba(7,5,4,.92))}
+.hero .inner{position:absolute;z-index:2;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-start;
+  padding-top:clamp(22px,5vh,54px);padding-bottom:64px}
+.hero .inner .wrap{width:100%}
+.eyebrow{font-family:var(--display);font-size:clamp(10px,1.3vw,12.5px);letter-spacing:.42em;text-transform:uppercase;
+  color:#e2a35a;margin:0 0 14px;text-shadow:0 1px 2px #000,0 0 18px rgba(0,0,0,.9)}
+.eyebrow i{font-style:normal;color:var(--fire);margin:0 .5em}
+h1{
+  font-family:var(--display);font-weight:900;letter-spacing:.035em;margin:0;
+  font-size:clamp(40px,8.6vw,104px);line-height:.96;text-wrap:balance;
+  background:linear-gradient(178deg,#fffbe9 0%,#ffe6a6 18%,#ffb648 42%,#f2701a 68%,#b5330a 88%,#5d1604 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,240,200,.35)) drop-shadow(0 3px 0 rgba(40,8,0,.9)) drop-shadow(0 10px 18px rgba(0,0,0,.85)) drop-shadow(0 0 34px rgba(255,110,25,.45));
+}
+.sub{color:#ecd7ae;margin:16px 0 0;font-size:clamp(14.5px,1.9vw,18px);max-width:46ch;text-shadow:0 1px 2px #000,0 0 14px rgba(0,0,0,.95)}
+.sub b{color:var(--white-hot);font-weight:600}
+.dog{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.dog span{font-family:var(--display);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);
+  padding:5px 11px;border:1px solid rgba(255,190,110,.35);background:rgba(10,6,4,.62);backdrop-filter:blur(4px);border-radius:2px}
+
+/* ---------- forged tab plates ---------- */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:-58px 0 22px;
+  background:linear-gradient(180deg,rgba(7,5,4,0) 0,rgba(7,5,4,.86) 34%,rgba(7,5,4,.97) 100%);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,#6d4f2e 12%,#ff8a2a 50%,#6d4f2e 88%,transparent);opacity:.8}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:#070504}
+.tabs{display:flex;gap:8px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs2{padding-top:0;gap:6px;align-items:center}
+.tabs2 .tab{font-size:clamp(12px,1.35vw,14px);padding:9px 15px 10px;letter-spacing:.11em}
+.tabs2 .tab::after{bottom:3px}
+.tl{flex:0 0 auto;font-family:var(--display);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8a7658;padding-right:6px}
+.tab{
+  position:relative;flex:0 0 auto;font:inherit;font-family:var(--display);font-size:clamp(13.5px,1.7vw,17px);font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:#a8977c;cursor:pointer;white-space:nowrap;padding:13px 22px 14px;border-radius:3px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(180deg,#1d1611 0%,#0e0a08 100%) padding-box,
+    linear-gradient(170deg,#7a6038 0%,#2c2016 30%,#120c08 60%,#4d3a22 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,222,170,.10),inset 0 -8px 14px rgba(0,0,0,.55),0 6px 16px rgba(0,0,0,.6);
+  transition:color .18s,transform .18s,box-shadow .18s;
+}
+.tab::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,#b5330a,#ff8a2a 30%,#fff3d0 50%,#ff8a2a 70%,#b5330a);background-size:200% 100%;
+  box-shadow:0 0 12px #ff7a1c,0 0 26px rgba(255,110,25,.7);transition:opacity .2s}
+.tab:hover{color:var(--ember);transform:translateY(-1px)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tab[aria-selected="true"]{color:var(--white-hot);text-shadow:0 0 16px rgba(255,130,40,.75);
+  background:
+    linear-gradient(180deg,#2c170c 0%,#140a06 100%) padding-box,
+    linear-gradient(170deg,#ffb45e 0%,#8a4517 30%,#3a1808 62%,#c9691f 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,222,170,.18),inset 0 -10px 18px rgba(255,90,14,.14),0 8px 22px rgba(0,0,0,.65),0 0 26px rgba(255,100,20,.18)}
+.tab[aria-selected="true"]::after{opacity:1;animation:flow 3.2s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+
+/* ---------- pages ---------- */
+.deck{position:relative}
+.view{position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.view.on{position:relative;height:auto;overflow:visible;visibility:visible;pointer-events:auto;animation:rise .35s ease-out both}
+@keyframes rise{from{opacity:.0;transform:translateY(8px)}to{opacity:1;transform:none}}
+iframe{display:block;width:100%;border:0;min-height:520px;background:transparent;color-scheme:dark}
+.cap{color:var(--dim);font-size:13.5px;margin:0 0 12px}
+.cap b{color:var(--gold);font-weight:600}
+
+/* ---------- closing seam ---------- */
+.seamend{position:relative;height:calc(150px + env(safe-area-inset-bottom,0px));margin-top:14px;overflow:hidden;
+  background:radial-gradient(60% 90% at 50% 100%,#c2410c 0%,#3a1005 40%,#070504 78%)}
+#fx2{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seamend::before{content:"";position:absolute;inset:0 0 auto 0;height:70px;z-index:1;background:linear-gradient(180deg,#070504,rgba(7,5,4,0))}
+footer{font-size:12.5px;color:var(--dim);text-align:center;line-height:1.6;padding:30px var(--gutr) 0 var(--gut)}
+@media(prefers-reduced-motion:reduce){.tab[aria-selected="true"]::after,.view.on{animation:none}}
+@media(max-width:560px){.hero{height:clamp(300px,58vh,420px)}.tab{padding:11px 15px 12px}.tabs2 .tab{padding:8px 12px 9px}}
+</style>
+
+<header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="inner"><div class="wrap">
+    <p class="eyebrow">Path of Exile 2<i>&#9670;</i>Warrior<i>&#9670;</i>Titan</p>
+    <h1>Hoss&rsquo; Lava Titan Build</h1>
+    <p class="sub">Break the ground open and let everything standing on it <b>burn</b>. The overview, the gems, the gear and the passive tree, in one place.</p>
+    <div class="dog"><span>Hoss</span><span>Level 74</span><span>Patch 1.0.1</span></div>
+  </div></div>
+</header>
+
+<nav>
+  <div class="wrap tabs" role="tablist" aria-label="Build sections">
+    <button class="tab" role="tab" id="t-home" aria-controls="v-home" aria-selected="true" type="button">Overview</button>
+    <button class="tab" role="tab" id="t-skills" aria-controls="v-skills" aria-selected="false" type="button">Skill &amp; Support Gems</button>
+    <button class="tab" role="tab" id="t-gear" aria-controls="v-gear" aria-selected="false" type="button">Gear</button>
+    <button class="tab" role="tab" id="t-tree" aria-controls="v-tree" aria-selected="false" type="button">Passive tree</button>
+  </div>
+  <div class="wrap tabs tabs2" role="tablist" aria-label="Leveling walkthrough">
+    <span class="tl" aria-hidden="true">Leveling</span>
+    <button class="tab" role="tab" id="t-act1" aria-controls="v-act1" aria-selected="false" type="button">Act 1</button>
+    <button class="tab" role="tab" id="t-act2" aria-controls="v-act2" aria-selected="false" type="button">Act 2</button>
+    <button class="tab" role="tab" id="t-act3" aria-controls="v-act3" aria-selected="false" type="button">Act 3</button>
+    <button class="tab" role="tab" id="t-act4" aria-controls="v-act4" aria-selected="false" type="button">Act 4</button>
+    <button class="tab" role="tab" id="t-act5" aria-controls="v-act5" aria-selected="false" type="button">Act 5</button>
+    <button class="tab" role="tab" id="t-act6" aria-controls="v-act6" aria-selected="false" type="button">Act 6</button>
+    <button class="tab" role="tab" id="t-endgame" aria-controls="v-endgame" aria-selected="false" type="button">Endgame</button>
+    <button class="tab" role="tab" id="t-atlas" aria-controls="v-atlas" aria-selected="false" type="button">Atlas tree</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="deck" id="deck">
+    <section class="view on" id="v-home" role="tabpanel" aria-labelledby="t-home">
+      <iframe title="Build overview" data-src="home.html" data-name="home.html" loading="eager"></iframe>
+    </section>
+    <section class="view" id="v-skills" role="tabpanel" aria-labelledby="t-skills">
+      <p class="cap"><b>Skill and support gems.</b> Boxes are ticked from your level 74 export. Tick the rest as you socket them; the page remembers.</p>
+      <iframe title="Skills and support gem layout" data-src="skills.html" data-name="skills.html" loading="eager"></iframe>
+    </section>
+    <section class="view" id="v-gear" role="tabpanel" aria-labelledby="t-gear">
+      <p class="cap"><b>End-game gear.</b> Hover or tap a slot for the modifiers that matter, ranked, with a realistic roll to shop for.</p>
+      <iframe title="End-game gear plan" data-src="gear.html" data-name="gear.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-tree" role="tabpanel" aria-labelledby="t-tree">
+      <p class="cap"><b>The real 1.0 passive tree.</b> Drag to pan, scroll to zoom, hover any node. Gold is ticked as taken, green is still to take. Untick a step in the list and it turns green on the map with its step number.</p>
+      <iframe title="Passive skill tree map" data-src="tree.html" data-name="tree.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-act1" role="tabpanel" aria-labelledby="t-act1">
+      <iframe title="Act 1 leveling notes" data-src="act1.html" data-name="act1.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-act2" role="tabpanel" aria-labelledby="t-act2">
+      <iframe title="Act 2 leveling notes" data-src="act2.html" data-name="act2.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-act3" role="tabpanel" aria-labelledby="t-act3">
+      <iframe title="Act 3 leveling notes" data-src="act3.html" data-name="act3.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-act4" role="tabpanel" aria-labelledby="t-act4">
+      <iframe title="Act 4 leveling notes" data-src="act4.html" data-name="act4.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-act5" role="tabpanel" aria-labelledby="t-act5">
+      <iframe title="Act 5 leveling notes" data-src="act5.html" data-name="act5.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-act6" role="tabpanel" aria-labelledby="t-act6">
+      <iframe title="Act 6 leveling notes" data-src="act6.html" data-name="act6.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-endgame" role="tabpanel" aria-labelledby="t-endgame">
+      <iframe title="Endgame leveling notes" data-src="endgame.html" data-name="endgame.html" loading="lazy"></iframe>
+    </section>
+    <section class="view" id="v-atlas" role="tabpanel" aria-labelledby="t-atlas">
+      <p class="cap"><b>The 1.0 Atlas passive tree.</b> All seven trees with the game's own node art. Drag to pan, click then scroll to zoom, and tick nodes off in the order listed.</p>
+      <iframe title="Atlas passive tree map" data-src="atlas.html" data-name="atlas.html" loading="lazy"></iframe>
+    </section>
+  </div>
+</div>
+
+<footer>Passive and Atlas tree artwork, item icons and passive wording: Path of Exile 2 by Grinding Gear Games. Checked against patch 1.0.1.</footer>
+<div class="seamend"><canvas id="fx2" aria-hidden="true"></canvas></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= live volcanic scene (WebGL) ================= */
+var FS=[
+'precision highp float;',
+'uniform vec2 R;uniform float T;uniform float HZ;uniform float FIRE;uniform vec2 M;uniform float IS;uniform vec3 RP[4];',
+'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+'vec2 h22(vec2 p){float n=h21(p);return vec2(n,h21(p+n+7.7));}',
+'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+' return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}',
+'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s;}',
+'float fbm3(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*vn(p);p=p*2.07+vec2(3.1,5.7);a*=.5;}return s;}',
+/* distance to the nearest cell border: the crack network */
+'float crack(vec2 x){vec2 n=floor(x),f=fract(x);vec2 mg=vec2(0.),mr=vec2(0.);float md=8.;',
+' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 r=g+h22(n+g)-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=g;}}',
+' md=8.;',
+' for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){vec2 g=mg+vec2(float(i),float(j));vec2 r=g+h22(n+g)-f;vec2 dr=r-mr;if(dot(dr,dr)>1e-5)md=min(md,dot(.5*(mr+r),normalize(dr)));}',
+' return md;}',
+'vec3 heat(float t){t=clamp(t,0.,1.6);',
+' return vec3(smoothstep(0.,.42,t),smoothstep(.22,.95,t)*.86,smoothstep(.72,1.5,t)*.9)*(.35+1.9*t);}',
+'void main(){',
+' vec2 uv=gl_FragCoord.xy/R; float asp=R.x/R.y; vec2 p=(uv-.5)*vec2(asp,1.);',
+' p.x+=(fbm3(vec2(p.x*11.,uv.y*15.-T*2.6))-.5)*.010*FIRE*smoothstep(HZ-.02,HZ+.12,uv.y)*smoothstep(1.,HZ+.2,uv.y);',
+' vec3 col=vec3(0.);',
+' float gy=HZ-uv.y;',
+' float haze=fbm3(vec2(p.x*5.,uv.y*9.-T*1.3));',
+/* impacts: a slow dent, one fat swell, a sluggish rebound; crust opens then re-seals from the rim in */
+' float hgt=0.,opn=0.,tmpI=0.,pit=0.,rimD=0.,warm=0.;vec2 slope=vec2(0.),lq=vec2(0.);',
+' if(gy>0.)for(int k=0;k<4;k++){vec3 rp=RP[k];float age=T-rp.z;',
+'  if(age>0.&&age<7.){',
+'   float ps=IS*mix(.62,1.,clamp((HZ-rp.y)*3.6,0.,1.));',
+'   vec2 dv=(uv-rp.xy)*vec2(asp,2.3)/ps;float dd=length(dv);',
+'   if(dd<.5){',
+'    vec2 dir=dv/(dd+.004);',
+'    float lob=vn(dir*1.5+rp.z*7.)*.65+vn(dir*3.4+rp.z*3.)*.35-.5;',
+'    float dn=dd*(1.-.55*lob);float go=1.-exp(-age*6.);',
+'    float x=dn/.085,q0=exp(-x*x);',
+'    float amp=-.075*smoothstep(0.,.14,age)*exp(-age*3.4)+.055*smoothstep(.35,.95,age)*exp(-max(age-.7,0.)*1.7);',
+'    float hh=amp*q0,sl=-2.*x/.085*amp*q0;',
+'    float ws=.040+.022*go;x=(dn-.085-.095*(1.-exp(-age*1.35)))/ws;q0=.060*go*exp(-age*1.55)*exp(-x*x);',
+'    hh+=q0;sl+=-2.*x/ws*q0;',
+'    hgt+=hh*ps*clamp(gy*7.,0.,1.);slope+=dir*sl;',
+'    float rm=.125*go;float edg=smoothstep(rm,rm*.62,dn+(vn(dv*34.+rp.z)-.5)*.035);',
+'    float live=smoothstep(7.,4.,age);',
+'    if(edg*live>pit)lq=dv*10.+rp.z*5.;pit=max(pit,edg*live);opn=max(opn,edg*exp(-age*.62)*(1.-.45*smoothstep(.2,1.,dn/(rm+.001))));',
+'    tmpI=max(tmpI,edg*live*(.62*exp(-age*1.1)+.62*exp(-age*.26))*(1.-.35*smoothstep(.1,1.,dn/(rm+.001))));',
+'    x=(dn-rm*1.12)/.026;rimD=max(rimD,exp(-x*x)*go*exp(-age*.55));',
+'    warm+=exp(-dn*13.)*go*(.8*exp(-age*1.8)+.22*exp(-age*.5));',
+'   }}}',
+' if(gy>0.){',                                   /* ---- ground: cracked basalt with lava ---- */
+'  float gs=max(gy+hgt,.004);',                    /* relief: raised melt hides what is behind it */
+'  float d=1./(gs+.035);',
+'  vec2 g=vec2(p.x*d*.62+M.x*.25,d*.9+T*.05);',
+'  vec2 w=g+ (vec2(fbm3(g*1.7),fbm3(g*1.7+9.3))-.5)*.75;',
+'  float e=crack(w);',
+'  float e2=crack(w*2.6+4.4);',
+'  float open=smoothstep(.34,.62,fbm3(w*.33+2.));',
+'  float flow=fbm(w*3.2+vec2(T*.22,-T*.1));',
+'  float pulse=.72+.28*sin(T*.7+w.x*1.3+w.y*.9);',
+'  float core=smoothstep(.055+.05*open,0.,e);',
+'  float glow=exp(-e*(7.-3.*open));',
+'  float hair=smoothstep(.03,0.,e2)*.35*open;',
+'  float lava=(core*(.7+.9*flow)+glow*.55*(.5+flow)+hair)*pulse*(.35+.65*open+.3*core);',
+'  float rk=fbm(w*6.);float rk2=fbm(w*6.+vec2(.06,.03));',
+'  float bump=(rk-rk2)*9.;',
+'  vec3 rock=vec3(.050,.040,.036)*(.55+1.3*rk)+vec3(.04,.03,.02)*bump;',
+'  rock*=smoothstep(0.,.10,e)*.75+.25;',
+'  rock+=vec3(1.,.36,.08)*glow*.42*(.6+.4*rk);',
+'  float lit=clamp(dot(slope,vec2(-.28,-.96)),-1.2,1.2);',
+'  if(pit>.003){',                                /* open melt, skinning over into plates that knit shut */
+'   float ep=crack(lq+(vec2(vn(lq*1.3),vn(lq*1.3+5.))-.5)*.9);float sw=.03+.62*opn;',
+'   float seam=smoothstep(sw,sw*.45,ep);float skin=fbm3(lq*vec2(1.1,1.6)+flow*1.5);',
+'   float melt=tmpI*(seam*(.72+.55*skin)+.13);',
+'   lava=mix(lava,melt,pit);rock=mix(rock,rock*.7+vec3(.10,.016,.002)*tmpI,pit);',
+'  }',
+'  lava*=(1.-.72*rimD)*(1.+.30*lit);',
+'  rock*=(1.-.45*rimD)*clamp(1.+1.1*lit,.18,2.4);',
+'  rock+=vec3(.55,.15,.025)*max(lit,0.)*(.22+.75*rk)+vec3(.85,.24,.03)*warm*(.25+.5*rk);',
+'  col=rock+heat(lava*1.15)*mix(vec3(1.),vec3(1.,.74+.18*smoothstep(.75,1.2,lava),.8),pit);',
+'  float fog=exp(-gy*7.5);',
+'  col=mix(col,vec3(.50,.14,.03)*(.45+.6*haze),fog*.62);',
+'  col*=.35+.65*smoothstep(0.,.5,gy+.12);',
+'  col+=vec3(1.,.45,.12)*exp(-gy*34.)*.22;',
+' }else{',                                        /* ---- air: smoke lit from below ---- */
+'  float y=-gy;',
+'  float sm=fbm(vec2(p.x*1.6+T*.03,y*2.4-T*.11));',
+'  float sm2=fbm(vec2(p.x*3.1-T*.02,y*4.-T*.2)+sm);',
+'  vec3 sky=mix(vec3(.30,.085,.018),vec3(.012,.008,.007),smoothstep(0.,.62,y+sm2*.22-.06));',
+'  sky+=vec3(.42,.12,.02)*exp(-y*8.)*(.4+sm);',
+'  sky*=.65+.6*sm2;',
+'  col=sky;',
+' }',
+' if(FIRE>.5){',                                  /* ---- fire: layered tongues, hot core, soot, glow ---- */
+'  float y=uv.y-HZ+.045;',
+'  float src=fbm3(vec2(p.x*1.15+3.,T*.11));',
+'  float tall=.22+1.25*pow(src,1.35);',
+'  tall*=mix(.34,1.,smoothstep(.05,.75,p.x/asp+.5))*.58;',
+'  float ign=0.;',
+'  for(int k=0;k<4;k++){vec3 rp=RP[k];float age=T-rp.z;',
+'   if(age>0.&&age<7.){float dx=(uv.x-rp.x)*asp;float wd=.16+age*.07;',
+'    ign+=exp(-dx*dx/(wd*wd))*smoothstep(0.,.35,age)*exp(-age*.62);}}',
+'  ign=min(ign,1.4);',
+'  tall+=ign*.85;',
+'  float gust=(fbm3(vec2(T*.21,p.x*.4))-.5)*.5;',
+'  float acc=0.,hot=0.;',
+'  for(int L=0;L<3;L++){',
+'   float fl=float(L);float sc=1.+fl*.55;float sp=1.55+fl*.5;',
+'   float tl=tall*(1.-fl*.16);',
+'   float yn=max(y,0.)/tl;',
+'   vec2 q=vec2((p.x+gust*y*(1.+fl*.3))*2.7*sc+fl*11.3,y*2.5*sc);',
+'   float tt=T*sp;',
+'   vec2 cw=vec2(fbm3(vec2(q.x*1.2,q.y*.9-tt*.5))-.5,fbm3(vec2(q.x*1.2+7.3,q.y*.9-tt*.5))-.5);',
+'   q+=cw*(.22+.95*yn);',
+'   float a1=fbm(vec2(q.x*1.5,q.y*.62-tt*.72));',
+'   float a2=fbm3(vec2(q.x*3.7+4.,q.y*1.35-tt*1.25));',
+'   float a3=vn(vec2(q.x*9.,q.y*3.-tt*2.1));',
+'   float d=a1*.66+a2*.30+a3*.09;',
+'   float th=.30+.46*yn*yn+.16*yn;',
+'   float body=smoothstep(th,th+.20,d)*smoothstep(-.07,.015,y);',
+'   float wisp=smoothstep(th+.05,th+.09,d)*smoothstep(th+.19,th+.12,d)*yn*.5;',
+'   float wgt=1.-fl*.27;',
+'   acc+=(body+wisp)*wgt;',
+'   hot+=body*smoothstep(th+.16,th+.50,d)*(1.-yn)*wgt;',
+'  }',
+'  float pw=.80+.45*ign;acc=clamp(acc*.50*pw,0.,1.2);hot=clamp(hot*.75*(.7+.8*ign),0.,1.);',
+'  float ynb=max(y,0.)/tall;',
+'  float tmp=clamp(acc*.58+hot*.62-ynb*.24,0.,1.2);',
+'  vec3 fcol=vec3(1.55*tmp,1.25*tmp*tmp*tmp,.75*pow(tmp,7.));',
+'  fcol+=vec3(.20,.035,.0)*smoothstep(0.,.5,acc);',
+'  float soot=fbm3(vec2(p.x*3.2+gust,y*3.4-T*.5))*smoothstep(.6,1.5,ynb)*smoothstep(2.6,1.4,ynb);',
+'  col*=1.-soot*.45;',
+'  col=col*(1.-clamp(acc*1.15,0.,.94))+fcol;',
+'  float halo=exp(-max(y,0.)/(tall*.9+.05))*smoothstep(-.16,.02,y);',
+'  col+=vec3(1.,.34,.06)*halo*(.07+.16*src+.25*ign)*(.7+.3*sin(T*9.+src*20.)*fbm3(vec2(T*1.7,p.x)));',
+'  col+=vec3(1.,.5,.14)*exp(-abs(y)*15.)*.13*(.6+haze);',
+' }',
+' for(int k=0;k<4;k++){vec3 rp=RP[k];float age=T-rp.z;',  /* ---- thrown melt: thick lobes on strands, sagging back ---- */
+'  if(age>0.&&age<1.9){',
+'   float ps=IS*mix(.62,1.,clamp((HZ-rp.y)*3.6,0.,1.));vec2 b=(uv-rp.xy)*vec2(asp,1.)/ps;',
+'   if(abs(b.x)<.30&&b.y>-.08&&b.y<.30){',
+'    float F=0.;',
+'    float c=clamp((age-.10)/1.25,0.,1.);float hc=.060*sin(3.14159*pow(c,.72));',
+'    float u=clamp(b.y/(hc+.001),0.,1.);vec2 r=b-vec2((vn(vec2(rp.z,b.y*17.+age))-.5)*.060*u,u*hc);',
+'    float cr=(.019+.024*exp(-u*3.2)+.005*u*u)*smoothstep(0.,.25,c)*smoothstep(1.,.75,c);F+=cr*cr/(dot(r,r)+1e-5);',
+'    for(int j=0;j<6;j++){float fj=float(j);vec2 rn=h22(vec2(fj*3.17+1.3,floor(rp.z*37.)*.13));',
+'     float a=age-.03-.10*rn.y;',
+'     if(a>0.){vec2 v0=vec2((fj-2.5)*.062+(rn.x-.5)*.09,.30+.27*rn.y);',
+'      vec2 ps0=vec2(v0.x*.30,-.004);vec2 bp=ps0+v0*a-vec2(0.,.80*a*a);vec2 ve=v0-vec2(0.,1.6*a);',
+'      float sp=length(ve);vec2 n=ve/(sp+1e-4);vec2 e=b-bp;float st=1.+1.5*sp;',
+'      vec2 q=vec2(dot(e,n)/st,(e.x*n.y-e.y*n.x)*sqrt(st));',
+'      float rad=(.012+.012*rn.x)*smoothstep(-.028,.006,bp.y)*smoothstep(0.,.10,a);F+=rad*rad/(dot(q,q)+1e-5);',
+'      vec2 sg=bp-ps0;float h=clamp(dot(b-ps0,sg)/(dot(sg,sg)+1e-5),0.,1.);e=b-ps0-sg*h;',
+'      rad=.0085*exp(-a*3.6)*(1.-.45*h)*smoothstep(-.01,.01,bp.y);F+=rad*rad/(dot(e,e)+1e-5);',
+'     }}',
+'    float bd=smoothstep(.92,1.22,F);float cor=smoothstep(1.,3.6,F);',
+'    float sk=smoothstep(.40,.72,vn(b*vec2(70.,48.)+vec2(rp.z,-age*3.)))*smoothstep(.12,.9,age);',
+'    float foot=smoothstep(.030,-.004,b.y);float tb=mix(mix(.50,.95,foot),1.08,cor)*(.35+.75*exp(-age*.95))*(1.-.50*sk*(1.-foot));bd*=smoothstep(-.034,-.004,b.y+abs(b.x)*.12);',
+'    col+=vec3(1.,.30,.04)*min(F*F,1.)*.20*exp(-age*1.2)*(1.-bd);',
+'    vec3 bc=heat(tb)*vec3(1.,.70+.22*smoothstep(1.6,4.5,F),.75);bc*=.72+.38*smoothstep(-.02,.09,b.y)+.25*vn(b*34.+rp.z);col=mix(col,bc,bd);',
+'   }}}',
+' for(int k=0;k<4;k++){',                          /* ---- embers: streaks that cool as they rise ---- */
+'  float fk=float(k);float sc=7.+fk*6.;',
+'  float sway=sin(uv.y*6.+T*.6+fk*2.)*.05+(fbm3(vec2(uv.y*3.-T*.3,fk))-.5)*.12;',
+'  vec2 ep=vec2((p.x+sway)*sc+fk*13.,uv.y*sc*.5-T*(.42+fk*.2));',
+'  vec2 id=floor(ep);vec2 fr=fract(ep)-.5;',
+'  vec2 rn=h22(id+fk*31.);',
+'  if(rn.x>.70){',
+'   vec2 o=(rn-.5)*.55+vec2(sin(T*(1.+rn.y*2.)+rn.x*40.)*.14,0.);',
+'   vec2 dv=fr-o;dv.y*=.38;',
+'   float dd=length(dv);',
+'   float rise=clamp((uv.y-HZ+.06)/(1.05-HZ),0.,1.);',
+'   float life=smoothstep(1.,.2,rise+rn.y*.35)*smoothstep(HZ-.12,HZ+.06,uv.y+.06*FIRE);',
+'   float tw=.5+.5*sin(T*(5.+rn.x*9.)+rn.y*50.);',
+'   float rad=.05-fk*.008;',
+'   vec3 ec=mix(vec3(1.,.82,.45),vec3(1.,.30,.05),smoothstep(0.,.7,rise+rn.y*.3));',
+'   col+=ec*(smoothstep(rad,0.,dd)*1.9+exp(-dd*26.)*.35)*life*(.45+.55*tw);',
+'  }',
+' }',
+' vec2 vv=uv-.5; col*=1.-dot(vv,vv)*.75;',
+' col=1.-exp(-col*1.55);',
+' col=pow(col,vec3(.92));',
+' col+=(h21(gl_FragCoord.xy+T)-.5)*.018;',
+' gl_FragColor=vec4(col,1.);',
+'}'].join('\n');
+var VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+
+function scene(cv,opt){
+  var gl=null;
+  try{ gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl'); }catch(e){}
+  if(!gl) return null;
+  function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;}
+  var v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);
+  if(!v||!f) return null;
+  var pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return null;
+  gl.useProgram(pr);
+  var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+  var uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uH=gl.getUniformLocation(pr,'HZ'),
+      uF=gl.getUniformLocation(pr,'FIRE'),uM=gl.getUniformLocation(pr,'M'),uP=gl.getUniformLocation(pr,'RP[0]'),uI=gl.getUniformLocation(pr,'IS');
+  var S={mx:0,tmx:0,vis:true,rp:new Float32Array([0,0,-99,0,0,-99,0,0,-99,0,0,-99]),ri:0,now:0};
+  S.impact=function(x,y){ var i=S.ri%4; S.ri++; S.rp[i*3]=x; S.rp[i*3+1]=Math.min(y,opt.hz-.02); S.rp[i*3+2]=S.now; };
+  function size(){
+    var sc=Math.min(window.devicePixelRatio||1,1.5)*(opt.q||.8);
+    var w=Math.max(2,Math.round(cv.clientWidth*sc)),h=Math.max(2,Math.round(cv.clientHeight*sc));
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}
+  }
+  S.draw=function(t){
+    size(); S.mx+=(S.tmx-S.mx)*.04;
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t+(opt.t0||0));gl.uniform1f(uH,opt.hz);gl.uniform1f(uF,opt.fire);gl.uniform2f(uM,S.mx,0);gl.uniform1f(uI,opt.is||1);
+    S.now=t+(opt.t0||0); if(uP) gl.uniform3fv(uP,S.rp);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+  };
+  return S;
+}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var scenes=[];
+function add(id,opt){
+  var cv=document.getElementById(id); if(!cv) return;
+  var s=scene(cv,opt); if(!s){cv.style.display='none';return;}
+  s.cv=cv; scenes.push(s);
+  if(window.IntersectionObserver){ new IntersectionObserver(function(en){s.vis=en[0].isIntersecting;},{rootMargin:'40px'}).observe(cv); }
+}
+add('fx',{hz:.37,fire:1,q:.8,t0:20,is:1.75});
+add('fx2',{hz:1.12,fire:0,q:.7,t0:57,is:3.3});
+var hero=document.querySelector('.hero');
+if(hero&&scenes[0]) hero.addEventListener('pointermove',function(e){scenes[0].tmx=(e.clientX/innerWidth-.5);});
+/* click or tap the lava: something heavy drops in at that point */
+function bindImpact(el,s){
+  if(!el||!s||reduce) return;
+  el.addEventListener('pointerdown',function(e){
+    if(e.target.closest&&e.target.closest('button,a')) return;
+    var r=s.cv.getBoundingClientRect(); if(!r.width||!r.height) return;
+    s.impact((e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height);
+  });
+}
+scenes.forEach(function(s){ bindImpact(s.cv.id==='fx'?hero:s.cv.parentNode,s); });
+var t0=performance.now(),last=0;
+function loop(now){
+  if(!document.hidden&&now-last>24){ last=now; var t=(now-t0)/1000;
+    for(var i=0;i<scenes.length;i++) if(scenes[i].vis) scenes[i].draw(t); }
+  requestAnimationFrame(loop);
+}
+if(scenes.length){
+  if(reduce){ scenes.forEach(function(s){s.draw(6);}); addEventListener('resize',function(){scenes.forEach(function(s){s.draw(6);});}); }
+  else requestAnimationFrame(loop);
+}
+
+/* ================= tabs and embedded pages ================= */
+var TABS=['home','skills','gear','tree','act1','act2','act3','act4','act5','act6','endgame','atlas'];
+var frames={};
+document.querySelectorAll('iframe[data-src]').forEach(function(f){frames[f.dataset.name]=f});
+function load(f){ if(f && !f.src){ f.src=f.dataset.src; } }
+function show(name,push){
+  if(TABS.indexOf(name)<0) name='home';
+  TABS.forEach(function(k){
+    var on=k===name;
+    var v=document.getElementById('v-'+k), t=document.getElementById('t-'+k);
+    v.classList.toggle('on',on);
+    v.setAttribute('aria-hidden',on?'false':'true');
+    t.setAttribute('aria-selected',on?'true':'false');
+    if(on){ load(v.querySelector('iframe')); try{t.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){} }
+  });
+  if(push && location.hash.slice(1)!==name){ history.replaceState(null,'',''+location.pathname+'#'+name); }
+}
+TABS.forEach(function(k){
+  document.getElementById('t-'+k).addEventListener('click',function(){ show(k,true); });
+});
+document.querySelector('nav').addEventListener('keydown',function(e){
+  var i=TABS.indexOf(document.querySelector('.tab[aria-selected="true"]').id.slice(2));
+  if(e.key==='ArrowRight'){ i=(i+1)%TABS.length; }
+  else if(e.key==='ArrowLeft'){ i=(i+TABS.length-1)%TABS.length; }
+  else return;
+  e.preventDefault(); show(TABS[i],true); document.getElementById('t-'+TABS[i]).focus();
+});
+addEventListener('message',function(e){
+  var d=e.data; if(!d) return;
+  if(d.__go===1 && TABS.indexOf(d.tab)>=0){ show(d.tab,true); var n=document.querySelector('nav'); scrollTo({top:n?n.offsetTop:0,behavior:'smooth'}); return; }
+  if(d.__fit!==1||!d.name)return;
+  var f=frames[d.name];
+  if(f&&d.h>200){ var cur=parseFloat(f.style.height)||0;
+    if(Math.abs(cur-d.h)>3) f.style.height=d.h+'px'; }
+  if(f&&d.w>100){ var c=f.parentNode.querySelector('.cap');
+    if(c){ c.style.marginLeft=d.l+'px'; c.style.maxWidth=d.w+'px'; } }
+});
+setTimeout(function(){ Object.keys(frames).forEach(function(k){ load(frames[k]); }); },900);
+show((location.hash||'').slice(1),false);
+addEventListener('hashchange',function(){ show((location.hash||'').slice(1),false); });
+})();
+</script>
+
